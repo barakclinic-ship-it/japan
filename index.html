@@ -217,7 +217,7 @@ body.vt-open{overflow:hidden;position:fixed;width:100%}
 .vtl{font-size:2em;font-weight:700}.vts{font-size:.95em;opacity:.9}
 .vtp{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:14px 18px;text-align:center;overflow:auto}
 .vtp.flip{transform:rotate(180deg)}
-.vtmain{font-size:1.7em;font-weight:700;line-height:1.35;color:#111}.vtsm{margin-top:10px;color:#888;font-size:.95em}
+.vtp{position:relative}.vtwave{position:absolute;left:0;right:0;bottom:12px;width:100%;height:70px;pointer-events:none}.vtmain{position:relative;font-size:1.7em;font-weight:700;line-height:1.35;color:#111}.vtsm{margin-top:10px;color:#888;font-size:.95em}
 .vtmid{flex:0 0 4px;background:#000;position:relative}
 .vtmid button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0;z-index:1;width:36px;height:36px;border-radius:50%;border:2px solid #000;background:#fff;font-size:18px;line-height:1}
 </style>
@@ -1004,9 +1004,9 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy
 </script>
 <div id="vt" class="vt" hidden>
   <div class="vtbar red flip"><button class="vtbtn" id="vtB"><span class="vtl" id="vtBL"></span><span class="vts" id="vtBS"></span></button><button class="vtglobe vtspk" id="vtBSpk" aria-label="replay" disabled><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button><label class="vtglobe"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.08 16zm2.95-8H5.08a7.99 7.99 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg><select class="vtsel" id="vtBSel" aria-label="language"></select></label></div>
-  <div class="vtp flip"><div class="vtmain" id="vtBOut"></div><div class="vtsm" id="vtBEcho"></div></div>
+  <div class="vtp flip"><canvas class="vtwave" id="vtBWave"></canvas><div class="vtmain" id="vtBOut"></div><div class="vtsm" id="vtBEcho"></div></div>
   <div class="vtmid"><button id="vtClose" aria-label="סגירה">✕</button></div>
-  <div class="vtp"><div class="vtmain" id="vtAOut"></div><div class="vtsm" id="vtAEcho"></div></div>
+  <div class="vtp"><canvas class="vtwave" id="vtAWave"></canvas><div class="vtmain" id="vtAOut"></div><div class="vtsm" id="vtAEcho"></div></div>
   <div class="vtbar blue"><button class="vtbtn" id="vtA"><span class="vtl" id="vtAL"></span><span class="vts" id="vtAS"></span></button><button class="vtglobe vtspk" id="vtASpk" aria-label="replay" disabled><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button><label class="vtglobe"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.08 16zm2.95-8H5.08a7.99 7.99 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg><select class="vtsel" id="vtASel" aria-label="שפה"></select></label></div>
 </div>
 <script>
@@ -1039,8 +1039,21 @@ function paint(reset){for(const side of["A","B"]){const l=L[lang[side]];$("vt"+s
 async function tr(text,sl,tl){try{const r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl="+sl+"&tl="+tl+"&dt=t&q="+encodeURIComponent(text));if(r.ok){const d=await r.json();const t=(d[0]||[]).map(x=>x[0]).join("");if(t)return t}}catch(e){}
  try{const m={iw:"he"};const r=await fetch("https://api.mymemory.translated.net/get?langpair="+(m[sl]||sl)+"|"+(m[tl]||tl)+"&q="+encodeURIComponent(text.slice(0,480)));if(r.ok){const d=await r.json();const t=d.responseData&&d.responseData.translatedText;if(t)return t}}catch(e){}
  return null}
-function say(t,bcp){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=bcp;u.rate=.95;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.replace("_","-").toLowerCase().startsWith(bcp.slice(0,2).toLowerCase()));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
-function stop(){if(rec){try{rec.abort()}catch(e){}}rec=null;busy=null;$("vtA").parentNode.classList.remove("on");$("vtB").parentNode.classList.remove("on")}
+function say(t,bcp,side){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=bcp;u.rate=.95;if(side){u.onstart=()=>{wave[side].on=true;kick(side,.6)};u.onboundary=()=>kick(side,.5);u.onend=u.onerror=()=>{wave[side].on=false}};const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.replace("_","-").toLowerCase().startsWith(bcp.slice(0,2).toLowerCase()));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+
+const wave={A:{lvl:0,t:0,on:false},B:{lvl:0,t:0,on:false}};const COL={A:"26,95,180",B:"196,30,36"};
+function kick(side,amt){const w=wave[side];w.lvl=Math.min(1,w.lvl+amt)}
+function drawWaves(){let any=false;for(const side of["A","B"]){const w=wave[side],c=$("vt"+side+"Wave");if(!c)continue;
+ const r=c.getBoundingClientRect(),dpr=devicePixelRatio||1;if(c.width!==Math.round(r.width*dpr)){c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr)}
+ const g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);
+ if(w.on){w.lvl=Math.max(.12,w.lvl*0.94)}else{w.lvl*=0.85}
+ if(w.lvl<0.01&&!w.on)continue;any=true;w.t+=0.12;
+ const n=32,bw=c.width/n,mid=c.height/2;g.fillStyle="rgba("+COL[side]+","+(0.25+0.6*w.lvl)+")";
+ for(let i=0;i<n;i++){const x=i/(n-1),env=Math.sin(Math.PI*x),h=Math.max(2*dpr,mid*0.95*env*w.lvl*(0.55+0.45*Math.sin(w.t*1.7+i*0.9)*Math.sin(w.t*0.6+i*0.37+side.charCodeAt(0))));
+  const bx=i*bw+bw*0.2,ww=bw*0.6;g.beginPath();g.roundRect?g.roundRect(bx,mid-h,ww,h*2,ww/2):g.rect(bx,mid-h,ww,h*2);g.fill()}}
+ requestAnimationFrame(drawWaves)}
+requestAnimationFrame(drawWaves);
+function stop(){wave.A.on=wave.B.on=false;if(rec){try{rec.abort()}catch(e){}}rec=null;busy=null;$("vtA").parentNode.classList.remove("on");$("vtB").parentNode.classList.remove("on")}
 function listen(side){
  const other=side==="A"?"B":"A",me=L[lang[side]],to=L[lang[other]];
  if(!SR){$("vtAOut").textContent="הדפדפן לא תומך בזיהוי דיבור. לפתוח בכרום.";return}
@@ -1049,16 +1062,16 @@ function listen(side){
  const bar=$("vt"+side).parentNode;bar.classList.add("on");
  const echo=$("vt"+side+"Echo"),out=$("vt"+other+"Out");let fin="",heard="";
  echo.textContent=me[5];
- r.onresult=e=>{let t="";for(const x of e.results)t+=x[0].transcript;heard=t;echo.textContent=t;if(e.results[e.results.length-1].isFinal)fin=t};
+ wave[side].on=true;kick(side,.5);r.onspeechstart=()=>kick(side,.8);r.onsoundstart=()=>kick(side,.4);r.onresult=e=>{kick(side,.55);let t="";for(const x of e.results)t+=x[0].transcript;heard=t;echo.textContent=t;if(e.results[e.results.length-1].isFinal)fin=t};
  r.onerror=e=>{echo.textContent=e.error==="not-allowed"?"🎤 ✕":me[6]};
- r.onend=async()=>{bar.classList.remove("on");if(rec===r){rec=null;busy=null}const t=(fin||heard).trim();if(!t)return;
+ r.onend=async()=>{wave[side].on=false;bar.classList.remove("on");if(rec===r){rec=null;busy=null}const t=(fin||heard).trim();if(!t)return;
   out.textContent="…";out.dataset.used="1";const res=await tr(t,me[2],to[2]);
-  if(!res){out.textContent=to[7];return}out.textContent=res;last[other]=[res,to[1]];$("vt"+other+"Spk").disabled=false;say(res,to[1])};
+  if(!res){out.textContent=to[7];return}out.textContent=res;last[other]=[res,to[1]];$("vt"+other+"Spk").disabled=false;say(res,to[1],other)};
  try{r.start()}catch(e){}
 }
 let vtY=0;$("voiceBtn").onclick=()=>{vtY=scrollY;document.body.style.top=(-vtY)+"px";vt.hidden=false;document.body.classList.add("vt-open");paint();try{speechSynthesis.getVoices()}catch(e){}};
 $("vtClose").onclick=()=>{stop();try{speechSynthesis.cancel()}catch(e){}vt.hidden=true;document.body.classList.remove("vt-open");document.body.style.top="";scrollTo(0,vtY)};
-for(const k of["A","B"])$("vt"+k+"Spk").onclick=()=>{if(last[k])say(last[k][0],last[k][1])};$("vtA").onclick=()=>listen("A");$("vtB").onclick=()=>listen("B");
+for(const k of["A","B"])$("vt"+k+"Spk").onclick=()=>{if(last[k])say(last[k][0],last[k][1],k)};$("vtA").onclick=()=>listen("A");$("vtB").onclick=()=>listen("B");
 })();
 </script>
 </body>
