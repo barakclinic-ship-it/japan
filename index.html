@@ -207,17 +207,18 @@ dl.paidlist dd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
 a{color:#1a5fb4!important;font-weight:600!important;text-decoration:underline;text-underline-offset:3px}
 .applinks{font-size:15.5px}
 .qrbox{border:1px solid #e3e3e3;border-radius:12px;padding:12px;margin:10px 0}.qrh{font-weight:700;margin-bottom:8px}.qrgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qrcell{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.qrn{font-weight:700}.qrimg{width:100%;max-width:220px;border-radius:8px;cursor:zoom-in}.qrload{cursor:pointer}.qrdel{background:none;border:0;color:#888;font-size:.85em;text-decoration:underline}.qrfull{position:fixed;inset:0;background:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px}.qrfull{flex-direction:column}.qrfull img{max-width:100%;max-height:85vh;image-rendering:pixelated}.qrfn{font-size:1.6em;font-weight:700;margin-top:12px}
-.vt{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;background:#fff}
+.vt{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100vh;height:100dvh;margin:0;z-index:10000;display:flex;flex-direction:column;background:#fff;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border-box}
+body.vt-open{overflow:hidden;position:fixed;width:100%}
 .vt[hidden]{display:none}
-.vtbtn{flex:0 0 17vh;border:0;color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.vtbtn{flex:0 0 17%;min-height:0;margin:0;border-radius:0;width:100%;border:0;color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
 .vtbtn.blue{background:#1a5fb4}.vtbtn.red{background:#c41e24;transform:rotate(180deg)}
 .vtbtn.on{filter:brightness(1.25);box-shadow:inset 0 0 0 6px rgba(255,255,255,.6)}
 .vtl{font-size:2em;font-weight:700}.vts{font-size:.95em;opacity:.9}
-.vtp{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:14px 18px;text-align:center;overflow:auto}
+.vtp{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:14px 18px;text-align:center;overflow:auto}
 .vtp.flip{transform:rotate(180deg)}
 .vtmain{font-size:1.7em;font-weight:700;line-height:1.35;color:#111}.vtsm{margin-top:10px;color:#888;font-size:.95em}
 .vtmid{flex:0 0 4px;background:#000;position:relative}
-.vtmid button{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:2px solid #000;background:#fff;font-size:18px;line-height:1}
+.vtmid button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0;z-index:1;width:36px;height:36px;border-radius:50%;border:2px solid #000;background:#fff;font-size:18px;line-height:1}
 </style>
 </head>
 <body>
@@ -1031,8 +1032,8 @@ function listen(side){
   out.textContent=r;say(r,he?"ja-JP":"he-IL")};
  try{rec.start()}catch(e){}
 }
-$("voiceBtn").onclick=()=>{vt.hidden=false;try{speechSynthesis.getVoices()}catch(e){}};
-$("vtClose").onclick=()=>{stop();try{speechSynthesis.cancel()}catch(e){}vt.hidden=true};
+let vtY=0;$("voiceBtn").onclick=()=>{vtY=scrollY;document.body.style.top=(-vtY)+"px";vt.hidden=false;document.body.classList.add("vt-open");try{speechSynthesis.getVoices()}catch(e){}};
+$("vtClose").onclick=()=>{stop();try{speechSynthesis.cancel()}catch(e){}vt.hidden=true;document.body.classList.remove("vt-open");document.body.style.top="";scrollTo(0,vtY)};
 $("vtHe").onclick=()=>listen("he");$("vtJa").onclick=()=>listen("ja");
 })();
 </script>
