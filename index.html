@@ -210,16 +210,19 @@ a{color:#1a5fb4!important;font-weight:600!important;text-decoration:underline;te
 .vt{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100vh;height:100dvh;margin:0;z-index:10000;display:flex;flex-direction:column;background:#fff;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border-box}
 body.vt-open{overflow:hidden;position:fixed;width:100%}
 .vt[hidden]{display:none}
-.vtbar{flex:0 0 17%;min-height:0;position:relative;display:flex}.vtbar.blue{background:#1a5fb4}.vtbar.red{background:#c41e24}.vtbar.flip{transform:rotate(180deg)}
-.vtbtn{flex:1;border:0;padding:0;margin:0;border-radius:0;background:transparent;color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
-.vtbar.on{filter:brightness(1.25);box-shadow:inset 0 0 0 6px rgba(255,255,255,.6)}
-.vtglobe{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(0,0,0,.18);overflow:hidden}.vtspk{right:auto;left:8px;border:0;padding:0;cursor:pointer}.vtspk:disabled{opacity:.35}.vtsel{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}.vtsel option{color:#111}
-.vtl{font-size:2em;font-weight:700}.vts{font-size:.95em;opacity:.9}
-.vtp{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:14px 18px;text-align:center;overflow:auto}
+.vtbar{flex:0 0 13%;min-height:0;position:relative;display:flex;transition:filter .2s}.vtbar.blue{background:#2f5f9e}.vtbar.red{background:#b3343a}.vtbar.flip{transform:rotate(180deg)}
+.vtbtn{flex:1;border:0;padding:0;margin:0;border-radius:0;background:transparent;color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;letter-spacing:.02em}
+.vtbar.on{filter:brightness(1.12)}.vtbar.on .vtl{opacity:1}
+.vtl{font-size:1.25em;font-weight:500;opacity:.95}.vts{font-size:.78em;font-weight:400;opacity:.75}
+.vtglobe{position:absolute;top:50%;right:14px;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.45);overflow:hidden;opacity:.85}
+.vtspk{right:auto;left:14px;padding:0;cursor:pointer}.vtspk:disabled{opacity:.3}
+.vtsel{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}.vtsel option{color:#111}
+.vtp{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:14px 22px;text-align:center;overflow:auto;position:relative}
 .vtp.flip{transform:rotate(180deg)}
-.vtp{position:relative}.vtwave{position:absolute;left:0;right:0;bottom:12px;width:100%;height:70px;pointer-events:none}.vtmain{position:relative;font-size:1.7em;font-weight:700;line-height:1.35;color:#111}.vtsm{margin-top:10px;color:#888;font-size:.95em}
-.vtmid{flex:0 0 4px;background:#000;position:relative}
-.vtmid button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0;z-index:1;width:36px;height:36px;border-radius:50%;border:2px solid #000;background:#fff;font-size:18px;line-height:1}
+.vtwave{position:absolute;left:12%;right:12%;bottom:14px;width:76%;height:44px;pointer-events:none}
+.vtmain{position:relative;font-size:1.5em;font-weight:500;line-height:1.4;color:#222}.vtsm{position:relative;margin-top:8px;color:#9a9a9a;font-size:.85em}
+.vtmid{flex:0 0 1px;background:#222;position:relative}
+.vtmid button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:1px solid #222;background:#fff;color:#222;font-size:13px;line-height:1;padding:0;z-index:1}
 </style>
 </head>
 <body>
@@ -1003,11 +1006,11 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy
  catch(_){const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);(window.toast2||alert)("סימנתי את ההודעה, להעתיק ידנית")}});
 </script>
 <div id="vt" class="vt" hidden>
-  <div class="vtbar red flip"><button class="vtbtn" id="vtB"><span class="vtl" id="vtBL"></span><span class="vts" id="vtBS"></span></button><button class="vtglobe vtspk" id="vtBSpk" aria-label="replay" disabled><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button><label class="vtglobe"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.08 16zm2.95-8H5.08a7.99 7.99 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg><select class="vtsel" id="vtBSel" aria-label="language"></select></label></div>
+  <div class="vtbar red flip"><button class="vtbtn" id="vtB"><span class="vtl" id="vtBL"></span><span class="vts" id="vtBS"></span></button><button class="vtglobe vtspk" id="vtBSpk" aria-label="replay" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button><label class="vtglobe"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><select class="vtsel" id="vtBSel" aria-label="language"></select></label></div>
   <div class="vtp flip"><canvas class="vtwave" id="vtBWave"></canvas><div class="vtmain" id="vtBOut"></div><div class="vtsm" id="vtBEcho"></div></div>
   <div class="vtmid"><button id="vtClose" aria-label="סגירה">✕</button></div>
   <div class="vtp"><canvas class="vtwave" id="vtAWave"></canvas><div class="vtmain" id="vtAOut"></div><div class="vtsm" id="vtAEcho"></div></div>
-  <div class="vtbar blue"><button class="vtbtn" id="vtA"><span class="vtl" id="vtAL"></span><span class="vts" id="vtAS"></span></button><button class="vtglobe vtspk" id="vtASpk" aria-label="replay" disabled><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button><label class="vtglobe"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.08 16zm2.95-8H5.08a7.99 7.99 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg><select class="vtsel" id="vtASel" aria-label="שפה"></select></label></div>
+  <div class="vtbar blue"><button class="vtbtn" id="vtA"><span class="vtl" id="vtAL"></span><span class="vts" id="vtAS"></span></button><button class="vtglobe vtspk" id="vtASpk" aria-label="replay" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button><label class="vtglobe"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><select class="vtsel" id="vtASel" aria-label="שפה"></select></label></div>
 </div>
 <script>
 (function(){
@@ -1041,16 +1044,16 @@ async function tr(text,sl,tl){try{const r=await fetch("https://translate.googlea
  return null}
 function say(t,bcp,side){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=bcp;u.rate=.95;if(side){u.onstart=()=>{wave[side].on=true;kick(side,.6)};u.onboundary=()=>kick(side,.5);u.onend=u.onerror=()=>{wave[side].on=false}};const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.replace("_","-").toLowerCase().startsWith(bcp.slice(0,2).toLowerCase()));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 
-const wave={A:{lvl:0,t:0,on:false},B:{lvl:0,t:0,on:false}};const COL={A:"26,95,180",B:"196,30,36"};
+const wave={A:{lvl:0,t:0,on:false},B:{lvl:0,t:0,on:false}};const COL={A:"47,95,158",B:"179,52,58"};
 function kick(side,amt){const w=wave[side];w.lvl=Math.min(1,w.lvl+amt)}
 function drawWaves(){let any=false;for(const side of["A","B"]){const w=wave[side],c=$("vt"+side+"Wave");if(!c)continue;
  const r=c.getBoundingClientRect(),dpr=devicePixelRatio||1;if(c.width!==Math.round(r.width*dpr)){c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr)}
  const g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);
  if(w.on){w.lvl=Math.max(.12,w.lvl*0.94)}else{w.lvl*=0.85}
  if(w.lvl<0.01&&!w.on)continue;any=true;w.t+=0.12;
- const n=32,bw=c.width/n,mid=c.height/2;g.fillStyle="rgba("+COL[side]+","+(0.25+0.6*w.lvl)+")";
+ const n=40,bw=c.width/n,mid=c.height/2;g.fillStyle="rgba("+COL[side]+","+(0.18+0.42*w.lvl)+")";
  for(let i=0;i<n;i++){const x=i/(n-1),env=Math.sin(Math.PI*x),h=Math.max(2*dpr,mid*0.95*env*w.lvl*(0.55+0.45*Math.sin(w.t*1.7+i*0.9)*Math.sin(w.t*0.6+i*0.37+side.charCodeAt(0))));
-  const bx=i*bw+bw*0.2,ww=bw*0.6;g.beginPath();g.roundRect?g.roundRect(bx,mid-h,ww,h*2,ww/2):g.rect(bx,mid-h,ww,h*2);g.fill()}}
+  const bx=i*bw+bw*0.35,ww=bw*0.3;g.beginPath();g.roundRect?g.roundRect(bx,mid-h,ww,h*2,ww/2):g.rect(bx,mid-h,ww,h*2);g.fill()}}
  requestAnimationFrame(drawWaves)}
 requestAnimationFrame(drawWaves);
 function stop(){wave.A.on=wave.B.on=false;if(rec){try{rec.abort()}catch(e){}}rec=null;busy=null;$("vtA").parentNode.classList.remove("on");$("vtB").parentNode.classList.remove("on")}
