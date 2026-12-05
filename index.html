@@ -207,7 +207,7 @@ dl.paidlist dd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
 a{color:#1a5fb4!important;font-weight:600!important;text-decoration:underline;text-underline-offset:3px}
 .applinks{font-size:15.5px}
 .qrbox{border:1px solid #e3e3e3;border-radius:12px;padding:12px;margin:10px 0}.qrh{font-weight:700;margin-bottom:8px}.qrgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qrcell{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.qrn{font-weight:700}.qrimg{width:100%;max-width:220px;border-radius:8px;cursor:zoom-in}.qrload{cursor:pointer}.qrdel{background:none;border:0;color:#888;font-size:.85em;text-decoration:underline}.qrfull{position:fixed;inset:0;background:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px}.qrfull{flex-direction:column}.qrfull img{max-width:100%;max-height:85vh;image-rendering:pixelated}.qrfn{font-size:1.6em;font-weight:700;margin-top:12px}
-.vt{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100vh;height:100dvh;margin:0;z-index:10000;display:flex;flex-direction:column;background:#fff;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border-box}
+.vt{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:var(--vth,100vh);margin:0;z-index:10000;display:flex;flex-direction:column;background:#fff;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;box-sizing:border-box}
 body.vt-open{overflow:hidden;position:fixed;width:100%}
 .vt[hidden]{display:none}
 .vtbar{flex:0 0 13%;min-height:0;position:relative;display:flex;transition:filter .2s}.vtbar.blue{background:#2f5f9e}.vtbar.red{background:#b3343a}.vtbar.flip{transform:rotate(180deg)}
@@ -1077,5 +1077,6 @@ $("vtClose").onclick=()=>{stop();try{speechSynthesis.cancel()}catch(e){}vt.hidde
 for(const k of["A","B"])$("vt"+k+"Spk").onclick=()=>{if(last[k])say(last[k][0],last[k][1],k)};$("vtA").onclick=()=>listen("A");$("vtB").onclick=()=>listen("B");
 })();
 </script>
+<script>(function(){const f=()=>{const h=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;document.documentElement.style.setProperty("--vth",h+"px")};f();addEventListener("resize",f);if(window.visualViewport)visualViewport.addEventListener("resize",f);addEventListener("orientationchange",()=>setTimeout(f,300))})()</script>
 </body>
 </html>
