@@ -1044,18 +1044,20 @@ async function tr(text,sl,tl){try{const r=await fetch("https://translate.googlea
  return null}
 let VOICES=[];const loadV=()=>{try{VOICES=speechSynthesis.getVoices()||[]}catch(e){}};loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}
 let AUD=null;const PLAYER=new Audio();PLAYER.preload="auto";const SILENT="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
-function unlockAudio(){try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}try{PLAYER.src=SILENT;PLAYER.play().catch(()=>{})}catch(e){}}
+let UNL=false;function unlockAudio(){if(UNL)return;UNL=true;try{PLAYER.src=SILENT;PLAYER.play().catch(()=>{UNL=false})}catch(e){UNL=false}}
+document.addEventListener("pointerdown",unlockAudio,true);
 function findVoice(bcp){const k=bcp.slice(0,2).toLowerCase(),alt=k==="he"?"iw":k;return VOICES.find(v=>{const l=(v.lang||"").replace("_","-").toLowerCase();return l.startsWith(k)||l.startsWith(alt)})}
-function sayAudio(t,bcp,side){try{if(AUD){try{AUD.pause()}catch(e){}AUD=null}const tl=bcp.slice(0,2)==="he"?"iw":bcp.split("-")[0]==="zh"?"zh-CN":bcp.slice(0,2);
- const parts=(t.match(/[^.!?。！？,，、]{1,180}[.!?。！？,，、]?/g)||[t]).map(x=>x.trim()).filter(Boolean);let i=0;
- const next=()=>{if(i>=parts.length){if(side)wave[side].on=false;return}const au=AUD=PLAYER;au.onplay=au.ontimeupdate=au.onended=au.onerror=null;au._retry=0;au.src="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+tl+"&q="+encodeURIComponent(parts[i++]);
-  au.onplay=()=>{if(side){wave[side].on=true;kick(side,.6)}};au.ontimeupdate=()=>{if(side)kick(side,.35)};au.onended=next;au.onerror=()=>{if(tl==="iw"&&!au._retry){au._retry=1;au.src=au.src.replace("tl=iw","tl=he");au.play().catch(()=>{});return}if(side)wave[side].on=false};au.play().catch(()=>{if(side)wave[side].on=false})};next()}catch(e){}}
-function say(t,bcp,side){if(!VOICES.length)loadV();const v=bcp.slice(0,2)==="he"?null:findVoice(bcp);
- if(!v||!window.speechSynthesis){sayAudio(t,bcp,side);return}
- try{speechSynthesis.cancel();if(AUD){try{AUD.pause()}catch(e){}AUD=null}const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.95;let started=false;
- if(side){u.onboundary=()=>kick(side,.5)}u.onstart=()=>{started=true;if(side){wave[side].on=true;kick(side,.6)}};u.onend=()=>{if(side)wave[side].on=false};
- u.onerror=()=>{if(side)wave[side].on=false;if(!started)sayAudio(t,bcp,side)};speechSynthesis.speak(u);
- setTimeout(()=>{if(!started&&!speechSynthesis.speaking){speechSynthesis.cancel();sayAudio(t,bcp,side)}},1500)}catch(e){sayAudio(t,bcp,side)}}
+function ttsVoice(t,bcp,side){try{const v=findVoice(bcp);if(!v||!window.speechSynthesis){if(side)wave[side].on=false;return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.95;
+ u.onstart=()=>{if(side){wave[side].on=true;kick(side,.6)}};u.onboundary=()=>{if(side)kick(side,.5)};u.onend=u.onerror=()=>{if(side)wave[side].on=false};speechSynthesis.speak(u)}catch(e){}}
+function sayAudio(t,bcp,side){try{if(AUD){try{AUD.pause()}catch(e){}}const l2=bcp.slice(0,2).toLowerCase();let tl=l2==="he"?"iw":bcp.startsWith("zh")?"zh-CN":l2;
+ const parts=(t.match(/[^.!?。！？,，、]{1,180}[.!?。！？,，、]?/g)||[t]).map(x=>x.trim()).filter(Boolean);let i=0,failed=false;
+ const au=AUD=PLAYER;const tok=au._tok=(au._tok||0)+1;
+ const play=()=>{if(i>=parts.length||AUD!==au||au._tok!==tok)return;au.src="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+tl+"&q="+encodeURIComponent(parts[i]);au.play().catch(fail)};
+ const fail=()=>{if(failed||i>=parts.length||au._tok!==tok)return;if(tl==="iw"){tl="he";play();return}failed=true;ttsVoice(parts.slice(i).join(" "),bcp,side)};
+ au.onplay=()=>{if(side){wave[side].on=true;kick(side,.6)}};au.ontimeupdate=()=>{if(side)kick(side,.35)};
+ au.onended=()=>{if(au._tok!==tok)return;i++;if(i<parts.length)play();else if(side)wave[side].on=false};au.onerror=fail;
+ play()}catch(e){ttsVoice(t,bcp,side)}}
+function say(t,bcp,side){if(!VOICES.length)loadV();try{speechSynthesis.cancel()}catch(e){}sayAudio(t,bcp,side)}
 const wave={A:{lvl:0,t:0,on:false},B:{lvl:0,t:0,on:false}};const COL={A:"47,95,158",B:"179,52,58"};
 function kick(side,amt){const w=wave[side];w.lvl=Math.min(1,w.lvl+amt)}
 function drawWaves(){let any=false;for(const side of["A","B"]){const w=wave[side],c=$("vt"+side+"Wave");if(!c)continue;
@@ -1069,7 +1071,7 @@ function drawWaves(){let any=false;for(const side of["A","B"]){const w=wave[side
  requestAnimationFrame(drawWaves)}
 requestAnimationFrame(drawWaves);
 function stop(){wave.A.on=wave.B.on=false;if(AUD){try{AUD.pause()}catch(e){}AUD=null}if(rec){try{rec.abort()}catch(e){}}rec=null;busy=null;$("vtA").parentNode.classList.remove("on");$("vtB").parentNode.classList.remove("on")}
-function listen(side){unlockAudio();
+function listen(side){
  const other=side==="A"?"B":"A",me=L[lang[side]],to=L[lang[other]];
  if(!SR){$("vtAOut").textContent="הדפדפן לא תומך בזיהוי דיבור. לפתוח בכרום.";return}
  if(busy===side){try{rec.stop()}catch(e){}return}stop();busy=side;
@@ -1082,7 +1084,7 @@ function listen(side){unlockAudio();
  r.onend=async()=>{wave[side].on=false;bar.classList.remove("on");if(rec===r){rec=null;busy=null}const t=(fin||heard).trim();if(!t)return;
   out.textContent="…";out.dataset.used="1";const res=await tr(t,me[2],to[2]);
   if(!res){out.textContent=to[7];return}out.textContent=res;last[other]=[res,to[1]];$("vt"+other+"Spk").disabled=false;say(res,to[1],other)};
- try{r.start()}catch(e){}
+ const go=()=>{try{r.start()}catch(e){}};if(!window.__vtWarm){window.__vtWarm=1;setTimeout(go,250)}else go();
 }
 let vtY=0;$("voiceBtn").onclick=()=>{vtY=scrollY;document.body.style.top=(-vtY)+"px";vt.hidden=false;document.body.classList.add("vt-open");paint();try{speechSynthesis.getVoices()}catch(e){}};
 $("vtClose").onclick=()=>{stop();try{speechSynthesis.cancel()}catch(e){}vt.hidden=true;document.body.classList.remove("vt-open");document.body.style.top="";scrollTo(0,vtY)};
