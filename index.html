@@ -1048,9 +1048,9 @@ function unlockAudio(){try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;
 function findVoice(bcp){const k=bcp.slice(0,2).toLowerCase(),alt=k==="he"?"iw":k;return VOICES.find(v=>{const l=(v.lang||"").replace("_","-").toLowerCase();return l.startsWith(k)||l.startsWith(alt)})}
 function sayAudio(t,bcp,side){try{if(AUD){try{AUD.pause()}catch(e){}AUD=null}const tl=bcp.slice(0,2)==="he"?"iw":bcp.split("-")[0]==="zh"?"zh-CN":bcp.slice(0,2);
  const parts=(t.match(/[^.!?。！？,，、]{1,180}[.!?。！？,，、]?/g)||[t]).map(x=>x.trim()).filter(Boolean);let i=0;
- const next=()=>{if(i>=parts.length){if(side)wave[side].on=false;return}const au=AUD=PLAYER;au.onplay=au.ontimeupdate=au.onended=au.onerror=null;au.src="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+tl+"&q="+encodeURIComponent(parts[i++]);
-  au.onplay=()=>{if(side){wave[side].on=true;kick(side,.6)}};au.ontimeupdate=()=>{if(side)kick(side,.35)};au.onended=next;au.onerror=()=>{if(side)wave[side].on=false};au.play().catch(()=>{if(side)wave[side].on=false})};next()}catch(e){}}
-function say(t,bcp,side){if(!VOICES.length)loadV();const v=findVoice(bcp);
+ const next=()=>{if(i>=parts.length){if(side)wave[side].on=false;return}const au=AUD=PLAYER;au.onplay=au.ontimeupdate=au.onended=au.onerror=null;au._retry=0;au.src="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+tl+"&q="+encodeURIComponent(parts[i++]);
+  au.onplay=()=>{if(side){wave[side].on=true;kick(side,.6)}};au.ontimeupdate=()=>{if(side)kick(side,.35)};au.onended=next;au.onerror=()=>{if(tl==="iw"&&!au._retry){au._retry=1;au.src=au.src.replace("tl=iw","tl=he");au.play().catch(()=>{});return}if(side)wave[side].on=false};au.play().catch(()=>{if(side)wave[side].on=false})};next()}catch(e){}}
+function say(t,bcp,side){if(!VOICES.length)loadV();const v=bcp.slice(0,2)==="he"?null:findVoice(bcp);
  if(!v||!window.speechSynthesis){sayAudio(t,bcp,side);return}
  try{speechSynthesis.cancel();if(AUD){try{AUD.pause()}catch(e){}AUD=null}const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.95;let started=false;
  if(side){u.onboundary=()=>kick(side,.5)}u.onstart=()=>{started=true;if(side){wave[side].on=true;kick(side,.6)}};u.onend=()=>{if(side)wave[side].on=false};
