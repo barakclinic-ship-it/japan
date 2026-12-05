@@ -1048,16 +1048,21 @@ let AUD=null;const PLAYER=new Audio();PLAYER.preload="auto";const SILENT="data:a
 let UNL=false;function unlockAudio(){if(UNL)return;UNL=true;try{PLAYER.src=SILENT;PLAYER.play().catch(()=>{UNL=false})}catch(e){UNL=false}}
 document.addEventListener("pointerdown",unlockAudio,true);
 function findVoice(bcp){const k=bcp.slice(0,2).toLowerCase(),alt=k==="he"?"iw":k;return VOICES.find(v=>{const l=(v.lang||"").replace("_","-").toLowerCase();return l.startsWith(k)||l.startsWith(alt)})}
-function ttsVoice(t,bcp,side){try{const v=findVoice(bcp);if(!v||!window.speechSynthesis){if(side)wave[side].on=false;return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.95;
- u.onstart=()=>{if(side){wave[side].on=true;kick(side,.6)}};u.onboundary=()=>{if(side)kick(side,.5)};u.onend=u.onerror=()=>{if(side)wave[side].on=false};speechSynthesis.speak(u)}catch(e){}}
-function sayAudio(t,bcp,side){try{if(AUD){try{AUD.pause()}catch(e){}}const l2=bcp.slice(0,2).toLowerCase();let tl=l2==="he"?"iw":bcp.startsWith("zh")?"zh-CN":l2;
- const parts=(t.match(/[^.!?。！？,，、]{1,180}[.!?。！？,，、]?/g)||[t]).map(x=>x.trim()).filter(Boolean);let i=0,failed=false;
+function vtNote(side,msg){try{const e=document.getElementById("vt"+side+"Echo");if(e)e.textContent=msg}catch(x){}}
+function ttsVoice(t,bcp,side,why){try{const v=findVoice(bcp);if(!v||!window.speechSynthesis){if(side){wave[side].on=false;vtNote(side,"🔇 "+(why||"")+" · אין קול מותקן לשפה הזו")}return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.95;let st=false;
+ u.onstart=()=>{st=true;if(side){wave[side].on=true;kick(side,.6)}};u.onboundary=()=>{if(side)kick(side,.5)};u.onend=()=>{if(side)wave[side].on=false};u.onerror=e=>{if(side){wave[side].on=false;vtNote(side,"🔇 "+(e.error||"tts"))}};speechSynthesis.speak(u)}catch(e){}}
+function sayAudio(t,bcp,side){try{if(AUD){try{AUD.pause()}catch(e){}}const l2=bcp.slice(0,2).toLowerCase(),base=l2==="he"?"iw":bcp.startsWith("zh")?"zh-CN":l2;
+ const URLS=[q=>"https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+base+"&q="+q,
+  q=>"https://translate.google.com/translate_tts?ie=UTF-8&client=gtx&tl="+base+"&q="+q,
+  q=>"https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl="+base+"&q="+q];
+ if(l2==="he"){URLS.push(q=>"https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=he&q="+q,q=>"https://translate.google.com/translate_tts?ie=UTF-8&client=gtx&tl=he&q="+q)}
+ const parts=(t.match(/[^.!?。！？,，、]{1,180}[.!?。！？,，、]?/g)||[t]).map(x=>x.trim()).filter(Boolean);let i=0,k=0,failed=false,lastErr="";
  const au=AUD=PLAYER;const tok=au._tok=(au._tok||0)+1;
- const play=()=>{if(i>=parts.length||AUD!==au||au._tok!==tok)return;au.src="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+tl+"&q="+encodeURIComponent(parts[i]);au.play().catch(fail)};
- const fail=()=>{if(failed||i>=parts.length||au._tok!==tok)return;if(tl==="iw"){tl="he";play();return}failed=true;ttsVoice(parts.slice(i).join(" "),bcp,side)};
+ const play=()=>{if(i>=parts.length||au._tok!==tok)return;au.src=URLS[k](encodeURIComponent(parts[i]));au.play().catch(e=>{lastErr=e&&e.name||"play";fail()})};
+ const fail=()=>{if(failed||i>=parts.length||au._tok!==tok)return;if(au.error)lastErr="media"+au.error.code;if(++k<URLS.length){play();return}failed=true;ttsVoice(parts.slice(i).join(" "),bcp,side,lastErr)};
  au.onplay=()=>{if(side){wave[side].on=true;kick(side,.6)}};au.ontimeupdate=()=>{if(side)kick(side,.35)};
  au.onended=()=>{if(au._tok!==tok)return;i++;if(i<parts.length)play();else if(side)wave[side].on=false};au.onerror=fail;
- play()}catch(e){ttsVoice(t,bcp,side)}}
+ play()}catch(e){ttsVoice(t,bcp,side,"err")}}
 function say(t,bcp,side){if(!VOICES.length)loadV();try{speechSynthesis.cancel()}catch(e){}sayAudio(t,bcp,side)}
 const wave={A:{lvl:0,t:0,on:false},B:{lvl:0,t:0,on:false}};const COL={A:"47,95,158",B:"179,52,58"};
 function kick(side,amt){const w=wave[side];w.lvl=Math.min(1,w.lvl+amt)}
