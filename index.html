@@ -1043,15 +1043,16 @@ async function tr(text,sl,tl){try{const r=await fetch("https://translate.googlea
  try{const m={iw:"he"};const r=await fetch("https://api.mymemory.translated.net/get?langpair="+(m[sl]||sl)+"|"+(m[tl]||tl)+"&q="+encodeURIComponent(text.slice(0,480)));if(r.ok){const d=await r.json();const t=d.responseData&&d.responseData.translatedText;if(t)return t}}catch(e){}
  return null}
 let VOICES=[];const loadV=()=>{try{VOICES=speechSynthesis.getVoices()||[]}catch(e){}};loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}
-let AUD=null;
+let AUD=null;const PLAYER=new Audio();PLAYER.preload="auto";const SILENT="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+function unlockAudio(){try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}try{PLAYER.src=SILENT;PLAYER.play().catch(()=>{})}catch(e){}}
 function findVoice(bcp){const k=bcp.slice(0,2).toLowerCase(),alt=k==="he"?"iw":k;return VOICES.find(v=>{const l=(v.lang||"").replace("_","-").toLowerCase();return l.startsWith(k)||l.startsWith(alt)})}
-function sayAudio(t,bcp,side){try{if(AUD){AUD.pause();AUD=null}const tl=bcp.slice(0,2)==="he"?"iw":bcp.split("-")[0]==="zh"?"zh-CN":bcp.slice(0,2);
+function sayAudio(t,bcp,side){try{if(AUD){try{AUD.pause()}catch(e){}AUD=null}const tl=bcp.slice(0,2)==="he"?"iw":bcp.split("-")[0]==="zh"?"zh-CN":bcp.slice(0,2);
  const parts=(t.match(/[^.!?。！？,，、]{1,180}[.!?。！？,，、]?/g)||[t]).map(x=>x.trim()).filter(Boolean);let i=0;
- const next=()=>{if(i>=parts.length){if(side)wave[side].on=false;return}const au=AUD=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+tl+"&q="+encodeURIComponent(parts[i++]));
+ const next=()=>{if(i>=parts.length){if(side)wave[side].on=false;return}const au=AUD=PLAYER;au.onplay=au.ontimeupdate=au.onended=au.onerror=null;au.src="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+tl+"&q="+encodeURIComponent(parts[i++]);
   au.onplay=()=>{if(side){wave[side].on=true;kick(side,.6)}};au.ontimeupdate=()=>{if(side)kick(side,.35)};au.onended=next;au.onerror=()=>{if(side)wave[side].on=false};au.play().catch(()=>{if(side)wave[side].on=false})};next()}catch(e){}}
 function say(t,bcp,side){if(!VOICES.length)loadV();const v=findVoice(bcp);
  if(!v||!window.speechSynthesis){sayAudio(t,bcp,side);return}
- try{speechSynthesis.cancel();if(AUD){AUD.pause();AUD=null}const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.95;let started=false;
+ try{speechSynthesis.cancel();if(AUD){try{AUD.pause()}catch(e){}AUD=null}const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.95;let started=false;
  if(side){u.onboundary=()=>kick(side,.5)}u.onstart=()=>{started=true;if(side){wave[side].on=true;kick(side,.6)}};u.onend=()=>{if(side)wave[side].on=false};
  u.onerror=()=>{if(side)wave[side].on=false;if(!started)sayAudio(t,bcp,side)};speechSynthesis.speak(u);
  setTimeout(()=>{if(!started&&!speechSynthesis.speaking){speechSynthesis.cancel();sayAudio(t,bcp,side)}},1500)}catch(e){sayAudio(t,bcp,side)}}
@@ -1067,8 +1068,8 @@ function drawWaves(){let any=false;for(const side of["A","B"]){const w=wave[side
   const bx=i*bw+bw*0.35,ww=bw*0.3;g.beginPath();g.roundRect?g.roundRect(bx,mid-h,ww,h*2,ww/2):g.rect(bx,mid-h,ww,h*2);g.fill()}}
  requestAnimationFrame(drawWaves)}
 requestAnimationFrame(drawWaves);
-function stop(){wave.A.on=wave.B.on=false;if(AUD){AUD.pause();AUD=null}if(rec){try{rec.abort()}catch(e){}}rec=null;busy=null;$("vtA").parentNode.classList.remove("on");$("vtB").parentNode.classList.remove("on")}
-function listen(side){
+function stop(){wave.A.on=wave.B.on=false;if(AUD){try{AUD.pause()}catch(e){}AUD=null}if(rec){try{rec.abort()}catch(e){}}rec=null;busy=null;$("vtA").parentNode.classList.remove("on");$("vtB").parentNode.classList.remove("on")}
+function listen(side){unlockAudio();
  const other=side==="A"?"B":"A",me=L[lang[side]],to=L[lang[other]];
  if(!SR){$("vtAOut").textContent="הדפדפן לא תומך בזיהוי דיבור. לפתוח בכרום.";return}
  if(busy===side){try{rec.stop()}catch(e){}return}stop();busy=side;
