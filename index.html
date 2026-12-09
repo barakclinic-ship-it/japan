@@ -224,6 +224,7 @@ body.vt-open{overflow:hidden;position:fixed;width:100%}
 .vtmain{position:relative;font-size:1.5em;font-weight:500;line-height:1.4;color:#222}.vtsm{position:relative;margin-top:8px;color:#9a9a9a;font-size:.85em}
 .vtmid{flex:0 0 1px;background:#222;position:relative}
 .vtmid button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:1px solid #222;background:#fff;color:#222;font-size:13px;line-height:1;padding:0;z-index:1}
+.hiromi{border:1px solid #c9d3e1;background:#f5f8fc;border-radius:10px;padding:12px 14px;margin:6px 0 12px;display:grid;gap:6px}
 </style>
 </head>
 <body>
@@ -437,7 +438,7 @@ const TERMS={
  vjw:["Visit Japan Web","Visit Japan Web","","טופס ההגירה והמכס של יפן בגרסה דיגיטלית. לא ויזה: ישראלים לא צריכים ויזה עד 90 יום. לא חובה, אבל חוסך תור וטפסים בכתב יד. ממלאים באתר הרשמי vjw-lp.digital.go.jp, בחינם, ומקבלים קוד QR שסורקים בעמדה בנריטה יחד עם הדרכון. אתרים אחרים שמבקשים תשלום, או מציעים להסדיר JESTA, הם הונאה. JESTA עוד לא פועל (היעד 2028)."]
 };
 const T=(k,show)=>{const t=TERMS[k];return `<button class="term" data-term="${k}">${show||t[0]} <span class="en">${t[1].split(" · ")[0]}</span></button>`};
-const JR={"新松田":"Shin-Matsuda","松田":"Matsuda","御殿場":"Gotemba","河口湖":"Kawaguchiko","河口湖駅":"Kawaguchiko-eki","三島":"Mishima","三島駅":"Mishima-eki","新幹線":"Shinkansen","京都":"Kyōto","広島":"Hiroshima","宮島口":"Miyajima-guchi","宮島":"Miyajima","東京":"Tōkyō","品川":"Shinagawa","指定席":"Shiteiseki","下吉田":"Shimoyoshida","水道橋":"Suidōbashi","九段下":"Kudanshita","京都タワー":"Kyōto Tawā","小田原":"Odawara","鶴巻温泉":"Tsurumaki-Onsen","東海大学前":"Tōkai-Daigakumae","各駅停車":"Kakueki-teisha","片瀬江ノ島":"Katase-Enoshima","小田急線":"Odakyū-sen","急行":"Kyūkō","快速急行":"Kaisoku-kyūkō","成田空港":"Narita Kūkō","本厚木":"Hon-Atsugi","新宿":"Shinjuku","第1ターミナル":"Dai-ichi Tāminaru","北口":"Kita-guchi","コインロッカー":"Koin rokkā","ロマンスカー":"Romansukā"};
+const JR={"日暮里":"Nippori","新松田":"Shin-Matsuda","松田":"Matsuda","御殿場":"Gotemba","河口湖":"Kawaguchiko","河口湖駅":"Kawaguchiko-eki","三島":"Mishima","三島駅":"Mishima-eki","新幹線":"Shinkansen","京都":"Kyōto","広島":"Hiroshima","宮島口":"Miyajima-guchi","宮島":"Miyajima","東京":"Tōkyō","品川":"Shinagawa","指定席":"Shiteiseki","下吉田":"Shimoyoshida","水道橋":"Suidōbashi","九段下":"Kudanshita","京都タワー":"Kyōto Tawā","小田原":"Odawara","鶴巻温泉":"Tsurumaki-Onsen","東海大学前":"Tōkai-Daigakumae","各駅停車":"Kakueki-teisha","片瀬江ノ島":"Katase-Enoshima","小田急線":"Odakyū-sen","急行":"Kyūkō","快速急行":"Kaisoku-kyūkō","成田空港":"Narita Kūkō","本厚木":"Hon-Atsugi","新宿":"Shinjuku","第1ターミナル":"Dai-ichi Tāminaru","北口":"Kita-guchi","コインロッカー":"Koin rokkā","ロマンスカー":"Romansukā"};
 const TP=legs=>`<div class="tp"><span class="tpl">🚆 Transit Planner</span>${legs.map(([a,b])=>`<button class="tpb" data-tp-from="${a}" data-tp-to="${b}"><span dir="ltr">${a} → ${b}</span></button>`).join("")}</div>`;
 const J=(s,ro=1)=>`<span class="jp">${s}</span>${ro&&JR[s]?` <span class="rj">${JR[s]}</span>`:""}`;
 
@@ -515,8 +516,16 @@ const STEPS=[
    "להפעיל את ה־eSIM",
    ["למשוך ין בכספומט של "+T("seven"),""]])}`},
  {id:"toHome",t:"מנריטה לבית",d:"חמישי 10.12 · יציאה ~15:00 · בבית ~18:30",html:()=>`
+  <div class="hiromi"><b>הירומי (המארחת) המליצה, 9.12:</b>
+   <div>הכי קל מנריטה:</div>
+   <div>1. <b>אוטובוס מהיר</b> עד ${T("sagamiono")}, היציאה הצפונית (North Exit). משם רכבת ${T("odakyu")} לכיוון אודווארה ${J("小田原")} עד ${T("tsuru")}.</div>
+   <div>2. <b>אוטובוס לימוזינה</b> עד ${T("shinjuku")}, היציאה המערבית (West Exit), ומשם ${T("odakyu")}.</div>
+   <div>3. רכבת <b>סקייליינר</b> של קייסיי עד ניפורי ${J("日暮里")}, קו יאמאנוטה עד ${T("shinjuku")}, ומשם ${T("odakyu")}.</div>
+   <div>🚗 <b>היא תאסוף אותנו מתחנת ${T("tsuru")}.</b> לשלוח לה הודעה ב־Airbnb ברגע שיודעים בערך מתי מגיעים.</div>
+   <div class="sub">את האוטובוסים קונים בדלפק האוטובוסים באולם ההגעה בנריטה. התוכנית שלמטה (נריטה אקספרס) נשארת כגיבוי.</div>
+  </div>
   <div class="sub">המסלול: ${T("narita")} ← רכבת ${T("nex")} ← ${T("shinjuku")} ← רכבת ${T("odakyu")} ← ${T("tsuru")} ← הבית</div>
-  ${TP([["Narita Airport Terminal 1","Shinjuku"],["Shinjuku","Tsurumaki-Onsen"]])}
+  ${TP([["Sagami-Ono","Tsurumaki-Onsen"],["Narita Airport Terminal 1","Shinjuku"],["Shinjuku","Tsurumaki-Onsen"]])}
   <h3>לוח זמנים משוער (שעון יפן)</h3>
   <dl class="facts tl">
    <dt>13:30</dt><dd>נחיתה</dd>
