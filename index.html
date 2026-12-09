@@ -444,7 +444,7 @@ const TERMS={
 };
 const LOOK={jr:["#1c8c3c","JR東日本 みどりの窓口 看板"],nex:["#c41e24","成田エクスプレス 車両 ホーム"],odakyu:["#1f5fa8","小田急線 駅 改札 看板"],romance:["#1f5fa8","小田急ロマンスカー"],narita:["#555","成田空港 第1ターミナル 到着ロビー"],t1:["#555","成田空港 第1ターミナル 駅"],shinjuku:["#555","新宿駅 西口"],sagamiono:["#1f5fa8","相模大野駅 北口"],tsuru:["#1f5fa8","鶴巻温泉駅"],tokaist:["#1f5fa8","東海大学前駅"],honatsugi:["#1f5fa8","本厚木駅 北口"],kitaguchi:["#555","駅 北口 案内表示"],suica:["#1c8c3c","Suica カード"],budokan:["#555","東海大学 湘南キャンパス 武道館"],kakueki:["#1f5fa8","小田急 各駅停車 表示"],limo:["#e07b00","成田空港 リムジンバス カウンター"],skyliner:["#1f2f6b","京成 スカイライナー 成田空港駅"]};
 const T=(k,show)=>{const t=TERMS[k];return `<button class="term" data-term="${k}">${LOOK[k]?`<i class="chip" style="background:${LOOK[k][0]}"></i>`:""}${show||t[0]} <span class="en">${t[1].split(" · ")[0]}</span></button>`};
-const JR={"日暮里":"Nippori","新松田":"Shin-Matsuda","松田":"Matsuda","御殿場":"Gotemba","河口湖":"Kawaguchiko","河口湖駅":"Kawaguchiko-eki","三島":"Mishima","三島駅":"Mishima-eki","新幹線":"Shinkansen","京都":"Kyōto","広島":"Hiroshima","宮島口":"Miyajima-guchi","宮島":"Miyajima","東京":"Tōkyō","品川":"Shinagawa","指定席":"Shiteiseki","下吉田":"Shimoyoshida","水道橋":"Suidōbashi","九段下":"Kudanshita","京都タワー":"Kyōto Tawā","小田原":"Odawara","鶴巻温泉":"Tsurumaki-Onsen","東海大学前":"Tōkai-Daigakumae","各駅停車":"Kakueki-teisha","片瀬江ノ島":"Katase-Enoshima","小田急線":"Odakyū-sen","急行":"Kyūkō","快速急行":"Kaisoku-kyūkō","成田空港":"Narita Kūkō","本厚木":"Hon-Atsugi","新宿":"Shinjuku","第1ターミナル":"Dai-ichi Tāminaru","北口":"Kita-guchi","コインロッカー":"Koin rokkā","ロマンスカー":"Romansukā"};
+const JR={"到着":"Tōchaku · Arrival","外国人":"Gaikokujin · Foreigners","手荷物受取所":"Tenimotsu uketorijo · Baggage Claim","電子申告ゲート":"Denshi shinkoku gēto · e-Declaration Gate","日暮里":"Nippori","新松田":"Shin-Matsuda","松田":"Matsuda","御殿場":"Gotemba","河口湖":"Kawaguchiko","河口湖駅":"Kawaguchiko-eki","三島":"Mishima","三島駅":"Mishima-eki","新幹線":"Shinkansen","京都":"Kyōto","広島":"Hiroshima","宮島口":"Miyajima-guchi","宮島":"Miyajima","東京":"Tōkyō","品川":"Shinagawa","指定席":"Shiteiseki","下吉田":"Shimoyoshida","水道橋":"Suidōbashi","九段下":"Kudanshita","京都タワー":"Kyōto Tawā","小田原":"Odawara","鶴巻温泉":"Tsurumaki-Onsen","東海大学前":"Tōkai-Daigakumae","各駅停車":"Kakueki-teisha","片瀬江ノ島":"Katase-Enoshima","小田急線":"Odakyū-sen","急行":"Kyūkō","快速急行":"Kaisoku-kyūkō","成田空港":"Narita Kūkō","本厚木":"Hon-Atsugi","新宿":"Shinjuku","第1ターミナル":"Dai-ichi Tāminaru","北口":"Kita-guchi","コインロッカー":"Koin rokkā","ロマンスカー":"Romansukā"};
 const TP=legs=>`<div class="tp"><span class="tpl">🚆 Transit Planner</span>${legs.map(([a,b])=>`<button class="tpb" data-tp-from="${a}" data-tp-to="${b}"><span dir="ltr">${a} → ${b}</span></button>`).join("")}</div>`;
 const J=(s,ro=1)=>`<span class="jp">${s}</span>${ro&&JR[s]?` <span class="rj">${JR[s]}</span>`:""}`;
 
@@ -519,9 +519,12 @@ const STEPS=[
   <div>נוחתים ב${T("narita")}, ${T("t1")}.</div>
   ${qrBox()}
   ${chk("land",[
-   "ביקורת גבולות (Immigration) ומכס (Customs): מראים את קודי ה־QR",
-   "להפעיל את ה־eSIM",
-   ["למשוך ין בכספומט של "+T("seven"),""]])}`},
+   ["יוצאים מהמטוס והולכים לפי השלטים Arrival "+J("到着")+" ו־Immigration. בדרך אפשר כבר להדליק את ה־eSIM ואת נדידת הנתונים","<span class='dur'>הליכה ארוכה, יש מסועים</span>"],
+   ["<b>ביקורת גבולות:</b> עומדים בתור של זרים, Foreign Passports "+J("外国人")+". מראים דרכון וקוד ה־QR מהאפליקציה (למעלה), ונותנים טביעת אצבעות ותמונה","<span class='dur'>20–40 דק׳ תור</span>"],
+   ["<b>איסוף מזוודות:</b> במסכים מחפשים את LY091 מתל אביב (TEL AVIV) ואת מספר המסוע. האזור נקרא Baggage Claim "+J("手荷物受取所"),"<span class='dur'>עגלות מזוודות בחינם, ליד המסועים</span>"],
+   ["<b>מכס:</b> סורקים את אותו קוד QR בעמדה האלקטרונית "+J("電子申告ゲート")+" (Electronic Declaration Gate) ועוברים בשער, או מראים לפקיד","<span class='dur'>אין מה להצהיר, הולכים בתור הירוק</span>"],
+   ["<b>אולם ההגעה:</b> לוודא שה־eSIM מחובר לאינטרנט, ולשלוח להירומי הודעה שנחתנו",""],
+   ["למשוך ין בכספומט של "+T("seven")+" באולם ההגעה, אם צריך עוד מזומן","<span class='dur'>לבחור לחייב בין, לא בשקלים</span>"]])}`},
  {id:"toHome",t:"מנריטה לבית",d:"חמישי 10.12 · יציאה ~15:00 · בבית ~18:30",html:()=>`
   <div class="hiromi"><b>⭐ המסלול המועדף: ${T("nex")} ← ${T("odakyu")}</b>
    <div>החלפה אחת בלבד (בשינג׳וקו), בלי פקקים, מושב שמור למזוודות. בערך 2.5 שעות עד ${T("tsuru")}. השלבים למטה.</div>
