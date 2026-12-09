@@ -225,6 +225,7 @@ body.vt-open{overflow:hidden;position:fixed;width:100%}
 .vtmid{flex:0 0 1px;background:#222;position:relative}
 .vtmid button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:1px solid #222;background:#fff;color:#222;font-size:13px;line-height:1;padding:0;z-index:1}
 .hiromi{border:1px solid #c9d3e1;background:#f5f8fc;border-radius:10px;padding:12px 14px;margin:6px 0 12px;display:grid;gap:6px}
+.chip{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:4px;vertical-align:1px}
 </style>
 </head>
 <body>
@@ -334,7 +335,7 @@ footer{margin-top:32px;font-size:13px;color:var(--muted);display:grid;gap:6px}
 </footer>
 </div>
 
-<div id="tip" hidden role="dialog"><div class="in"><div class="h" id="tipH"></div><div><span class="en" id="tipEn"></span> <span class="jp" id="tipJp"></span></div><div id="tipD"></div><button class="x" id="tipX">סגור</button></div></div>
+<div id="tip" hidden role="dialog"><div class="in"><div class="h" id="tipH"></div><div><span class="en" id="tipEn"></span> <span class="jp" id="tipJp"></span></div><div id="tipD"></div><a id="tipPic" target="_blank" rel="noopener" hidden>📷 איך זה נראה במציאות</a><button class="x" id="tipX">סגור</button></div></div>
 <div id="full" hidden role="dialog" aria-modal="true">
   <button id="close">סגור</button>
   <div class="ja" id="fJa"></div>
@@ -392,6 +393,8 @@ const TERMS={
  budokan:["בודוקאן","Budokan","武道館","אולם אמנויות הלחימה של הקמפוס. שם הדוג'ו של הימים המעשיים."],
  romance:["רומנסקאר","Romancecar","ロマンスカー","רכבת מהירה ונוחה של אודקיו, לבנה. מושבים שמורים בתוספת תשלום. קונים כרטיס בקופה של אודקיו."],
  kitaguchi:["יציאה צפונית","North Exit · Kita-guchi","北口","שם היציאה בתחנה. כך כתוב על השלטים."],
+ limo:["אוטובוס לימוזינה","Airport Limousine Bus","リムジンバス","אוטובוס מנריטה ליעדים בטוקיו ובסביבה. קונים כרטיס בדלפק האוטובוסים באולם ההגעה, ומשם יוצאים לרציף לפי מספר."],
+ skyliner:["סקייליינר","Keisei Skyliner","スカイライナー","רכבת מהירה של חברת קייסיי מנריטה לניפורי (日暮里) ולאואנו. לא של JR."],
  suica:["סוּאיקָה","Suica","Suica","כרטיס נסיעה נטען, כמו רב־קו. טוענים כסף ומעבירים בשער של כל רכבת (JR, אודקיו), אוטובוס, ואפילו בקופה של סבן־אילבן. באייפון אפשר להוסיף אותו ל־Apple Wallet. אחרת קונים כרטיס פיזי Welcome Suica לתיירים במכונה בשדה."],
  locker:["לוקרים","Coin Locker","コインロッカー","ארונות נעולים למזוודות בתחנות רכבת, בערך ¥400–700 ליום לפי הגודל. משלמים במטבעות או ב־Suica."],
  seven:["סבן־אילבן","7-Eleven","セブンイレブン","רשת מכולות. הכספומטים שלה מקבלים כרטיסי אשראי זרים."],
@@ -437,7 +440,8 @@ const TERMS={
  bus:["אוטובוס","Bus","バス","האוטובוסים הבין־עירוניים יוצאים מרציף ממוספר מול התחנה. משלמים ב־Suica או במזומן."],
  vjw:["Visit Japan Web","Visit Japan Web","","טופס ההגירה והמכס של יפן בגרסה דיגיטלית. לא ויזה: ישראלים לא צריכים ויזה עד 90 יום. לא חובה, אבל חוסך תור וטפסים בכתב יד. ממלאים באתר הרשמי vjw-lp.digital.go.jp, בחינם, ומקבלים קוד QR שסורקים בעמדה בנריטה יחד עם הדרכון. אתרים אחרים שמבקשים תשלום, או מציעים להסדיר JESTA, הם הונאה. JESTA עוד לא פועל (היעד 2028)."]
 };
-const T=(k,show)=>{const t=TERMS[k];return `<button class="term" data-term="${k}">${show||t[0]} <span class="en">${t[1].split(" · ")[0]}</span></button>`};
+const LOOK={jr:["#1c8c3c","JR東日本 みどりの窓口 看板"],nex:["#c41e24","成田エクスプレス 車両 ホーム"],odakyu:["#1f5fa8","小田急線 駅 改札 看板"],romance:["#1f5fa8","小田急ロマンスカー"],narita:["#555","成田空港 第1ターミナル 到着ロビー"],t1:["#555","成田空港 第1ターミナル 駅"],shinjuku:["#555","新宿駅 西口"],sagamiono:["#1f5fa8","相模大野駅 北口"],tsuru:["#1f5fa8","鶴巻温泉駅"],tokaist:["#1f5fa8","東海大学前駅"],honatsugi:["#1f5fa8","本厚木駅 北口"],kitaguchi:["#555","駅 北口 案内表示"],suica:["#1c8c3c","Suica カード"],budokan:["#555","東海大学 湘南キャンパス 武道館"],kakueki:["#1f5fa8","小田急 各駅停車 表示"],limo:["#e07b00","成田空港 リムジンバス カウンター"],skyliner:["#1f2f6b","京成 スカイライナー 成田空港駅"]};
+const T=(k,show)=>{const t=TERMS[k];return `<button class="term" data-term="${k}">${LOOK[k]?`<i class="chip" style="background:${LOOK[k][0]}"></i>`:""}${show||t[0]} <span class="en">${t[1].split(" · ")[0]}</span></button>`};
 const JR={"日暮里":"Nippori","新松田":"Shin-Matsuda","松田":"Matsuda","御殿場":"Gotemba","河口湖":"Kawaguchiko","河口湖駅":"Kawaguchiko-eki","三島":"Mishima","三島駅":"Mishima-eki","新幹線":"Shinkansen","京都":"Kyōto","広島":"Hiroshima","宮島口":"Miyajima-guchi","宮島":"Miyajima","東京":"Tōkyō","品川":"Shinagawa","指定席":"Shiteiseki","下吉田":"Shimoyoshida","水道橋":"Suidōbashi","九段下":"Kudanshita","京都タワー":"Kyōto Tawā","小田原":"Odawara","鶴巻温泉":"Tsurumaki-Onsen","東海大学前":"Tōkai-Daigakumae","各駅停車":"Kakueki-teisha","片瀬江ノ島":"Katase-Enoshima","小田急線":"Odakyū-sen","急行":"Kyūkō","快速急行":"Kaisoku-kyūkō","成田空港":"Narita Kūkō","本厚木":"Hon-Atsugi","新宿":"Shinjuku","第1ターミナル":"Dai-ichi Tāminaru","北口":"Kita-guchi","コインロッカー":"Koin rokkā","ロマンスカー":"Romansukā"};
 const TP=legs=>`<div class="tp"><span class="tpl">🚆 Transit Planner</span>${legs.map(([a,b])=>`<button class="tpb" data-tp-from="${a}" data-tp-to="${b}"><span dir="ltr">${a} → ${b}</span></button>`).join("")}</div>`;
 const J=(s,ro=1)=>`<span class="jp">${s}</span>${ro&&JR[s]?` <span class="rj">${JR[s]}</span>`:""}`;
@@ -519,8 +523,8 @@ const STEPS=[
   <div class="hiromi"><b>הירומי (המארחת) המליצה, 9.12:</b>
    <div>הכי קל מנריטה:</div>
    <div>1. <b>אוטובוס מהיר</b> עד ${T("sagamiono")}, היציאה הצפונית (North Exit). משם רכבת ${T("odakyu")} לכיוון אודווארה ${J("小田原")} עד ${T("tsuru")}.</div>
-   <div>2. <b>אוטובוס לימוזינה</b> עד ${T("shinjuku")}, היציאה המערבית (West Exit), ומשם ${T("odakyu")}.</div>
-   <div>3. רכבת <b>סקייליינר</b> של קייסיי עד ניפורי ${J("日暮里")}, קו יאמאנוטה עד ${T("shinjuku")}, ומשם ${T("odakyu")}.</div>
+   <div>2. <b>${T("limo","אוטובוס לימוזינה")}</b> עד ${T("shinjuku")}, היציאה המערבית (West Exit), ומשם ${T("odakyu")}.</div>
+   <div>3. רכבת <b>${T("skyliner")}</b> של קייסיי עד ניפורי ${J("日暮里")}, קו יאמאנוטה עד ${T("shinjuku")}, ומשם ${T("odakyu")}.</div>
    <div>🚗 <b>היא תאסוף אותנו מתחנת ${T("tsuru")}.</b> לשלוח לה הודעה ב־Airbnb ברגע שיודעים בערך מתי מגיעים.</div>
    <div class="sub">את האוטובוסים קונים בדלפק האוטובוסים באולם ההגעה בנריטה. התוכנית שלמטה (נריטה אקספרס) נשארת כגיבוי.</div>
   </div>
@@ -802,7 +806,7 @@ try{if(localStorage.getItem("jp26:loc")==="1")startLoc()}catch(e){}
 
 <script>
 document.addEventListener("click",e=>{const b=e.target.closest("[data-term]");if(!b)return;e.preventDefault();e.stopPropagation();const t=TERMS[b.dataset.term];
- tipH.textContent=t[0];tipEn.textContent=t[1];tipJp.textContent=t[2];tipD.textContent=t[3];tip.hidden=false},true);
+ tipH.textContent=t[0];tipEn.textContent=t[1];tipJp.textContent=t[2];tipD.textContent=t[3];const L=LOOK[b.dataset.term];tipPic.hidden=!L;if(L)tipPic.href="https://www.google.com/search?tbm=isch&q="+encodeURIComponent(L[1]);tip.hidden=false},true);
 tipX.onclick=()=>tip.hidden=true;
 </script>
 
