@@ -634,7 +634,7 @@ const STEPS=[
   </dl>`}
 ];
 
-const QRS=[["barak","ברק","https://drive.google.com/file/d/1AgxEzRu91km1HvsMsf5x671hresGA0fr/view","https://drive.google.com/file/d/18wPAfUUlffbaTOtcX4OUWs64YNhCt5bX/view"],["amit","עמית","https://drive.google.com/file/d/1boIlaf3EU4ZaDT0UnGZ_J25mdeQoYWt-/view","https://drive.google.com/file/d/1s-pRqLK1_pXu7QORVbxz2fLln3uTaHxv/view"]];
+const QRS=[["barak","ברק","https://drive.google.com/file/d/17b_liX1PxdwPnxrrsbN11Q8qRRrBdcG1/view","https://drive.google.com/file/d/1IjzjE4K5d0D7KnavL_OkFxpAZtzL1Y8p/view"],["amit","עמית","https://drive.google.com/file/d/1uRK7HTS-R3khJKu_10dA8yl2D5Jf74Pb/view","https://drive.google.com/file/d/1KhstPxhe8q-5hrKu3RO0Li1O2rCazFGV/view"]];
 function qrBox(){return `<div class="qrbox"><div class="qrh">קודי QR לכניסה (Visit Japan Web)</div><div class="qrgrid">${QRS.map(([k,n,u,pf])=>`<div class="qrcell"><div class="qrn">${n}</div><img src="qr-${k}.png" class="qrimg" data-qrfull="${k}" alt="QR ${n}"><a href="${pf}" target="_blank" rel="noopener">כל הפרטים (PDF)</a></div>`).join("")}</div><div class="sub">לחיצה על הקוד פותחת אותו על כל המסך. לחיצה נוספת סוגרת.</div></div>`}
 document.addEventListener("click",e=>{const f=e.target.closest("[data-qrfull]");if(f){const o=document.createElement("div");o.className="qrfull";o.innerHTML=`<img src="${f.src}"><div class="qrfn">${f.alt.replace("QR ","")}</div>`;o.onclick=()=>o.remove();document.body.appendChild(o)}});
 const store={get(k,d){try{const v=localStorage.getItem("jp26:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("jp26:"+k,JSON.stringify(v))}catch(e){}},
