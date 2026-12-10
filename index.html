@@ -361,7 +361,7 @@ const CARDS={
  tsuru:{he:"אנחנו רוצים להגיע לתחנת צורומקי אונסן",ja:"鶴巻温泉駅まで\n行きたいです",ro:"Tsurumaki-Onsen eki made ikitai desu"},
  stoptsuru:{he:"הרכבת הזאת עוצרת בצורומקי אונסן?",ja:"この電車は\n鶴巻温泉に止まりますか？",ro:"Kono densha wa Tsurumaki-Onsen ni tomarimasu ka?"},
  konaya:{he:"למאפייה Konaya (למונית)",ja:"パン屋の「こなや」まで\nお願いします",addr:"〒257-0003 神奈川県秦野市南矢名1-11-11",ro:"Pan-ya no Konaya made onegaishimasu"},
- campus:{he:"לקמפוס אוניברסיטת טוקאי, בניין 15",ja:"東海大学 湘南キャンパス\n15号館まで\nお願いします",addr:"神奈川県平塚市北金目4-1-1",ro:"Tōkai Daigaku Shōnan Kyanpasu, jūgo-gōkan made onegaishimasu"},
+ campus:{he:"לקמפוס שונאן של אוניברסיטת טוקאי (הירטסוקה), לשער הכי קרוב לבניין 15. לא קמפוס איסהארה (בית החולים)",ja:"東海大学 湘南キャンパス\n（平塚市北金目）\n15号館に一番近い門まで\nお願いします\n※伊勢原キャンパス（病院）\nではありません",addr:"神奈川県平塚市北金目4-1-1",ro:"Tōkai Daigaku Shōnan Kyanpasu (Hiratsuka-shi Kitakaname), jūgo-gōkan ni ichiban chikai mon made onegaishimasu. Isehara Kyanpasu (byōin) de wa arimasen"},
  bldg:{he:"איפה בניין 15? איפה הבודוקאן?",ja:"15号館はどこですか？\n武道館はどこですか？",ro:"Jūgo-gōkan wa doko desu ka? Budōkan wa doko desu ka?"},
  tokaist:{he:"לתחנת טוקאי־דאיגקומאה, בבקשה",ja:"東海大学前駅まで\nお願いします",ro:"Tōkai-Daigakumae eki made onegaishimasu"},
  nexback:{he:"כרטיס נריטה אקספרס לנריטה טרמינל 1, שני אנשים",ja:"成田エクスプレスで\n成田空港 第1ターミナルまで\n大人2枚お願いします",ro:"Narita Kūkō dai-ichi tāminaru made, otona ni-mai onegaishimasu"},
@@ -576,10 +576,11 @@ const STEPS=[
   <div class="sub">הרשמה לכנס <span class="price paid">✓ שולם £140</span> · <a href="https://mail.google.com/mail/u/0/#search/filename%3A%222026_Conference%20Schedule.pdf%22" target="_blank" rel="noopener">📄 התוכנית המלאה (PDF)</a></div>
   <div class="key">היום בחדר ההרצאות, <b>בלי ג׳ודוגי</b>. מי שמציג: להביא את המצגת ב־USB ולתת לג׳ייד (Jade) בהרשמה. ביום שבת וראשון מביאים ג׳ודוגי.</div>
   ${chk("day1",[
-   ["☕ יוצאים מהבית ב־08:00 במונית ל־Konaya, מאפייה עם קפה וישיבה (פתוחה מ־08:00), ליד "+T("tokaist")+". משם כ־15–20 דקות ברגל לקמפוס (הערכה), או מונית קצרה","<span class='price'>קפה בערך ¥220</span> "+sh("konaya","להראות לנהג")+" <a href='https://www.google.com/maps/search/?api=1&query=Konaya&query_place_id=ChIJIXpWQHepGWAROL1a7sm1n3k' target='_blank' rel='noopener'>במפה</a> · <a href='https://www.google.com/maps/dir/?api=1&origin=35.373204,139.272866&destination=Tokai+University+Building+15+Hiratsuka&travelmode=walking' target='_blank' rel='noopener'>🚶 הליכה לקמפוס</a>"],
+   ["יוצאים מהבית ב־08:20–08:30 במונית ישר לקמפוס (או רכבת תחנה אחת ל"+T("tokaist")+" והליכה)","<span class='price'>מונית: בערך ¥1,300–1,800</span> "+sh("campus","להראות לנהג")],
    ["מגיעים ל"+T("bldg15")+", קומה 6, ומשם לפי השלטים מהמעלית, עד 09:30 (הרשמה מ־09:15)",sh("bldg","לשאול איפה")],
    "USB עם המצגות לג׳ייד בהרשמה",
    "מסיבת פתיחה ב־Com Square ב־18:30"])}
+  <div class="sub">☕ <b>אופציה, רק אם נספיק:</b> לצאת כבר ב־08:00 במונית למאפייה Konaya (פתוחה מ־08:00, יש ישיבה, קפה בערך ¥220), ליד ${T("tokaist")}. לצאת משם עד 08:50 לכל המאוחר. ברגל לקמפוס בערך 15–20 דקות (הערכה), או מונית קצרה עם הכרטיס לנהג. אם יוצאים מאוחר, מדלגים ונוסעים ישר לקמפוס. ${sh("konaya","כרטיס לנהג")} <a href='https://www.google.com/maps/search/?api=1&query=Konaya&query_place_id=ChIJIXpWQHepGWAROL1a7sm1n3k' target='_blank' rel='noopener'>במפה</a> · <a href='https://www.google.com/maps/dir/?api=1&origin=35.373204,139.272866&destination=Tokai+University+Building+15+Hiratsuka&travelmode=walking' target='_blank' rel='noopener'>🚶 הליכה לקמפוס</a></div>
   ${prog("day1")}
   <div class="sub">חלופה: המדריך של הכנס, Jim Feenan, אוסף ב־08:15 מה${T("kitaguchi")} של ${T("honatsugi")} (תיק עם לוגו הכנס). זה בכיוון ההפוך מאיתנו.</div>
   <div class="links"><a href="https://maps.app.goo.gl/iDLz8eWqA8Z6Yavk6" target="_blank" rel="noopener">הקמפוס במפה</a></div>`},
