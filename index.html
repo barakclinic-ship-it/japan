@@ -360,6 +360,7 @@ const CARDS={
  home:{he:"לכתובת הבית שלנו (למונית)",ja:"この住所まで\nお願いします",addr:"〒257-0001 神奈川県秦野市鶴巻北2-12-2",ro:"Kono jūsho made onegai shimasu"},
  tsuru:{he:"אנחנו רוצים להגיע לתחנת צורומקי אונסן",ja:"鶴巻温泉駅まで\n行きたいです",ro:"Tsurumaki-Onsen eki made ikitai desu"},
  stoptsuru:{he:"הרכבת הזאת עוצרת בצורומקי אונסן?",ja:"この電車は\n鶴巻温泉に止まりますか？",ro:"Kono densha wa Tsurumaki-Onsen ni tomarimasu ka?"},
+ konaya:{he:"למאפייה Konaya (למונית)",ja:"パン屋の「こなや」まで\nお願いします",addr:"〒257-0003 神奈川県秦野市南矢名1-11-11",ro:"Pan-ya no Konaya made onegaishimasu"},
  campus:{he:"לקמפוס אוניברסיטת טוקאי, בניין 15",ja:"東海大学 湘南キャンパス\n15号館まで\nお願いします",addr:"神奈川県平塚市北金目4-1-1",ro:"Tōkai Daigaku Shōnan Kyanpasu, jūgo-gōkan made onegaishimasu"},
  bldg:{he:"איפה בניין 15? איפה הבודוקאן?",ja:"15号館はどこですか？\n武道館はどこですか？",ro:"Jūgo-gōkan wa doko desu ka? Budōkan wa doko desu ka?"},
  tokaist:{he:"לתחנת טוקאי־דאיגקומאה, בבקשה",ja:"東海大学前駅まで\nお願いします",ro:"Tōkai-Daigakumae eki made onegaishimasu"},
@@ -575,7 +576,7 @@ const STEPS=[
   <div class="sub">הרשמה לכנס <span class="price paid">✓ שולם £140</span> · <a href="https://mail.google.com/mail/u/0/#search/filename%3A%222026_Conference%20Schedule.pdf%22" target="_blank" rel="noopener">📄 התוכנית המלאה (PDF)</a></div>
   <div class="key">היום בחדר ההרצאות, <b>בלי ג׳ודוגי</b>. מי שמציג: להביא את המצגת ב־USB ולתת לג׳ייד (Jade) בהרשמה. ביום שבת וראשון מביאים ג׳ודוגי.</div>
   ${chk("day1",[
-   ["יוצאים מהבית ב־08:20–08:30 במונית (או רכבת תחנה אחת ל"+T("tokaist")+" והליכה)","<span class='price'>מונית: בערך ¥1,300–1,800</span> "+sh("campus","להראות לנהג")],
+   ["☕ יוצאים מהבית ב־08:00 במונית ל־Konaya, מאפייה עם קפה וישיבה (פתוחה מ־08:00), ליד "+T("tokaist")+". משם כ־15–20 דקות ברגל לקמפוס (הערכה), או מונית קצרה","<span class='price'>קפה בערך ¥220</span> "+sh("konaya","להראות לנהג")+" <a href='https://www.google.com/maps/search/?api=1&query=Konaya&query_place_id=ChIJIXpWQHepGWAROL1a7sm1n3k' target='_blank' rel='noopener'>במפה</a> · <a href='https://www.google.com/maps/dir/?api=1&origin=35.373204,139.272866&destination=Tokai+University+Building+15+Hiratsuka&travelmode=walking' target='_blank' rel='noopener'>🚶 הליכה לקמפוס</a>"],
    ["מגיעים ל"+T("bldg15")+", קומה 6, ומשם לפי השלטים מהמעלית, עד 09:30 (הרשמה מ־09:15)",sh("bldg","לשאול איפה")],
    "USB עם המצגות לג׳ייד בהרשמה",
    "מסיבת פתיחה ב־Com Square ב־18:30"])}
