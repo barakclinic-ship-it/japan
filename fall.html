@@ -3,56 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f5f1">
 <title>Falling Default Lab</title>
-<meta name="description" content="Assign each falling technique to the situation it fits best, for one shared virtual patient.">
+<meta name="description" content="Sort falling techniques by situation for one shared virtual patient.">
 <style>
-:root{--bg:#f6f5f1;--card:#fff;--ink:#1b1d21;--mute:#666b73;--line:#dcd9d2;
- --hv:#c8452f;--hvb:#fbe9e5;--lv:#2f7d4f;--lvb:#e5f3ea;--nt:#b07b12;--ntb:#fbf1dc;--acc:#1d3f6e}
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1b1d21;--mute:#626770;--line:#dcd9d2;
+ --hv:#c8452f;--hvb:#fbe9e5;--lv:#2f7d4f;--lvb:#e5f3ea;--nt:#a8740c;--ntb:#fbf1dc;--acc:#1d3f6e;
+ --B:#2459b3;--Bb:#e7eefb;--F:#7a3fb0;--Fb:#f2eafb}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{padding:16px 16px calc(24px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto;overscroll-behavior:none}
-h1{font-size:22px;margin:4px 0 2px;letter-spacing:-.01em}
-.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
-.patient{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px}
-.patient h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 8px}
-.patient dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:15px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Hiragino Sans",sans-serif}
+body{padding:0 max(14px,env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));max-width:760px;margin:0 auto}
+h1{font-size:21px;margin:6px 0 2px;letter-spacing:-.01em;line-height:1.2}
+.sub{color:var(--mute);font-size:14px;margin:0 0 12px}
+button{font:inherit;border:0;border-radius:12px;padding:12px 16px;cursor:pointer;touch-action:manipulation;color:inherit}
+/* top: language */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);padding-top:env(safe-area-inset-top);margin:0 calc(-1*max(14px,env(safe-area-inset-left)))}
+.langs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.langs::-webkit-scrollbar{display:none}
+.lg{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:14px;white-space:nowrap}
+.lg .fl{font-size:22px;line-height:1}
+.lg.on{border-color:var(--ink);background:var(--ink);color:#fff;font-weight:700}
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:0 14px 10px}
+.stp{padding:9px 6px;border-radius:12px;font-size:14px;font-weight:700;background:#fff;border:2px solid var(--line);color:var(--mute);line-height:1.15}
+.stp small{display:block;font-weight:500;font-size:11.5px;opacity:.85}
+.stp.B.on{background:var(--B);border-color:var(--B);color:#fff}.stp.F.on{background:var(--F);border-color:var(--F);color:#fff}.stp.M.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.stp.ok:not(.on){border-color:currentColor}.stp.B.ok:not(.on){color:var(--B)}.stp.F.ok:not(.on){color:var(--F)}
+/* patient */
+details.patient{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:4px 0 12px}
+details.patient summary{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);font-weight:700;cursor:pointer;list-style-position:inside}
+.patient dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:8px 0 2px;font-size:15px}
 .patient dt{color:var(--mute)}.patient dd{margin:0;font-weight:600}
-.hint{font-size:14px;color:var(--mute);margin:0 0 8px}
-.pools{display:grid;gap:10px;margin-bottom:14px}.ph{margin:0 0 6px;font-size:13px;color:var(--mute)}
-@media(min-width:640px){.pools{grid-template-columns:1fr 1fr}}
-.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:10px;border:2px dashed var(--line);border-radius:14px;background:#fbfaf7}
-.pool.empty::after{content:"All placed ✓";color:var(--mute);font-size:14px;align-self:center}
-.tech{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;box-shadow:0 1px 2px rgba(0,0,0,.06);max-width:100%}
-.tech b{display:block;font-size:15px}.tech span{display:block;font-size:12.5px;color:var(--mute)}
-.tech.sel{outline:3px solid var(--acc);outline-offset:1px}
-.ghost{position:fixed;z-index:50;pointer-events:none;opacity:.92;transform:rotate(-2deg);box-shadow:0 10px 24px rgba(0,0,0,.2)}
-.zones{display:grid;gap:10px}
-.col{border-radius:14px;padding:10px}.col h3{margin:0 0 2px;font-size:16px}.col>p{margin:0 0 8px;font-size:13px;color:var(--mute)}
-.col.hv{background:var(--hvb)}.col.hv h3{color:var(--hv)}.col.lv{background:var(--lvb)}.col.lv h3{color:var(--lv)}.col.nt{background:var(--ntb)}.col.nt h3{color:var(--nt)}
-.zone{border-radius:10px;padding:8px;min-height:64px;border:2px dashed rgba(0,0,0,.12);background:rgba(255,255,255,.55);margin-top:8px;transition:border-color .15s}
-.zone h4{margin:0 0 6px;font-size:13px;color:var(--mute);font-weight:600}
-.zone .drop{display:flex;flex-wrap:wrap;gap:8px;min-height:40px}
-.zone.over,.zone.target{border-color:var(--acc);border-style:solid}
-.bar{display:flex;gap:8px;align-items:center;margin:16px 0 0;flex-wrap:wrap}
-button{font:inherit;border:0;border-radius:12px;padding:12px 16px;cursor:pointer}
-.primary{background:var(--acc);color:#fff;font-weight:600}.primary:disabled{opacity:.4}
+/* window */
+.win{border-radius:18px;padding:12px;margin-bottom:12px;border:2px solid}
+.win.B{background:var(--Bb);border-color:var(--B)}.win.F{background:var(--Fb);border-color:var(--F)}
+.wh{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}
+.wh h2{margin:0;font-size:22px}.win.B .wh h2{color:var(--B)}.win.F .wh h2{color:var(--F)}
+.wh .cnt{margin-inline-start:auto;font-size:13px;font-weight:700;color:var(--mute)}
+.hint{font-size:13.5px;color:var(--mute);margin:0 0 10px}
+.pl{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:4px 2px 6px}
+.pool{display:grid;gap:8px;padding:8px;border-radius:14px;background:rgba(255,255,255,.6);border:2px dashed rgba(0,0,0,.15);min-height:52px}
+.pool.empty{display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:14px}
+.tech{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px;box-shadow:0 1px 2px rgba(0,0,0,.06);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.win.B .tech{border-inline-start:5px solid var(--B)}.win.F .tech{border-inline-start:5px solid var(--F)}
+.tech b{display:block;font-size:15.5px;line-height:1.25}
+.tech .en{display:block;font-size:12px;color:var(--mute)}
+.tech .ds{display:block;font-size:13px;color:var(--mute);margin-top:1px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.pick button{padding:9px 4px;font-size:13.5px;font-weight:700;color:#fff;border-radius:10px;min-height:40px;line-height:1.1}
+.p1{background:var(--hv)}.p2{background:var(--lv)}.p3{background:var(--nt)}
+.boxes{display:grid;gap:8px;margin-top:10px}
+@media(min-width:620px){.boxes{grid-template-columns:repeat(3,1fr)}}
+.box{border-radius:14px;padding:9px;border:2px solid transparent;min-height:86px}
+.box.hv{background:var(--hvb)}.box.lv{background:var(--lvb)}.box.nt{background:var(--ntb)}
+.box h3{margin:0;font-size:15px}.box.hv h3{color:var(--hv)}.box.lv h3{color:var(--lv)}.box.nt h3{color:var(--nt)}
+.box p{margin:0 0 6px;font-size:12px;color:var(--mute)}
+.box .drop{display:grid;gap:6px}
+.box.over{border-color:var(--ink)}
+.chip{display:flex;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:7px 6px 7px 10px;font-size:14px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.chip span{flex:1;min-width:0}
+.chip button{padding:4px 9px;font-size:16px;background:#f0efeb;border-radius:8px;color:var(--mute)}
+.ghost{position:fixed;z-index:50;pointer-events:none;opacity:.93;transform:rotate(-2deg);box-shadow:0 12px 26px rgba(0,0,0,.22)}
+/* bottom bar */
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(246,245,241,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.bottom .in{max-width:760px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.primary{background:var(--acc);color:#fff;font-weight:700;flex:1;min-height:50px;font-size:16px}.primary:disabled{opacity:.4}
+.primary.B{background:var(--B)}.primary.F{background:var(--F)}
 .ghostbtn{background:transparent;color:var(--acc);text-decoration:underline;padding:12px 6px}
-.count{color:var(--mute);font-size:14px;margin-inline-start:auto}
-#result{display:none}
-.res{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
-.res h3{margin:0 0 6px;font-size:15px}.res ul{margin:0;padding-inline-start:18px}
-.q{background:#1b1d21;color:#fff;border-radius:14px;padding:14px;margin:12px 0;font-size:15px}
-.q b{color:#ffd27a}
-/* setup */
-#setup{display:none}
+/* result */
+.rwin{border-radius:16px;padding:10px 12px;margin-bottom:10px;border:2px solid}
+.rwin.B{background:var(--Bb);border-color:var(--B)}.rwin.F{background:var(--Fb);border-color:var(--F)}
+.rwin h2{margin:0 0 6px;font-size:18px}.rwin.B h2{color:var(--B)}.rwin.F h2{color:var(--F)}
+.rrow{background:#fff;border-radius:10px;padding:7px 10px;margin-top:6px;font-size:14px}
+.rrow b{display:block;font-size:13px}.rrow.hv b{color:var(--hv)}.rrow.lv b{color:var(--lv)}.rrow.nt b{color:var(--nt)}
+.q{background:#1b1d21;color:#fff;border-radius:14px;padding:14px;margin:12px 0;font-size:15px}.q b{color:#ffd27a}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom));background:#1b1d21;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:99;max-width:90vw;text-align:center}
+[dir=rtl] .chip{padding:7px 10px 7px 6px}
+/* setup + stats (organiser pages) */
+#setup,#stats{display:none;padding-top:14px}
 label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
-textarea,input{width:100%;font:inherit;font-size:15px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+textarea,input{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff}
 textarea{min-height:130px}
+.bar{display:flex;gap:8px;align-items:center;margin:16px 0 0;flex-wrap:wrap}
+.bar .primary{flex:0 0 auto}
+.count{color:var(--mute);font-size:14px;margin-inline-start:auto}
 #qrwrap{display:none;position:fixed;inset:0;background:#fff;z-index:90;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:16px}
 #qrwrap p{font-size:20px;font-weight:700;margin:0;text-align:center}
 #qr img,#qr canvas{width:min(80vw,70vh)!important;height:auto!important}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));background:#1b1d21;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:99}
-
 .st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
 .st h2{font-size:16px;margin:0 0 10px}
 .row{display:grid;grid-template-columns:minmax(110px,1.1fr) 3fr;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
@@ -62,55 +99,26 @@ textarea{min-height:130px}
 .b1{background:var(--hv)}.b2{background:var(--lv)}.b3{background:var(--nt)}
 .tag{font-size:11.5px;color:var(--mute)}.tag.split{color:#b3261e;font-weight:700}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin:6px 0}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px}
-@media(min-width:640px){.zones{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 
-<main id="game">
- <h1 id="title">Falling Default Lab</h1>
- <p class="sub" id="subtitle">Same patient. Same techniques. Your call.</p>
-
- <section class="patient" aria-label="Virtual patient">
-  <h2>Virtual patient · fixed data</h2>
-  <dl id="pdata"></dl>
- </section>
-
- <p class="hint">Drag each technique into the situation and direction where it is the <b>best default for this patient</b>. On a phone you can also tap a technique, then tap a box.</p>
- <div class="pools"><div><h4 class="ph">↑ Forward techniques</h4><div class="pool" id="poolf" data-zone="poolf"></div></div><div><h4 class="ph">↓ Backward techniques</h4><div class="pool" id="poolb" data-zone="poolb"></div></div></div>
-
- <div class="zones">
-  <div class="col hv"><h3>High Velocity</h3><p>Fast, forceful fall</p>
-   <div class="zone hv" data-zone="hvf"><h4>↑ Forward</h4><div class="drop"></div></div>
-   <div class="zone hv" data-zone="hvb"><h4>↓ Backward</h4><div class="drop"></div></div>
-  </div>
-  <div class="col lv"><h3>Low Velocity</h3><p>Slow fall, time to control it</p>
-   <div class="zone lv" data-zone="lvf"><h4>↑ Forward</h4><div class="drop"></div></div>
-   <div class="zone lv" data-zone="lvb"><h4>↓ Backward</h4><div class="drop"></div></div>
-  </div>
-  <div class="col nt"><h3>No Time to Fully React</h3><p>Surprise, no time to choose</p>
-   <div class="zone nt" data-zone="ntf"><h4>↑ Forward</h4><div class="drop"></div></div>
-   <div class="zone nt" data-zone="ntb"><h4>↓ Backward</h4><div class="drop"></div></div>
+<div id="game">
+ <div class="top">
+  <div class="langs" id="langs" role="radiogroup" aria-label="Language"></div>
+  <div class="steps">
+   <button class="stp B" data-step="b" id="stB"></button>
+   <button class="stp F" data-step="f" id="stF"></button>
+   <button class="stp M" data-step="m" id="stM"></button>
   </div>
  </div>
+ <h1 id="title"></h1>
+ <p class="sub" id="subtitle"></p>
+ <details class="patient" id="patient"><summary id="vpT"></summary><dl id="pdata"></dl></details>
+ <div id="view"></div>
+</div>
 
- <div class="bar">
-  <button class="primary" id="done" disabled>See my map</button>
-  <button class="ghostbtn" id="reset">Start over</button>
-  <span class="count" id="count"></span>
- </div>
-</main>
-
-<section id="result">
- <h1>Your default map</h1>
- <p class="sub">For this patient only.</p>
- <div id="resList"></div>
- <div class="q">Question for the group: <b>which box would you trust in real life?</b> In “No Time to Fully React” the patient cannot choose a technique. So the default has to be the fall that survives that box.</div>
- <div class="bar">
-  <button class="primary" id="share">Send my answer (WhatsApp)</button>
-  <button class="ghostbtn" id="back">Change my answers</button>
- </div>
-</section>
+<div class="bottom" id="bottom"><div class="in"><button class="primary" id="nextBtn"></button><button class="ghostbtn" id="resetBtn"></button></div></div>
 
 <section id="setup">
  <h1>Workshop setup</h1>
@@ -143,82 +151,143 @@ textarea{min-height:130px}
 <script>
 const DEF={
  t:"When Falling Techniques Conflict",
- s:"Workshop · Amit & Barak Hadad · Same patient, same techniques, your call",
+ s:"Workshop · Amit & Barak Hadad",
  p:[["Age","72"],["Sex","Female"],["Height","158 cm"],["Weight","66 kg"],["Bone status","Osteopenia"],["History","Right wrist fracture (5 years ago)"],["Joints","Mild knee osteoarthritis"],["Martial arts","None"]],
  k:[["One-hand slide","Or two hands","f"],["One-hand slide to the back","Diagonal","f"],["Eccentric hands","Palms, no slide, controlled","f"],["Forearms","Land on the forearms","f"],["Adapted forearm roll","One forearm supinated, angled","f"],["Full forward roll","All the way over","f"],
   ["Symmetric backward","Judo style","b"],["Side, last hand – low","Hand lands last","b"],["Side, last hand – high","Head on the hand","b"],["Side, first hand","Hand lands first and slides","b"],["Side, no hands","Bend, twist, roll","b"],["Full backward roll","All the way over","b"]]
 };
+const LANGS=[["en","🇬🇧","English"],["ja","🇯🇵","日本語"],["sv","🇸🇪","Svenska"],["nl","🇳🇱","Nederlands"],["fr","🇧🇪","Français"],["pt","🇧🇷","Português"],["de","🇩🇪","Deutsch"],["da","🇩🇰","Dansk"],["el","🇬🇷","Ελληνικά"],["hu","🇭🇺","Magyar"],["he","🇮🇱","עברית"]];
+const UI={
+en:{vp:"Virtual patient · fixed data",hint:"Sort the 6 techniques: tap a colour button on a card (or drag the card) to put it in the situation where it is the best default for this patient.",fwd:"Forward",bwd:"Backward",map:"My map",hv:"High velocity",lv:"Low velocity",nt:"No time to react",hvd:"Fast, forceful fall",lvd:"Slow fall, time to control it",ntd:"Surprise, no time to choose",hvS:"High",lvS:"Low",ntS:"No time",pool:"Techniques to sort",empty:"All sorted ✓",next:"Next",done:"See my map",left:"{n} left",send:"Send my answer (WhatsApp)",change:"Change answers",reset:"Start over",q:"Question for the group: <b>which box would you trust in real life?</b> With no time to react, the patient cannot choose a technique. So the default has to be the fall that works there too.",none:"nothing",yourMap:"Your default map",forThis:"For this patient only.",back:"Back to pool",wrong:"Finish both windows first"},
+ja:{vp:"仮想患者・固定データ",hint:"6つのテクニックを分類してください。カードの色ボタンをタップ（またはドラッグ）して、この患者にとって最適なデフォルトとなる状況に入れます。",fwd:"前方",bwd:"後方",map:"マイマップ",hv:"高速",lv:"低速",nt:"反応する時間がない",hvd:"速く強い転倒",lvd:"ゆっくりした転倒・制御する時間がある",ntd:"不意の転倒・選ぶ時間がない",hvS:"高速",lvS:"低速",ntS:"時間なし",pool:"分類するテクニック",empty:"すべて分類済み ✓",next:"次へ",done:"マップを見る",left:"残り{n}",send:"回答を送信（WhatsApp）",change:"回答を変更",reset:"最初から",q:"グループへの質問：<b>現実で信頼できるのはどの箱？</b>反応する時間がなければ、患者はテクニックを選べません。だからデフォルトは、その状況でも機能する転倒でなければなりません。",none:"なし",yourMap:"あなたのデフォルトマップ",forThis:"この患者の場合のみ。",back:"戻す",wrong:"先に両方のウィンドウを完了してください"},
+sv:{vp:"Virtuell patient · fasta data",hint:"Sortera de 6 teknikerna: tryck på en färgknapp på kortet (eller dra kortet) för att lägga det i den situation där det är bästa standardvalet för patienten.",fwd:"Framåt",bwd:"Bakåt",map:"Min karta",hv:"Hög hastighet",lv:"Låg hastighet",nt:"Ingen tid att reagera",hvd:"Snabbt, kraftigt fall",lvd:"Långsamt fall, tid att kontrollera",ntd:"Överraskning, ingen tid att välja",hvS:"Hög",lvS:"Låg",ntS:"Ingen tid",pool:"Tekniker att sortera",empty:"Allt sorterat ✓",next:"Nästa",done:"Visa min karta",left:"{n} kvar",send:"Skicka mitt svar (WhatsApp)",change:"Ändra svar",reset:"Börja om",q:"Fråga till gruppen: <b>vilken ruta skulle du lita på i verkligheten?</b> Utan tid att reagera kan patienten inte välja teknik. Standardvalet måste därför vara det fall som fungerar även där.",none:"inget",yourMap:"Din standardkarta",forThis:"Endast för den här patienten.",back:"Tillbaka",wrong:"Gör klart båda fönstren först"},
+nl:{vp:"Virtuele patiënt · vaste gegevens",hint:"Sorteer de 6 technieken: tik op een kleurknop op de kaart (of sleep de kaart) om hem in de situatie te zetten waarin hij de beste standaard is voor deze patiënt.",fwd:"Voorwaarts",bwd:"Achterwaarts",map:"Mijn kaart",hv:"Hoge snelheid",lv:"Lage snelheid",nt:"Geen tijd om te reageren",hvd:"Snelle, krachtige val",lvd:"Langzame val, tijd om te controleren",ntd:"Verrassing, geen tijd om te kiezen",hvS:"Hoog",lvS:"Laag",ntS:"Geen tijd",pool:"Te sorteren technieken",empty:"Alles gesorteerd ✓",next:"Volgende",done:"Toon mijn kaart",left:"nog {n}",send:"Stuur mijn antwoord (WhatsApp)",change:"Antwoorden wijzigen",reset:"Opnieuw beginnen",q:"Vraag aan de groep: <b>op welk vak zou je in het echt vertrouwen?</b> Zonder tijd om te reageren kan de patiënt geen techniek kiezen. De standaard moet dus de val zijn die daar ook werkt.",none:"niets",yourMap:"Jouw standaardkaart",forThis:"Alleen voor deze patiënt.",back:"Terug",wrong:"Maak eerst beide vensters af"},
+fr:{vp:"Patient virtuel · données fixes",hint:"Triez les 6 techniques : touchez un bouton de couleur sur la carte (ou faites-la glisser) pour la placer dans la situation où elle est le meilleur choix par défaut pour ce patient.",fwd:"Avant",bwd:"Arrière",map:"Ma carte",hv:"Vitesse élevée",lv:"Vitesse faible",nt:"Pas le temps de réagir",hvd:"Chute rapide et violente",lvd:"Chute lente, le temps de contrôler",ntd:"Surprise, pas le temps de choisir",hvS:"Rapide",lvS:"Lente",ntS:"Pas le temps",pool:"Techniques à trier",empty:"Tout est trié ✓",next:"Suivant",done:"Voir ma carte",left:"encore {n}",send:"Envoyer ma réponse (WhatsApp)",change:"Modifier",reset:"Recommencer",q:"Question au groupe : <b>à quelle case feriez-vous confiance dans la vraie vie ?</b> Sans le temps de réagir, le patient ne peut pas choisir de technique. La chute par défaut doit donc être celle qui fonctionne aussi dans ce cas.",none:"rien",yourMap:"Votre carte par défaut",forThis:"Pour ce patient uniquement.",back:"Retirer",wrong:"Terminez d'abord les deux fenêtres"},
+pt:{vp:"Paciente virtual · dados fixos",hint:"Classifique as 6 técnicas: toque num botão colorido do cartão (ou arraste-o) para colocá-lo na situação em que é a melhor opção padrão para este paciente.",fwd:"Para frente",bwd:"Para trás",map:"Meu mapa",hv:"Alta velocidade",lv:"Baixa velocidade",nt:"Sem tempo para reagir",hvd:"Queda rápida e forte",lvd:"Queda lenta, há tempo para controlar",ntd:"Surpresa, sem tempo para escolher",hvS:"Alta",lvS:"Baixa",ntS:"Sem tempo",pool:"Técnicas para classificar",empty:"Tudo classificado ✓",next:"Próximo",done:"Ver meu mapa",left:"faltam {n}",send:"Enviar minha resposta (WhatsApp)",change:"Alterar respostas",reset:"Recomeçar",q:"Pergunta para o grupo: <b>em qual caixa você confiaria na vida real?</b> Sem tempo para reagir, o paciente não consegue escolher uma técnica. Por isso, a queda padrão tem que ser a que funciona também nessa situação.",none:"nada",yourMap:"Seu mapa padrão",forThis:"Somente para este paciente.",back:"Voltar",wrong:"Conclua as duas janelas primeiro"},
+de:{vp:"Virtueller Patient · feste Daten",hint:"Sortiere die 6 Techniken: Tippe auf eine Farbtaste auf der Karte (oder ziehe die Karte), um sie in die Situation zu legen, in der sie für diesen Patienten die beste Standardwahl ist.",fwd:"Vorwärts",bwd:"Rückwärts",map:"Meine Karte",hv:"Hohe Geschwindigkeit",lv:"Niedrige Geschwindigkeit",nt:"Keine Zeit zu reagieren",hvd:"Schneller, harter Sturz",lvd:"Langsamer Sturz, Zeit zur Kontrolle",ntd:"Überraschung, keine Zeit zu wählen",hvS:"Hoch",lvS:"Niedrig",ntS:"Keine Zeit",pool:"Zu sortierende Techniken",empty:"Alles sortiert ✓",next:"Weiter",done:"Meine Karte anzeigen",left:"noch {n}",send:"Antwort senden (WhatsApp)",change:"Antworten ändern",reset:"Neu beginnen",q:"Frage an die Gruppe: <b>Welchem Feld würdest du im echten Leben vertrauen?</b> Ohne Zeit zu reagieren kann der Patient keine Technik wählen. Die Standardtechnik muss also der Fall sein, der auch dort funktioniert.",none:"nichts",yourMap:"Deine Standardkarte",forThis:"Nur für diesen Patienten.",back:"Zurück",wrong:"Erst beide Fenster abschließen"},
+da:{vp:"Virtuel patient · faste data",hint:"Sortér de 6 teknikker: tryk på en farveknap på kortet (eller træk kortet) for at lægge det i den situation, hvor det er det bedste standardvalg for denne patient.",fwd:"Fremad",bwd:"Bagud",map:"Mit kort",hv:"Høj hastighed",lv:"Lav hastighed",nt:"Ingen tid til at reagere",hvd:"Hurtigt, kraftigt fald",lvd:"Langsomt fald, tid til at kontrollere",ntd:"Overraskelse, ingen tid til at vælge",hvS:"Høj",lvS:"Lav",ntS:"Ingen tid",pool:"Teknikker at sortere",empty:"Alt sorteret ✓",next:"Næste",done:"Se mit kort",left:"{n} tilbage",send:"Send mit svar (WhatsApp)",change:"Ret svar",reset:"Start forfra",q:"Spørgsmål til gruppen: <b>hvilken boks ville du stole på i virkeligheden?</b> Uden tid til at reagere kan patienten ikke vælge en teknik. Standardvalget skal derfor være det fald, der også virker dér.",none:"intet",yourMap:"Dit standardkort",forThis:"Kun for denne patient.",back:"Tilbage",wrong:"Gør begge vinduer færdige først"},
+el:{vp:"Εικονικός ασθενής · σταθερά δεδομένα",hint:"Ταξινόμησε τις 6 τεχνικές: πάτα ένα χρωματιστό κουμπί στην κάρτα (ή σύρε την κάρτα) για να τη βάλεις στην κατάσταση όπου είναι η καλύτερη προεπιλογή για αυτόν τον ασθενή.",fwd:"Μπροστά",bwd:"Πίσω",map:"Ο χάρτης μου",hv:"Υψηλή ταχύτητα",lv:"Χαμηλή ταχύτητα",nt:"Χωρίς χρόνο αντίδρασης",hvd:"Γρήγορη, δυνατή πτώση",lvd:"Αργή πτώση, υπάρχει χρόνος ελέγχου",ntd:"Αιφνιδιασμός, χωρίς χρόνο επιλογής",hvS:"Υψηλή",lvS:"Χαμηλή",ntS:"Χωρίς χρόνο",pool:"Τεχνικές για ταξινόμηση",empty:"Όλα ταξινομήθηκαν ✓",next:"Επόμενο",done:"Δες τον χάρτη μου",left:"απομένουν {n}",send:"Στείλε την απάντησή μου (WhatsApp)",change:"Αλλαγή απαντήσεων",reset:"Από την αρχή",q:"Ερώτηση για την ομάδα: <b>σε ποιο κουτί θα εμπιστευόσουν στην πραγματικότητα;</b> Χωρίς χρόνο αντίδρασης ο ασθενής δεν μπορεί να επιλέξει τεχνική. Άρα η προεπιλογή πρέπει να είναι η πτώση που λειτουργεί και εκεί.",none:"τίποτα",yourMap:"Ο χάρτης προεπιλογών σου",forThis:"Μόνο για αυτόν τον ασθενή.",back:"Επιστροφή",wrong:"Ολοκλήρωσε πρώτα και τα δύο παράθυρα"},
+hu:{vp:"Virtuális páciens · rögzített adatok",hint:"Rendezd a 6 technikát: koppints egy színes gombra a kártyán (vagy húzd a kártyát), hogy abba a helyzetbe kerüljön, amelyben ennek a páciensnek ez a legjobb alapértelmezés.",fwd:"Előre",bwd:"Hátra",map:"Térképem",hv:"Nagy sebesség",lv:"Kis sebesség",nt:"Nincs idő reagálni",hvd:"Gyors, erős esés",lvd:"Lassú esés, van idő kontrollálni",ntd:"Meglepetés, nincs idő választani",hvS:"Nagy",lvS:"Kis",ntS:"Nincs idő",pool:"Rendezendő technikák",empty:"Minden a helyén ✓",next:"Tovább",done:"Térképem megtekintése",left:"még {n}",send:"Válaszom elküldése (WhatsApp)",change:"Válaszok módosítása",reset:"Újrakezdés",q:"Kérdés a csoportnak: <b>melyik dobozban bíznál a valóságban?</b> Ha nincs idő reagálni, a páciens nem tud technikát választani. Ezért az alapértelmezésnek olyan esésnek kell lennie, amely ott is működik.",none:"semmi",yourMap:"Alapértelmezett térképed",forThis:"Csak erre a páciensre.",back:"Vissza",wrong:"Előbb fejezd be mindkét ablakot"},
+he:{vp:"מטופל וירטואלי · נתונים קבועים",hint:"מיינו את 6 הטכניקות: לחצו על כפתור צבע בכרטיס (או גררו אותו) כדי לשים אותו במצב שבו הוא ברירת המחדל הטובה ביותר למטופל הזה.",fwd:"קדימה",bwd:"אחורה",map:"המפה שלי",hv:"מהירות גבוהה",lv:"מהירות נמוכה",nt:"אין זמן להגיב",hvd:"נפילה מהירה וחזקה",lvd:"נפילה איטית, יש זמן לשלוט",ntd:"הפתעה, אין זמן לבחור",hvS:"גבוהה",lvS:"נמוכה",ntS:"אין זמן",pool:"טכניקות למיון",empty:"הכל ממוין ✓",next:"הבא",done:"הצג את המפה שלי",left:"נותרו {n}",send:"שליחת התשובה (וואטסאפ)",change:"שינוי תשובות",reset:"להתחיל מחדש",q:"שאלה לקבוצה: <b>על איזו קופסה הייתם סומכים במציאות?</b> כשאין זמן להגיב, המטופל לא יכול לבחור טכניקה. לכן ברירת המחדל חייבת להיות הנפילה שעובדת גם שם.",none:"אין",yourMap:"מפת ברירות המחדל שלך",forThis:"רק למטופל הזה.",back:"החזרה",wrong:"קודם סיימו את שני החלונות"}};
+const TX={
+ja:{"Age":"年齢","Sex":"性別","Female":"女性","Height":"身長","Weight":"体重","Bone status":"骨の状態","Osteopenia":"骨減少症","History":"既往歴","Right wrist fracture (5 years ago)":"右手首骨折（5年前）","Joints":"関節","Mild knee osteoarthritis":"軽度の変形性膝関節症","Martial arts":"武道経験","None":"なし","One-hand slide":"片手スライド","Or two hands":"両手でも可","One-hand slide to the back":"片手スライドから背中へ","Diagonal":"斜め","Eccentric hands":"手のひらで減速","Palms, no slide, controlled":"手のひら・スライドなし・コントロール","Forearms":"前腕","Land on the forearms":"前腕で着地","Adapted forearm roll":"前腕を使った調整回転","One forearm supinated, angled":"片方の前腕を回外し角度をつける","Full forward roll":"完全な前回り","All the way over":"最後まで回る","Symmetric backward":"左右対称の後ろ受身","Judo style":"柔道式","Side, last hand – low":"横・手は最後（低）","Hand lands last":"手は最後に着く","Side, last hand – high":"横・手は最後（高）","Head on the hand":"頭を手の上に","Side, first hand":"横・手が先","Hand lands first and slides":"手が先に着いてスライド","Side, no hands":"横・手を使わない","Bend, twist, roll":"曲げる・ひねる・転がる","Full backward roll":"完全な後ろ回り"},
+sv:{"Age":"Ålder","Sex":"Kön","Female":"Kvinna","Height":"Längd","Weight":"Vikt","Bone status":"Benstatus","Osteopenia":"Osteopeni","History":"Historik","Right wrist fracture (5 years ago)":"Fraktur i höger handled (för 5 år sedan)","Joints":"Leder","Mild knee osteoarthritis":"Lätt knäartros","Martial arts":"Kampsport","None":"Ingen","One-hand slide":"Glid med en hand","Or two hands":"Eller två händer","One-hand slide to the back":"Glid med en hand till ryggen","Diagonal":"Diagonalt","Eccentric hands":"Excentriska händer","Palms, no slide, controlled":"Handflator, utan glid, kontrollerat","Forearms":"Underarmar","Land on the forearms":"Landa på underarmarna","Adapted forearm roll":"Anpassad underarmsrullning","One forearm supinated, angled":"En underarm supinerad, vinklad","Full forward roll":"Hel framåtrullning","All the way over":"Hela vägen runt","Symmetric backward":"Symmetriskt bakåt","Judo style":"Judostil","Side, last hand – low":"Sida, handen sist – låg","Hand lands last":"Handen landar sist","Side, last hand – high":"Sida, handen sist – hög","Head on the hand":"Huvudet på handen","Side, first hand":"Sida, handen först","Hand lands first and slides":"Handen landar först och glider","Side, no hands":"Sida, utan händer","Bend, twist, roll":"Böj, vrid, rulla","Full backward roll":"Hel bakåtrullning"},
+nl:{"Age":"Leeftijd","Sex":"Geslacht","Female":"Vrouw","Height":"Lengte","Weight":"Gewicht","Bone status":"Botstatus","Osteopenia":"Osteopenie","History":"Voorgeschiedenis","Right wrist fracture (5 years ago)":"Breuk rechterpols (5 jaar geleden)","Joints":"Gewrichten","Mild knee osteoarthritis":"Lichte knieartrose","Martial arts":"Vechtsport","None":"Geen","One-hand slide":"Glijden met één hand","Or two hands":"Of twee handen","One-hand slide to the back":"Glijden met één hand naar de rug","Diagonal":"Diagonaal","Eccentric hands":"Excentrische handen","Palms, no slide, controlled":"Handpalmen, niet glijden, gecontroleerd","Forearms":"Onderarmen","Land on the forearms":"Landen op de onderarmen","Adapted forearm roll":"Aangepaste onderarmrol","One forearm supinated, angled":"Eén onderarm gesupineerd, onder een hoek","Full forward roll":"Volledige voorwaartse rol","All the way over":"Helemaal rond","Symmetric backward":"Symmetrisch achterwaarts","Judo style":"Judostijl","Side, last hand – low":"Zij, hand als laatste – laag","Hand lands last":"Hand landt als laatste","Side, last hand – high":"Zij, hand als laatste – hoog","Head on the hand":"Hoofd op de hand","Side, first hand":"Zij, hand eerst","Hand lands first and slides":"Hand landt eerst en glijdt","Side, no hands":"Zij, zonder handen","Bend, twist, roll":"Buigen, draaien, rollen","Full backward roll":"Volledige achterwaartse rol"},
+fr:{"Age":"Âge","Sex":"Sexe","Female":"Femme","Height":"Taille","Weight":"Poids","Bone status":"État osseux","Osteopenia":"Ostéopénie","History":"Antécédents","Right wrist fracture (5 years ago)":"Fracture du poignet droit (il y a 5 ans)","Joints":"Articulations","Mild knee osteoarthritis":"Arthrose légère du genou","Martial arts":"Arts martiaux","None":"Aucun","One-hand slide":"Glissé à une main","Or two hands":"Ou à deux mains","One-hand slide to the back":"Glissé à une main vers le dos","Diagonal":"En diagonale","Eccentric hands":"Mains excentriques","Palms, no slide, controlled":"Paumes, sans glisser, contrôlé","Forearms":"Avant-bras","Land on the forearms":"Réception sur les avant-bras","Adapted forearm roll":"Roulade adaptée sur l'avant-bras","One forearm supinated, angled":"Un avant-bras en supination, en angle","Full forward roll":"Roulade avant complète","All the way over":"Jusqu'au bout","Symmetric backward":"Chute arrière symétrique","Judo style":"Style judo","Side, last hand – low":"Côté, main en dernier – bas","Hand lands last":"La main touche en dernier","Side, last hand – high":"Côté, main en dernier – haut","Head on the hand":"Tête sur la main","Side, first hand":"Côté, main en premier","Hand lands first and slides":"La main touche en premier et glisse","Side, no hands":"Côté, sans les mains","Bend, twist, roll":"Fléchir, tourner, rouler","Full backward roll":"Roulade arrière complète"},
+pt:{"Age":"Idade","Sex":"Sexo","Female":"Feminino","Height":"Altura","Weight":"Peso","Bone status":"Estado ósseo","Osteopenia":"Osteopenia","History":"Histórico","Right wrist fracture (5 years ago)":"Fratura do punho direito (há 5 anos)","Joints":"Articulações","Mild knee osteoarthritis":"Artrose leve no joelho","Martial arts":"Artes marciais","None":"Nenhuma","One-hand slide":"Deslize com uma mão","Or two hands":"Ou com as duas","One-hand slide to the back":"Deslize com uma mão para as costas","Diagonal":"Na diagonal","Eccentric hands":"Mãos excêntricas","Palms, no slide, controlled":"Palmas, sem deslizar, com controle","Forearms":"Antebraços","Land on the forearms":"Cair sobre os antebraços","Adapted forearm roll":"Rolamento adaptado no antebraço","One forearm supinated, angled":"Um antebraço em supinação, em ângulo","Full forward roll":"Rolamento completo para frente","All the way over":"Até o fim","Symmetric backward":"Queda para trás simétrica","Judo style":"Estilo judô","Side, last hand – low":"Lateral, mão por último – baixa","Hand lands last":"A mão toca por último","Side, last hand – high":"Lateral, mão por último – alta","Head on the hand":"Cabeça sobre a mão","Side, first hand":"Lateral, mão primeiro","Hand lands first and slides":"A mão toca primeiro e desliza","Side, no hands":"Lateral, sem as mãos","Bend, twist, roll":"Dobrar, girar, rolar","Full backward roll":"Rolamento completo para trás"},
+de:{"Age":"Alter","Sex":"Geschlecht","Female":"Weiblich","Height":"Größe","Weight":"Gewicht","Bone status":"Knochenstatus","Osteopenia":"Osteopenie","History":"Vorgeschichte","Right wrist fracture (5 years ago)":"Fraktur rechtes Handgelenk (vor 5 Jahren)","Joints":"Gelenke","Mild knee osteoarthritis":"Leichte Kniearthrose","Martial arts":"Kampfsport","None":"Keiner","One-hand slide":"Gleiten mit einer Hand","Or two hands":"Oder mit beiden Händen","One-hand slide to the back":"Gleiten mit einer Hand zum Rücken","Diagonal":"Diagonal","Eccentric hands":"Exzentrische Hände","Palms, no slide, controlled":"Handflächen, ohne Gleiten, kontrolliert","Forearms":"Unterarme","Land on the forearms":"Landung auf den Unterarmen","Adapted forearm roll":"Angepasste Unterarmrolle","One forearm supinated, angled":"Ein Unterarm supiniert, angewinkelt","Full forward roll":"Volle Vorwärtsrolle","All the way over":"Ganz herum","Symmetric backward":"Symmetrisch rückwärts","Judo style":"Judo-Stil","Side, last hand – low":"Seitlich, Hand zuletzt – tief","Hand lands last":"Hand landet zuletzt","Side, last hand – high":"Seitlich, Hand zuletzt – hoch","Head on the hand":"Kopf auf der Hand","Side, first hand":"Seitlich, Hand zuerst","Hand lands first and slides":"Hand landet zuerst und gleitet","Side, no hands":"Seitlich, ohne Hände","Bend, twist, roll":"Beugen, drehen, rollen","Full backward roll":"Volle Rückwärtsrolle"},
+da:{"Age":"Alder","Sex":"Køn","Female":"Kvinde","Height":"Højde","Weight":"Vægt","Bone status":"Knoglestatus","Osteopenia":"Osteopeni","History":"Sygehistorie","Right wrist fracture (5 years ago)":"Brud på højre håndled (for 5 år siden)","Joints":"Led","Mild knee osteoarthritis":"Let knæartrose","Martial arts":"Kampsport","None":"Ingen","One-hand slide":"Glid med én hånd","Or two hands":"Eller to hænder","One-hand slide to the back":"Glid med én hånd til ryggen","Diagonal":"Diagonalt","Eccentric hands":"Excentriske hænder","Palms, no slide, controlled":"Håndflader, uden glid, kontrolleret","Forearms":"Underarme","Land on the forearms":"Land på underarmene","Adapted forearm roll":"Tilpasset underarmsrulning","One forearm supinated, angled":"Én underarm supineret, vinklet","Full forward roll":"Fuld forlæns rulning","All the way over":"Hele vejen rundt","Symmetric backward":"Symmetrisk baglæns","Judo style":"Judostil","Side, last hand – low":"Side, hånden sidst – lav","Hand lands last":"Hånden lander sidst","Side, last hand – high":"Side, hånden sidst – høj","Head on the hand":"Hovedet på hånden","Side, first hand":"Side, hånden først","Hand lands first and slides":"Hånden lander først og glider","Side, no hands":"Side, uden hænder","Bend, twist, roll":"Bøj, drej, rul","Full backward roll":"Fuld baglæns rulning"},
+el:{"Age":"Ηλικία","Sex":"Φύλο","Female":"Γυναίκα","Height":"Ύψος","Weight":"Βάρος","Bone status":"Κατάσταση οστών","Osteopenia":"Οστεοπενία","History":"Ιστορικό","Right wrist fracture (5 years ago)":"Κάταγμα δεξιού καρπού (πριν από 5 χρόνια)","Joints":"Αρθρώσεις","Mild knee osteoarthritis":"Ήπια οστεοαρθρίτιδα γόνατος","Martial arts":"Πολεμικές τέχνες","None":"Καμία","One-hand slide":"Ολίσθηση με ένα χέρι","Or two hands":"Ή με δύο χέρια","One-hand slide to the back":"Ολίσθηση με ένα χέρι προς την πλάτη","Diagonal":"Διαγώνια","Eccentric hands":"Έκκεντρα χέρια","Palms, no slide, controlled":"Παλάμες, χωρίς ολίσθηση, ελεγχόμενα","Forearms":"Πήχεις","Land on the forearms":"Προσγείωση στους πήχεις","Adapted forearm roll":"Προσαρμοσμένη κύλιση στον πήχη","One forearm supinated, angled":"Ένας πήχης σε υπτιασμό, υπό γωνία","Full forward roll":"Πλήρης κύλιση μπροστά","All the way over":"Μέχρι το τέλος","Symmetric backward":"Συμμετρική πτώση πίσω","Judo style":"Στυλ τζούντο","Side, last hand – low":"Πλάγια, χέρι τελευταίο – χαμηλά","Hand lands last":"Το χέρι ακουμπά τελευταίο","Side, last hand – high":"Πλάγια, χέρι τελευταίο – ψηλά","Head on the hand":"Κεφάλι πάνω στο χέρι","Side, first hand":"Πλάγια, χέρι πρώτο","Hand lands first and slides":"Το χέρι ακουμπά πρώτο και γλιστρά","Side, no hands":"Πλάγια, χωρίς χέρια","Bend, twist, roll":"Λύγισμα, στροφή, κύλιση","Full backward roll":"Πλήρης κύλιση πίσω"},
+hu:{"Age":"Életkor","Sex":"Nem","Female":"Nő","Height":"Magasság","Weight":"Testsúly","Bone status":"Csontállapot","Osteopenia":"Oszteopénia","History":"Előzmény","Right wrist fracture (5 years ago)":"Jobb csukló törése (5 éve)","Joints":"Ízületek","Mild knee osteoarthritis":"Enyhe térdartrózis","Martial arts":"Harcművészet","None":"Nincs","One-hand slide":"Csúszás egy kézzel","Or two hands":"Vagy két kézzel","One-hand slide to the back":"Csúszás egy kézzel a hátra","Diagonal":"Átlósan","Eccentric hands":"Excentrikus kezek","Palms, no slide, controlled":"Tenyér, csúszás nélkül, kontrollált","Forearms":"Alkarok","Land on the forearms":"Érkezés az alkarokra","Adapted forearm roll":"Módosított alkargurulás","One forearm supinated, angled":"Egyik alkar szupinált, szögben","Full forward roll":"Teljes előre gurulás","All the way over":"Végig át","Symmetric backward":"Szimmetrikus hátraesés","Judo style":"Judo stílus","Side, last hand – low":"Oldalra, kéz utoljára – alacsony","Hand lands last":"A kéz ér le utoljára","Side, last hand – high":"Oldalra, kéz utoljára – magas","Head on the hand":"Fej a kézen","Side, first hand":"Oldalra, kéz először","Hand lands first and slides":"A kéz ér le először és csúszik","Side, no hands":"Oldalra, kéz nélkül","Bend, twist, roll":"Hajlítás, csavarás, gurulás","Full backward roll":"Teljes hátra gurulás"},
+he:{"Age":"גיל","Sex":"מין","Female":"אישה","Height":"גובה","Weight":"משקל","Bone status":"מצב העצם","Osteopenia":"אוסטאופניה","History":"רקע","Right wrist fracture (5 years ago)":"שבר בשורש כף יד ימין (לפני 5 שנים)","Joints":"מפרקים","Mild knee osteoarthritis":"אוסטאוארתריטיס קל בברך","Martial arts":"אומנויות לחימה","None":"אין","One-hand slide":"החלקה עם יד אחת","Or two hands":"או עם שתי ידיים","One-hand slide to the back":"החלקה עם יד אחת לגב","Diagonal":"באלכסון","Eccentric hands":"ידיים אקסצנטרי","Palms, no slide, controlled":"כפות ידיים, בלי החלקה, בשליטה","Forearms":"אמות","Land on the forearms":"נחיתה על האמות","Adapted forearm roll":"גלגול מותאם עם אמה","One forearm supinated, angled":"אמה אחת בסופינציה, בזווית","Full forward roll":"גלגול מלא קדימה","All the way over":"עד הסוף","Symmetric backward":"נפילה סימטרית לאחור","Judo style":"סגנון ג׳ודו","Side, last hand – low":"צד, יד אחרונה – נמוך","Hand lands last":"היד נוחתת אחרונה","Side, last hand – high":"צד, יד אחרונה – גבוה","Head on the hand":"הראש על היד","Side, first hand":"צד, יד ראשונה","Hand lands first and slides":"היד נוחתת ראשונה ומחליקה","Side, no hands":"צד, בלי ידיים","Bend, twist, roll":"כפיפה, סיבוב, גלגול","Full backward roll":"גלגול מלא לאחור"}};
+
 const $=id=>document.getElementById(id);
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));
 let C=DEF;
 try{const m=location.hash.match(/c=([\w-]+)/);if(m)C=dec(m[1])}catch(e){}
-const KEY="fdl:"+enc(C).slice(0,40);
+const KEY="fdl2:"+enc(C).slice(0,40);
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const dirOf=k=>k[2]==="b"?"b":"f";
+const SIT=["hv","lv","nt"];
 
-/* ---------- game ---------- */
+/* ---------- language ---------- */
+let L=ls.get("fdl:lang",null);
+if(!L||!UI[L]){L="en";for(const n of (navigator.languages||[navigator.language||"en"])){const c=String(n).slice(0,2).toLowerCase();const m=c==="iw"?"he":c;if(UI[m]){L=m;break}}}
+const t=(k,v)=>{let s=(UI[L]&&UI[L][k])||UI.en[k];if(v)for(const x in v)s=s.replace("{"+x+"}",v[x]);return s};
+const tx=s=>(TX[L]&&TX[L][s])||s;
+
+/* ---------- state ---------- */
+let ans=ls.get(KEY,{});      // index -> "hv"|"lv"|"nt"
+let step=ls.get(KEY+":step","b");
+const save=()=>{ls.set(KEY,ans);ls.set(KEY+":step",step)};
+const idx=d=>C.k.map((k,i)=>[k,i]).filter(([k])=>dirOf(k)===d);
+const leftIn=d=>idx(d).filter(([,i])=>!ans[i]).length;
+
+function renderLangs(){$("langs").innerHTML=LANGS.map(([c,f,n])=>`<button class="lg ${c===L?"on":""}" data-lang="${c}" role="radio" aria-checked="${c===L}"><span class="fl">${f}</span>${n}</button>`).join("");
+ const on=$("langs").querySelector(".on");if(on)on.scrollIntoView({inline:"center",block:"nearest"})}
+$("langs").onclick=e=>{const b=e.target.closest("[data-lang]");if(!b)return;L=b.dataset.lang;ls.set("fdl:lang",L);render()};
+
+function techCard(k,i){const name=tx(k[0]),d=k[1]?tx(k[1]):"";
+ return `<div class="tech" data-i="${i}"><b>${esc(name)}</b>${name!==k[0]?`<span class="en">${esc(k[0])}</span>`:""}${d?`<span class="ds">${esc(d)}</span>`:""}
+ <div class="pick">${SIT.map((s,j)=>`<button class="p${j+1}" data-put="${s}" data-i="${i}">${esc(t(s+"S"))}</button>`).join("")}</div></div>`}
+function chip(k,i){return `<div class="chip" data-i="${i}"><span>${esc(tx(k[0]))}</span><button data-out="${i}" aria-label="${esc(t("back"))}">↺</button></div>`}
+
+function renderWin(d){const D=d.toUpperCase(),list=idx(d),pool=list.filter(([,i])=>!ans[i]);
+ return `<section class="win ${D}" data-dir="${d}">
+  <div class="wh"><h2>${d==="b"?"↓":"↑"} ${esc(t(d==="b"?"bwd":"fwd"))}</h2><span class="cnt">${esc(t("left",{n:leftIn(d)}))}</span></div>
+  <p class="hint">${esc(t("hint"))}</p>
+  <div class="pl">${esc(t("pool"))}</div>
+  <div class="pool ${pool.length?"":"empty"}" data-zone="pool">${pool.length?pool.map(([k,i])=>techCard(k,i)).join(""):esc(t("empty"))}</div>
+  <div class="boxes">${SIT.map(s=>`<div class="box ${s}" data-zone="${s}"><h3>${esc(t(s))}</h3><p>${esc(t(s+"d"))}</p><div class="drop">${list.filter(([,i])=>ans[i]===s).map(([k,i])=>chip(k,i)).join("")}</div></div>`).join("")}</div>
+ </section>`}
+
+function renderMap(){
+ return `<h2 style="margin:4px 0 2px">${esc(t("yourMap"))}</h2><p class="sub">${esc(t("forThis"))}</p>`+
+ ["b","f"].map(d=>`<div class="rwin ${d.toUpperCase()}"><h2>${d==="b"?"↓":"↑"} ${esc(t(d==="b"?"bwd":"fwd"))}</h2>`+
+  ["nt","hv","lv"].map(s=>{const it=idx(d).filter(([,i])=>ans[i]===s).map(([k])=>esc(tx(k[0])));return `<div class="rrow ${s}"><b>${esc(t(s))}</b>${it.length?it.join(" · "):`<i>${esc(t("none"))}</i>`}</div>`}).join("")+`</div>`).join("")+
+ `<div class="q">${t("q")}</div>`}
+
 function render(){
- $("title").textContent=C.t;$("subtitle").textContent=C.s;document.title=C.t;
- $("pdata").innerHTML=C.p.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("");
- let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
- document.querySelectorAll(".drop").forEach(d=>d.innerHTML="");$("poolf").innerHTML="";$("poolb").innerHTML="";
- C.k.forEach(([n,d,dir],i)=>{dir=dir==="b"?"b":"f";const el=document.createElement("div");el.className="tech";el.dataset.i=i;el.dataset.dir=dir;
-  el.innerHTML=`<b>${esc(n)}</b>${d?`<span>${esc(d)}</span>`:""}`;
-  const z=saved[i];const box=z&&document.querySelector(`.zone[data-zone="${z}"] .drop`);(box&&z.endsWith(dir)?box:$("pool"+dir)).appendChild(el)});
- update();
+ document.documentElement.lang=L;document.documentElement.dir=L==="he"?"rtl":"ltr";
+ $("title").textContent=C.t;$("subtitle").textContent=C.s||"";document.title=C.t;
+ $("vpT").textContent=t("vp");
+ $("pdata").innerHTML=C.p.map(([a,b])=>`<dt>${esc(tx(a))}</dt><dd>${esc(tx(b))}</dd>`).join("");
+ renderLangs();
+ const lb=leftIn("b"),lf=leftIn("f"),all=!lb&&!lf;
+ if(step==="m"&&!all)step=lb?"b":"f";
+ $("stB").innerHTML=`1 · ↓ ${esc(t("bwd"))}<small>${lb?esc(t("left",{n:lb})):"✓"}</small>`;
+ $("stF").innerHTML=`2 · ↑ ${esc(t("fwd"))}<small>${lf?esc(t("left",{n:lf})):"✓"}</small>`;
+ $("stM").innerHTML=`3 · ${esc(t("map"))}<small>${all?"✓":"…"}</small>`;
+ $("stB").classList.toggle("ok",!lb);$("stF").classList.toggle("ok",!lf);
+ ["B","F","M"].forEach(x=>$("st"+x).classList.toggle("on",step===x.toLowerCase()));
+ $("view").innerHTML=step==="m"?renderMap():renderWin(step);
+ const nb=$("nextBtn");nb.className="primary "+(step==="b"?"B":step==="f"?"F":"");
+ if(step==="b"){nb.textContent=t("next")+" → ↑ "+t("fwd");nb.disabled=false}
+ else if(step==="f"){nb.textContent=t("done");nb.disabled=!all}
+ else{nb.textContent=t("send");nb.disabled=false}
+ $("resetBtn").textContent=step==="m"?t("change"):t("reset");
+ save();
 }
-function where(){const o={};document.querySelectorAll(".zone").forEach(z=>z.querySelectorAll(".tech").forEach(t=>o[t.dataset.i]=z.dataset.zone));return o}
-function update(){const w=where(),n=Object.keys(w).length;$("count").textContent=`${n}/${C.k.length} placed`;
- $("done").disabled=n<C.k.length;["f","b"].forEach(d=>$("pool"+d).classList.toggle("empty",!$("pool"+d).children.length));
- try{localStorage.setItem(KEY,JSON.stringify(w))}catch(e){}}
-function place(el,zone){const dir=el.dataset.dir;if(zone.startsWith("pool"))zone="pool"+dir;
- if(!zone.startsWith("pool")&&!zone.endsWith(dir)){toast(dir==="f"?"This is a forward fall: use a Forward box":"This is a backward fall: use a Backward box");return}
- const box=zone.startsWith("pool")?$(zone):document.querySelector(`.zone[data-zone="${zone}"] .drop`);if(box){box.appendChild(el);update()}}
+function go(s){if(s==="m"&&(leftIn("b")||leftIn("f"))){toast(t("wrong"));return}step=s;render();scrollTo({top:0})}
+document.querySelector(".steps").onclick=e=>{const b=e.target.closest("[data-step]");if(b)go(b.dataset.step)};
+$("nextBtn").onclick=()=>{if(step==="b")go("f");else if(step==="f")go("m");else share()};
+$("resetBtn").onclick=()=>{if(step==="m"){go("b");return}ans={};step="b";render()};
+$("view").addEventListener("click",e=>{const p=e.target.closest("[data-put]");if(p){ans[p.dataset.i]=p.dataset.put;render();return}
+ const o=e.target.closest("[data-out]");if(o){delete ans[o.dataset.out];render()}});
 
-let drag=null,sel=null;
-document.addEventListener("pointerdown",e=>{const t=e.target.closest(".tech");if(!t||$("game").style.display==="none")return;
- drag={el:t,x:e.clientX,y:e.clientY,moved:false,g:null};t.setPointerCapture(e.pointerId)});
+/* drag (optional, cards and chips) */
+let drag=null;
+document.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;const el=e.target.closest(".tech,.chip");if(!el||!$("view").contains(el))return;
+ drag={el,i:el.dataset.i,x:e.clientX,y:e.clientY,moved:false,id:e.pointerId}});
 document.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
- if(!drag.moved&&Math.hypot(dx,dy)<8)return;
- if(!drag.moved){drag.moved=true;const r=drag.el.getBoundingClientRect();const g=drag.el.cloneNode(true);g.classList.add("ghost");g.style.width=r.width+"px";
-  g.style.left=r.left+"px";g.style.top=r.top+"px";document.body.appendChild(g);drag.g=g;drag.ox=e.clientX-r.left;drag.oy=e.clientY-r.top;drag.el.style.opacity=".3"}
- drag.g.style.left=(e.clientX-drag.ox)+"px";drag.g.style.top=(e.clientY-drag.oy)+"px";
- document.querySelectorAll(".zone,.pool").forEach(z=>z.classList.remove("over"));
- const z=zoneAt(e.clientX,e.clientY);if(z&&z.classList.contains("zone"))z.classList.add("over")});
-function zoneAt(x,y){const els=document.elementsFromPoint(x,y);for(const el of els){const z=el.closest&&el.closest("[data-zone]");if(z)return z}return null}
-function endDrag(e){if(!drag)return;const d=drag;drag=null;
- document.querySelectorAll(".zone,.pool").forEach(z=>z.classList.remove("over"));
- if(d.moved){d.g.remove();d.el.style.opacity="";const z=zoneAt(e.clientX,e.clientY);if(z)place(d.el,z.dataset.zone);clearSel();return}
- // tap: select
- if(sel===d.el){clearSel();return}
- if(sel){const z=d.el.closest("[data-zone]");if(z&&z!==sel.closest("[data-zone]")){place(sel,z.dataset.zone);clearSel();return}}
- clearSel();sel=d.el;sel.classList.add("sel");document.querySelectorAll(".zone").forEach(z=>z.classList.add("target"))}
-document.addEventListener("pointerup",endDrag);document.addEventListener("pointercancel",e=>{if(drag){if(drag.g)drag.g.remove();drag.el.style.opacity="";drag=null}});
-function clearSel(){if(sel)sel.classList.remove("sel");sel=null;document.querySelectorAll(".zone").forEach(z=>z.classList.remove("target"))}
-document.addEventListener("click",e=>{if(!sel)return;if(e.target.closest(".tech"))return;const z=e.target.closest("[data-zone]");if(z){place(sel,z.dataset.zone)}clearSel()});
+ if(!drag.moved){if(Math.hypot(dx,dy)<10)return;if(e.pointerType==="touch"&&Math.abs(dy)>Math.abs(dx)*1.2){drag=null;return}
+  drag.moved=true;const r=drag.el.getBoundingClientRect();const g=drag.el.cloneNode(true);g.classList.add("ghost");g.style.width=r.width+"px";g.style.left=r.left+"px";g.style.top=r.top+"px";document.body.appendChild(g);drag.g=g;drag.ox=e.clientX-r.left;drag.oy=e.clientY-r.top;drag.el.style.opacity=".3";try{drag.el.setPointerCapture(drag.id)}catch(_){}}
+ e.preventDefault();drag.g.style.left=(e.clientX-drag.ox)+"px";drag.g.style.top=(e.clientY-drag.oy)+"px";
+ document.querySelectorAll(".box,.pool").forEach(z=>z.classList.remove("over"));const z=zoneAt(e.clientX,e.clientY);if(z)z.classList.add("over")},{passive:false});
+function zoneAt(x,y){for(const el of document.elementsFromPoint(x,y)){const z=el.closest&&el.closest("[data-zone]");if(z)return z}return null}
+function endDrag(e){if(!drag)return;const d=drag;drag=null;if(!d.moved)return;d.g.remove();d.el.style.opacity="";
+ const z=zoneAt(e.clientX,e.clientY);if(z){const v=z.dataset.zone;if(v==="pool")delete ans[d.i];else ans[d.i]=v;render()}}
+document.addEventListener("pointerup",endDrag);
+document.addEventListener("pointercancel",()=>{if(drag&&drag.g){drag.g.remove();drag.el.style.opacity=""}drag=null});
 
-const NAMES={hvf:"High Velocity · Forward",hvb:"High Velocity · Backward",lvf:"Low Velocity · Forward",lvb:"Low Velocity · Backward",ntf:"No Time to Fully React · Forward",ntb:"No Time to Fully React · Backward"};
-const ORDER=["ntf","ntb","hvf","hvb","lvf","lvb"];
-$("done").onclick=()=>{const w=where();
- $("resList").innerHTML=ORDER.map(z=>{const items=C.k.filter((_,i)=>w[i]===z).map(k=>`<li>${esc(k[0])}</li>`).join("")||"<li><i>nothing</i></li>";
-  return `<div class="res"><h3 style="color:var(--${z.slice(0,2)})">${NAMES[z]}</h3><ul>${items}</ul></div>`}).join("");
- $("game").style.display="none";$("result").style.display="block";scrollTo(0,0)};
-$("back").onclick=()=>{$("result").style.display="none";$("game").style.display="";scrollTo(0,0)};
-$("reset").onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}render()};
+/* answer code + WhatsApp */
+const NAMES={hv:"High velocity",lv:"Low velocity",nt:"No time to react"};
 const ZI={hv:"1",lv:"2",nt:"3"};
 function sig(){let h=0;for(const ch of C.k.map(k=>k[0]+k[2]).join("|"))h=(h*31+ch.charCodeAt(0))>>>0;return h.toString(36).slice(0,5)}
-function code(){const w=where();return "FDL1-"+sig()+"-"+C.k.map((_,i)=>w[i]?ZI[w[i].slice(0,2)]:"0").join("")}
-$("share").onclick=()=>{const w=where();
- const txt=C.t+"\n"+ORDER.map(z=>NAMES[z]+": "+(C.k.filter((_,i)=>w[i]===z).map(k=>k[0]).join(", ")||"-")).join("\n")+"\n\n"+code();
- location.href="https://wa.me/"+(C.w||"")+"?text="+encodeURIComponent(txt)};
+function code(){return "FDL1-"+sig()+"-"+C.k.map((_,i)=>ans[i]?ZI[ans[i]]:"0").join("")}
+function share(){
+ const txt=C.t+"\n"+["b","f"].map(d=>(d==="b"?"BACKWARD":"FORWARD")+"\n"+["nt","hv","lv"].map(s=>"  "+NAMES[s]+": "+(idx(d).filter(([,i])=>ans[i]===s).map(([k])=>k[0]).join(", ")||"-")).join("\n")).join("\n")+"\n\n"+code();
+ location.href="https://wa.me/"+(C.w||"")+"?text="+encodeURIComponent(txt)}
 
 /* ---------- setup (?edit) ---------- */
 function linkFor(o){return location.origin+location.pathname+"#c="+enc(o)}
 function readSetup(){const lines=v=>v.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf(":");return i<0?[l,""]:[l.slice(0,i).trim(),l.slice(i+1).trim()]});
  return{t:$("sTitle").value.trim()||DEF.t,s:$("sSub").value.trim(),p:lines($("sPat").value),w:$("sWa").value.replace(/\D/g,""),k:[...lines($("sTechF").value).map(a=>[a[0],a[1],"f"]),...lines($("sTechB").value).map(a=>[a[0],a[1],"b"])]}}
 if(/[?&]edit/.test(location.search)){
- $("game").style.display="none";$("setup").style.display="block";
+ $("game").style.display="none";$("bottom").style.display="none";$("setup").style.display="block";
  $("sTitle").value=C.t;$("sSub").value=C.s;$("sPat").value=C.p.map(a=>a.join(": ")).join("\n");const tl=d=>C.k.filter(a=>(a[2]==="b"?"b":"f")===d).map(a=>a[1]?a[0]+": "+a[1]:a[0]).join("\n");$("sTechF").value=tl("f");$("sTechB").value=tl("b");
  $("sWa").value=C.w||"";
  const mk=()=>{const o=readSetup(),l=linkFor(o);$("sLink").value=l;$("statsLink").href=location.pathname+"?stats#c="+enc(o);return l};mk();
@@ -229,7 +298,7 @@ if(/[?&]edit/.test(location.search)){
   if(window.QRCode)new QRCode($("qr"),{text:l,width:512,height:512,correctLevel:QRCode.CorrectLevel.L});else $("qr").textContent=l};
  $("qrclose").onclick=()=>$("qrwrap").style.display="none";
 }else if(/[?&]stats/.test(location.search)){
- $("game").style.display="none";$("stats").style.display="block";document.title="Results · "+C.t;
+ $("game").style.display="none";$("bottom").style.display="none";$("stats").style.display="block";document.title="Results · "+C.t;
  const run=()=>{const txt=$("paste").value,me=sig(),rows=[];let other=0;
   for(const m of txt.matchAll(/FDL1-([0-9a-z]+)-([0-3]+)/g)){if(m[1]!==me||m[2].length!==C.k.length){other++;continue}rows.push(m[2])}
   $("nresp").textContent=rows.length+" answers"+(other?` · ${other} from a different version ignored`:"");
@@ -244,7 +313,7 @@ if(/[?&]edit/.test(location.search)){
  $("paste").addEventListener("input",run);
  $("pasteBtn").onclick=async()=>{try{$("paste").value+="\n"+await navigator.clipboard.readText();run()}catch(e){toast("Paste manually into the box")}};
  $("clr").onclick=()=>{$("paste").value="";run()};
-}else render();
+}else{$("patient").open=!Object.keys(ans).length;render()}
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 </body>
