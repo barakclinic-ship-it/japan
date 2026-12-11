@@ -30,6 +30,7 @@ button{font:inherit;border:0;border-radius:12px;padding:12px 16px;cursor:pointer
 .stp small{display:block;font-weight:500;font-size:11.5px;opacity:.85}
 .stp.B.on{background:var(--B);border-color:var(--B);color:#fff}.stp.F.on{background:var(--F);border-color:var(--F);color:#fff}.stp.M.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .stp.ok:not(.on){border-color:currentColor}.stp.B.ok:not(.on){color:var(--B)}.stp.F.ok:not(.on){color:var(--F)}
+.who{display:flex;align-items:center;gap:8px;margin:2px 0 8px}.who label{font-size:13px;font-weight:700;white-space:nowrap}.who input{flex:1;font:inherit;font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:0}
 /* patient */
 details.patient{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:4px 0 12px}
 details.patient summary{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);font-weight:700;cursor:pointer;list-style-position:inside}
@@ -121,6 +122,7 @@ textarea{min-height:130px}
    <button class="stp M" data-step="m" id="stM"></button>
   </div>
  </div>
+ <div class="who"><label for="pname" id="pnameL"></label><input id="pname" autocomplete="name"></div>
  <h1 id="title"></h1>
  <p class="sub" id="subtitle"></p>
  <details class="patient" id="patient"><summary id="vpT"></summary><dl id="pdata"></dl></details>
@@ -166,6 +168,8 @@ const DEF={
  t:"When Falling Techniques Conflict",
  s:"Workshop · Amit & Barak Hadad",
  p:[["Age","72"],["Sex","Female"],["Height","158 cm"],["Weight","66 kg"],["Bone status","Osteopenia"],["History","Right wrist fracture (5 years ago)"],["Joints","Mild knee osteoarthritis"],["Martial arts","None"]],
+ g:{f:"1FAIpQLSdm74I_hz6jwsTFtPEHPggpVC9mw2a7DkEzRW2ktLt3QChp-w",n:"1529511260",c:"166877509"},
+ sh:"1gyp5-IrerEM_ym1ELz8D-4UFx8qyyuEZVsazEi9xR6I",
  k:[["One-hand slide","Or two hands","f"],["One-hand slide to the back","Diagonal","f"],["Eccentric hands","Palms, no slide, controlled","f"],["Forearms","Land on the forearms","f"],["Adapted forearm roll","One forearm supinated, angled","f"],["Full forward roll","All the way over","f"],
   ["Symmetric backward","Judo style","b"],["Side, hand last – slap","Hand lands last","b"],["Side, hand last – pillow","Head on the hand","b"],["Side, hand first","Hand lands first and slides","b"],["Side, no hands","Bend, twist, roll","b"],["Full backward roll","All the way over","b"]]
 };
@@ -245,12 +249,12 @@ function renderMap(){
  return `<h2 style="margin:4px 0 2px">${esc(t("yourMap"))}</h2><p class="sub">${esc(t("forThis"))}</p>`+
  ["b","f"].map(d=>`<div class="rwin ${d.toUpperCase()}"><h2>${d==="b"?"↓":"↑"} ${esc(t(d==="b"?"bwd":"fwd"))}</h2>`+
   ["hv","lv"].map(s=>{const it=idx(d).filter(([,i])=>has(i,s)).map(([k])=>esc(tx(k[0])));return `<div class="rrow ${s}"><b>${esc(t(s))}</b>${it.length?it.join(" · "):`<i>${esc(t("none"))}</i>`}</div>`}).join("")+`</div>`).join("")+
- `<div class="q">${t("q")}</div>`+`<label for="pname" style="font-size:14px;color:var(--ink);font-weight:700">${esc(t("name"))}</label><input id="pname" autocomplete="name" placeholder="${esc(t("namePh"))}" value="${esc(ls.get("fdl:name",""))}"><p id="sendMsg" class="sub" style="margin-top:8px"></p>`}
+ `<div class="q">${t("q")}</div>`+`<p id="sendMsg" class="sub" style="margin-top:8px"></p>`}
 
 function render(){
  document.documentElement.lang=L;document.documentElement.dir=L==="he"?"rtl":"ltr";
  $("title").textContent=C.t;$("subtitle").textContent=C.s||"";document.title=C.t;
- $("vpT").textContent=t("vp");
+ $("vpT").textContent=t("vp");$("pnameL").textContent=t("name");$("pname").placeholder=t("namePh");if(!$("pname").value)$("pname").value=ls.get("fdl:name","");
  $("pdata").innerHTML=C.p.map(([a,b])=>`<dt>${esc(tx(a))}</dt><dd>${esc(tx(b))}</dd>`).join("");
  renderLangs();
  if(view==="map"&&!anyPlaced())view="sort";
@@ -304,12 +308,13 @@ const BIT={hv:1,lv:2,nt:4};
 function sig(){let h=0;for(const ch of C.k.map(k=>k[0]+k[2]).join("|"))h=(h*31+ch.charCodeAt(0))>>>0;return h.toString(36).slice(0,5)}
 function code(){return "FDL2-"+sig()+"-"+C.k.map((_,i)=>(ans[i]||[]).reduce((a,s)=>a|BIT[s],0)).join("")}
 function summary(){return ["b","f"].map(d=>(d==="b"?"BACKWARD":"FORWARD")+"\n"+SIT.map(x=>"  "+NAMES[x]+": "+(idx(d).filter(([,i])=>has(i,x)).map(([k])=>k[0]).join(", ")||"-")).join("\n")).join("\n")}
+$("pname").addEventListener("input",()=>ls.set("fdl:name",$("pname").value.trim()));
 async function share(){
  const nm=($("pname")&&$("pname").value.trim())||"";
- if(!nm){toast(t("needName"));$("pname").focus();return}
+ if(!nm){toast(t("needName"));scrollTo({top:0});$("pname").focus();return}
  ls.set("fdl:name",nm);
  if(C.g&&C.g.f){const nb=$("nextBtn");nb.disabled=true;
-  const body=new URLSearchParams();body.append("entry."+C.g.n,nm);body.append("entry."+C.g.c,code()+"\n"+summary());
+  const body=new URLSearchParams();body.append("entry."+C.g.n,nm);body.append("entry."+C.g.c,code());
   try{await fetch("https://docs.google.com/forms/d/e/"+C.g.f+"/formResponse",{method:"POST",mode:"no-cors",body});
    $("sendMsg").textContent=t("sent");$("sendMsg").style.color="var(--lv)";toast(t("sent"))}
   catch(e){$("sendMsg").textContent=t("sendFail");$("sendMsg").style.color="#b3261e"}
