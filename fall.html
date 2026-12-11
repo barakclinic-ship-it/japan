@@ -18,8 +18,10 @@ h1{font-size:22px;margin:4px 0 2px;letter-spacing:-.01em}
 .patient dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:15px}
 .patient dt{color:var(--mute)}.patient dd{margin:0;font-weight:600}
 .hint{font-size:14px;color:var(--mute);margin:0 0 8px}
-.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:10px;border:2px dashed var(--line);border-radius:14px;margin-bottom:14px;background:#fbfaf7}
-.pool.empty::after{content:"All techniques placed ✓";color:var(--mute);font-size:14px;align-self:center}
+.pools{display:grid;gap:10px;margin-bottom:14px}.ph{margin:0 0 6px;font-size:13px;color:var(--mute)}
+@media(min-width:640px){.pools{grid-template-columns:1fr 1fr}}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:10px;border:2px dashed var(--line);border-radius:14px;background:#fbfaf7}
+.pool.empty::after{content:"All placed ✓";color:var(--mute);font-size:14px;align-self:center}
 .tech{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;box-shadow:0 1px 2px rgba(0,0,0,.06);max-width:100%}
 .tech b{display:block;font-size:15px}.tech span{display:block;font-size:12.5px;color:var(--mute)}
 .tech.sel{outline:3px solid var(--acc);outline-offset:1px}
@@ -65,7 +67,7 @@ textarea{min-height:130px}
  </section>
 
  <p class="hint">Drag each technique into the situation and direction where it is the <b>best default for this patient</b>. On a phone you can also tap a technique, then tap a box.</p>
- <div class="pool" id="pool" data-zone="pool"></div>
+ <div class="pools"><div><h4 class="ph">↑ Forward techniques</h4><div class="pool" id="poolf" data-zone="poolf"></div></div><div><h4 class="ph">↓ Backward techniques</h4><div class="pool" id="poolb" data-zone="poolb"></div></div></div>
 
  <div class="zones">
   <div class="col hv"><h3>High Velocity</h3><p>Fast, forceful fall</p>
@@ -106,7 +108,8 @@ textarea{min-height:130px}
  <label for="sTitle">Title</label><input id="sTitle">
  <label for="sSub">Subtitle</label><input id="sSub">
  <label for="sPat">Patient data, one per line: <code>Label: value</code></label><textarea id="sPat"></textarea>
- <label for="sTech">Techniques, one per line: <code>Name: short description</code></label><textarea id="sTech"></textarea>
+ <label for="sTechF">Forward techniques, one per line: <code>Name: short description</code></label><textarea id="sTechF"></textarea>
+ <label for="sTechB">Backward techniques, one per line: <code>Name: short description</code></label><textarea id="sTechB"></textarea>
  <div class="bar">
   <button class="primary" id="mk">Create link</button>
   <button class="ghostbtn" id="showqr">Show QR on screen</button>
@@ -122,7 +125,8 @@ const DEF={
  t:"When Falling Techniques Conflict",
  s:"Workshop · Amit & Barak Hadad · Same patient, same techniques, your call",
  p:[["Age","72"],["Sex","Female"],["Height","158 cm"],["Weight","66 kg"],["Bone status","Osteopenia"],["History","Right wrist fracture (5 years ago)"],["Joints","Mild knee osteoarthritis"],["Martial arts","None"]],
- k:[["Ushiro Ukemi","Back breakfall with arm slap"],["Yoko Ukemi","Side breakfall"],["Mae Ukemi","Front breakfall on the forearms"],["Zenpo Kaiten","Forward roll"],["Controlled sit-back","Squat, sit, roll back"],["Outstretched hand","Catch the fall with the hand"]]
+ k:[["Symmetric backward","Judo style","b"],["Side, last hand – low","Hand lands last","b"],["Side, last hand – high","Head on the hand","b"],["Side, first hand","Hand lands first and slides","b"],["Side, no hands","Bend, twist, roll","b"],["Full backward roll","All the way over","b"],
+  ["One-hand slide","Or two hands","f"],["One-hand slide to the back","Diagonal","f"],["Eccentric hands","Palms, no slide, controlled","f"],["Forearms","Land on the forearms","f"],["Adapted forearm roll","One forearm supinated, angled","f"],["Full forward roll","All the way over","f"]]
 };
 const $=id=>document.getElementById(id);
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
@@ -138,17 +142,19 @@ function render(){
  $("title").textContent=C.t;$("subtitle").textContent=C.s;document.title=C.t;
  $("pdata").innerHTML=C.p.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("");
  let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
- document.querySelectorAll(".drop").forEach(d=>d.innerHTML="");$("pool").innerHTML="";
- C.k.forEach(([n,d],i)=>{const el=document.createElement("div");el.className="tech";el.dataset.i=i;
+ document.querySelectorAll(".drop").forEach(d=>d.innerHTML="");$("poolf").innerHTML="";$("poolb").innerHTML="";
+ C.k.forEach(([n,d,dir],i)=>{dir=dir==="b"?"b":"f";const el=document.createElement("div");el.className="tech";el.dataset.i=i;el.dataset.dir=dir;
   el.innerHTML=`<b>${esc(n)}</b>${d?`<span>${esc(d)}</span>`:""}`;
-  const z=saved[i];const box=z&&document.querySelector(`.zone[data-zone="${z}"] .drop`);(box||$("pool")).appendChild(el)});
+  const z=saved[i];const box=z&&document.querySelector(`.zone[data-zone="${z}"] .drop`);(box&&z.endsWith(dir)?box:$("pool"+dir)).appendChild(el)});
  update();
 }
 function where(){const o={};document.querySelectorAll(".zone").forEach(z=>z.querySelectorAll(".tech").forEach(t=>o[t.dataset.i]=z.dataset.zone));return o}
 function update(){const w=where(),n=Object.keys(w).length;$("count").textContent=`${n}/${C.k.length} placed`;
- $("done").disabled=n<C.k.length;$("pool").classList.toggle("empty",n===C.k.length);
+ $("done").disabled=n<C.k.length;["f","b"].forEach(d=>$("pool"+d).classList.toggle("empty",!$("pool"+d).children.length));
  try{localStorage.setItem(KEY,JSON.stringify(w))}catch(e){}}
-function place(el,zone){const box=zone==="pool"?$("pool"):document.querySelector(`.zone[data-zone="${zone}"] .drop`);if(box){box.appendChild(el);update()}}
+function place(el,zone){const dir=el.dataset.dir;if(zone.startsWith("pool"))zone="pool"+dir;
+ if(!zone.startsWith("pool")&&!zone.endsWith(dir)){toast(dir==="f"?"This is a forward fall: use a Forward box":"This is a backward fall: use a Backward box");return}
+ const box=zone.startsWith("pool")?$(zone):document.querySelector(`.zone[data-zone="${zone}"] .drop`);if(box){box.appendChild(el);update()}}
 
 let drag=null,sel=null;
 document.addEventListener("pointerdown",e=>{const t=e.target.closest(".tech");if(!t||$("game").style.display==="none")return;
@@ -187,10 +193,10 @@ $("share").onclick=()=>{const w=where();
 /* ---------- setup (?edit) ---------- */
 function linkFor(o){return location.origin+location.pathname+"#c="+enc(o)}
 function readSetup(){const lines=v=>v.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf(":");return i<0?[l,""]:[l.slice(0,i).trim(),l.slice(i+1).trim()]});
- return{t:$("sTitle").value.trim()||DEF.t,s:$("sSub").value.trim(),p:lines($("sPat").value),k:lines($("sTech").value)}}
+ return{t:$("sTitle").value.trim()||DEF.t,s:$("sSub").value.trim(),p:lines($("sPat").value),k:[...lines($("sTechF").value).map(a=>[a[0],a[1],"f"]),...lines($("sTechB").value).map(a=>[a[0],a[1],"b"])]}}
 if(/[?&]edit/.test(location.search)){
  $("game").style.display="none";$("setup").style.display="block";
- $("sTitle").value=C.t;$("sSub").value=C.s;$("sPat").value=C.p.map(a=>a.join(": ")).join("\n");$("sTech").value=C.k.map(a=>a[1]?a.join(": "):a[0]).join("\n");
+ $("sTitle").value=C.t;$("sSub").value=C.s;$("sPat").value=C.p.map(a=>a.join(": ")).join("\n");const tl=d=>C.k.filter(a=>(a[2]==="b"?"b":"f")===d).map(a=>a[1]?a[0]+": "+a[1]:a[0]).join("\n");$("sTechF").value=tl("f");$("sTechB").value=tl("b");
  const mk=()=>{const l=linkFor(readSetup());$("sLink").value=l;return l};mk();
  $("mk").onclick=()=>{const l=mk();navigator.clipboard&&navigator.clipboard.writeText(l).then(()=>toast("Link copied")).catch(()=>{})};
  $("wa").onclick=()=>{location.href="https://wa.me/?text="+encodeURIComponent(readSetup().t+"\n"+mk())};
