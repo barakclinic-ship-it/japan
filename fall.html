@@ -25,13 +25,12 @@ h1{font-size:22px;margin:4px 0 2px;letter-spacing:-.01em}
 .tech.sel{outline:3px solid var(--acc);outline-offset:1px}
 .ghost{position:fixed;z-index:50;pointer-events:none;opacity:.92;transform:rotate(-2deg);box-shadow:0 10px 24px rgba(0,0,0,.2)}
 .zones{display:grid;gap:10px}
-.zone{border-radius:14px;padding:10px;min-height:88px;border:2px solid transparent;transition:border-color .15s}
-.zone h3{margin:0 0 2px;font-size:16px}.zone p{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.col{border-radius:14px;padding:10px}.col h3{margin:0 0 2px;font-size:16px}.col>p{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.col.hv{background:var(--hvb)}.col.hv h3{color:var(--hv)}.col.lv{background:var(--lvb)}.col.lv h3{color:var(--lv)}.col.nt{background:var(--ntb)}.col.nt h3{color:var(--nt)}
+.zone{border-radius:10px;padding:8px;min-height:64px;border:2px dashed rgba(0,0,0,.12);background:rgba(255,255,255,.55);margin-top:8px;transition:border-color .15s}
+.zone h4{margin:0 0 6px;font-size:13px;color:var(--mute);font-weight:600}
 .zone .drop{display:flex;flex-wrap:wrap;gap:8px;min-height:40px}
-.zone.hv{background:var(--hvb)}.zone.hv h3{color:var(--hv)}
-.zone.lv{background:var(--lvb)}.zone.lv h3{color:var(--lv)}
-.zone.nt{background:var(--ntb)}.zone.nt h3{color:var(--nt)}
-.zone.over,.zone.target{border-color:var(--acc)}
+.zone.over,.zone.target{border-color:var(--acc);border-style:solid}
 .bar{display:flex;gap:8px;align-items:center;margin:16px 0 0;flex-wrap:wrap}
 button{font:inherit;border:0;border-radius:12px;padding:12px 16px;cursor:pointer}
 .primary{background:var(--acc);color:#fff;font-weight:600}.primary:disabled{opacity:.4}
@@ -65,13 +64,22 @@ textarea{min-height:130px}
   <dl id="pdata"></dl>
  </section>
 
- <p class="hint">Drag each technique into the situation where it is the <b>best default for this patient</b>. On a phone you can also tap a technique, then tap a box.</p>
+ <p class="hint">Drag each technique into the situation and direction where it is the <b>best default for this patient</b>. On a phone you can also tap a technique, then tap a box.</p>
  <div class="pool" id="pool" data-zone="pool"></div>
 
  <div class="zones">
-  <div class="zone hv" data-zone="hv"><h3>High Velocity</h3><p>Fast, forceful fall</p><div class="drop"></div></div>
-  <div class="zone lv" data-zone="lv"><h3>Low Velocity</h3><p>Slow fall, time to control it</p><div class="drop"></div></div>
-  <div class="zone nt" data-zone="nt"><h3>No Time to Fully React</h3><p>Surprise, no time to choose</p><div class="drop"></div></div>
+  <div class="col hv"><h3>High Velocity</h3><p>Fast, forceful fall</p>
+   <div class="zone hv" data-zone="hvf"><h4>↑ Forward</h4><div class="drop"></div></div>
+   <div class="zone hv" data-zone="hvb"><h4>↓ Backward</h4><div class="drop"></div></div>
+  </div>
+  <div class="col lv"><h3>Low Velocity</h3><p>Slow fall, time to control it</p>
+   <div class="zone lv" data-zone="lvf"><h4>↑ Forward</h4><div class="drop"></div></div>
+   <div class="zone lv" data-zone="lvb"><h4>↓ Backward</h4><div class="drop"></div></div>
+  </div>
+  <div class="col nt"><h3>No Time to Fully React</h3><p>Surprise, no time to choose</p>
+   <div class="zone nt" data-zone="ntf"><h4>↑ Forward</h4><div class="drop"></div></div>
+   <div class="zone nt" data-zone="ntb"><h4>↓ Backward</h4><div class="drop"></div></div>
+  </div>
  </div>
 
  <div class="bar">
@@ -164,15 +172,16 @@ document.addEventListener("pointerup",endDrag);document.addEventListener("pointe
 function clearSel(){if(sel)sel.classList.remove("sel");sel=null;document.querySelectorAll(".zone").forEach(z=>z.classList.remove("target"))}
 document.addEventListener("click",e=>{if(!sel)return;if(e.target.closest(".tech"))return;const z=e.target.closest("[data-zone]");if(z){place(sel,z.dataset.zone)}clearSel()});
 
-const NAMES={hv:"High Velocity",lv:"Low Velocity",nt:"No Time to Fully React"};
+const NAMES={hvf:"High Velocity · Forward",hvb:"High Velocity · Backward",lvf:"Low Velocity · Forward",lvb:"Low Velocity · Backward",ntf:"No Time to Fully React · Forward",ntb:"No Time to Fully React · Backward"};
+const ORDER=["ntf","ntb","hvf","hvb","lvf","lvb"];
 $("done").onclick=()=>{const w=where();
- $("resList").innerHTML=["nt","hv","lv"].map(z=>{const items=C.k.filter((_,i)=>w[i]===z).map(k=>`<li>${esc(k[0])}</li>`).join("")||"<li><i>nothing</i></li>";
-  return `<div class="res"><h3 style="color:var(--${z})">${NAMES[z]}</h3><ul>${items}</ul></div>`}).join("");
+ $("resList").innerHTML=ORDER.map(z=>{const items=C.k.filter((_,i)=>w[i]===z).map(k=>`<li>${esc(k[0])}</li>`).join("")||"<li><i>nothing</i></li>";
+  return `<div class="res"><h3 style="color:var(--${z.slice(0,2)})">${NAMES[z]}</h3><ul>${items}</ul></div>`}).join("");
  $("game").style.display="none";$("result").style.display="block";scrollTo(0,0)};
 $("back").onclick=()=>{$("result").style.display="none";$("game").style.display="";scrollTo(0,0)};
 $("reset").onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}render()};
 $("share").onclick=()=>{const w=where();
- const txt=C.t+"\n"+["nt","hv","lv"].map(z=>NAMES[z]+": "+(C.k.filter((_,i)=>w[i]===z).map(k=>k[0]).join(", ")||"-")).join("\n");
+ const txt=C.t+"\n"+ORDER.map(z=>NAMES[z]+": "+(C.k.filter((_,i)=>w[i]===z).map(k=>k[0]).join(", ")||"-")).join("\n");
  location.href="https://wa.me/?text="+encodeURIComponent(txt)};
 
 /* ---------- setup (?edit) ---------- */
