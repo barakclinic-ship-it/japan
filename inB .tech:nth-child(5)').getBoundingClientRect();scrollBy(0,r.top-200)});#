@@ -1,0 +1,1 @@
+await p.evaluate(()=>{patient.open=false;document.getElementById('winB').scrollIntoView()});await p.evaluate(()=>{const r=document.querySelector('await p.waitForTimeout(200);
