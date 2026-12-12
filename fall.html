@@ -78,7 +78,8 @@ details.patient summary{font-size:12.5px;text-transform:uppercase;letter-spacing
 .bottom .in{max-width:760px;margin:0 auto;display:flex;gap:8px;align-items:center}
 .primary{background:var(--acc);color:#fff;font-weight:700;flex:1;min-height:50px;font-size:16px}.primary:disabled{opacity:.4}
 .primary.B{background:var(--B)}.primary.F{background:var(--F)}
-.sec{background:#fff;border:2px solid var(--line);color:var(--ink);font-weight:700;min-height:50px;padding:10px 14px;border-radius:12px}
+.sec{background:#fff;border:2px solid var(--line);color:var(--ink);font-weight:700;min-height:50px;padding:10px 11px;border-radius:12px;white-space:nowrap;font-size:15px}
+#rBottom .in{gap:6px}#rBottom .primary{white-space:nowrap;padding:12px 10px}
 .ghostbtn{background:transparent;color:var(--acc);text-decoration:underline;padding:12px 6px}
 /* result */
 .rwin{border-radius:16px;padding:10px 12px;margin-bottom:10px;border:2px solid}
@@ -175,6 +176,7 @@ body.present{max-width:none;padding:24px 4vw}body.present .rhead h1{font-size:34
   <div class="stp"><span id="kU">—</span><small id="live">live</small></div>
  </div></div>
  <h1 id="rTitle">Results</h1><p class="sub" id="rSub"></p>
+ <div class="noprint" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px"><button class="sec" id="resetRes" style="color:#b3261e;min-height:40px;padding:7px 12px">↺ Reset results</button><p class="tag" id="resetNote" hidden style="margin:0"></p></div>
  <div class="legend"><span><i class="b1"></i>High velocity</span><span><i class="b2"></i>Low velocity</span><span>% of participants who put the technique in that box (both allowed)</span></div>
  <div id="statOut" class="rgrid"><p class="sub">No answers yet.</p></div>
  <details class="noprint" style="margin-top:16px"><summary class="sub">Add answers by hand (WhatsApp codes)</summary>
@@ -369,7 +371,8 @@ if(/[?&]edit/.test(location.search)){
    const r=[...m[3]].map(c=>m[1]==="1"?[0,1,2,4][+c]:+c);if(byName&&name)byName.set(name.trim().toLowerCase(),r);else out.push(r)}return other};
  const run=()=>{const rows=[],byName=new Map();
   let other=parse($("paste").value.split(/\n(?=.*FDL)/).map(l=>["",l]),rows,null);
-  other+=parse(sheetRows,rows,byName);rows.push(...byName.values());
+  const rs=ls.get("fdl:resetAt",0);other+=parse(rs?sheetRows.filter(r=>r[2]>rs):sheetRows,rows,byName);
+  $("resetNote").hidden=!rs;if(rs)$("resetNote").innerHTML=`Showing answers since ${esc(new Date(rs).toLocaleString([],{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))} · <a href="#" id="showAll">show all answers</a>`;rows.push(...byName.values());
   $("nresp").textContent=rows.length+" answers"+(byName.size?` (${byName.size} from the sheet, latest per name)`:"")+(other?` · ${other} from a different version ignored`:"");
   $("kN").textContent=rows.length;$("rSub").textContent=(C.s?C.s+" · ":"")+new Date().toLocaleString();
   if(!rows.length){$("statOut").innerHTML='<p class="sub">No answers yet.</p>';$("kC").textContent="0";return}
@@ -384,12 +387,14 @@ if(/[?&]edit/.test(location.search)){
   $("statOut").innerHTML=block("b","↓ Backward")+block("f","↑ Forward");
   $("kC").textContent=conf;$("kT").textContent=C.k.length;$("kCp").textContent=Math.round(conf/C.k.length*100)+"%"};
  if(C.sh){ // live read of the responses sheet (JSONP, works when the sheet is viewable by link)
-  window.fdlcb=res=>{try{const rows=(res.table&&res.table.rows)||[];sheetRows=rows.map(r=>{const v=(r.c||[]).map(c=>c&&c.v!=null?String(c.v):"");const codeCell=v.find(x=>/FDL[12]-/.test(x))||"";const name=(v[1]&&!/FDL[12]-/.test(v[1])?v[1]:v.find(x=>x&&!/FDL[12]-/.test(x)&&!/^Date\(/.test(x)))||"";return [name,codeCell]});
-   $("kU").textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});$("live").textContent="● live · updated";run()}catch(e){}};
+  window.fdlcb=res=>{try{const rows=(res.table&&res.table.rows)||[];sheetRows=rows.map(r=>{const v=(r.c||[]).map(c=>c&&c.v!=null?String(c.v):"");const codeCell=v.find(x=>/FDL[12]-/.test(x))||"";const name=(v[1]&&!/FDL[12]-/.test(v[1])?v[1]:v.find(x=>x&&!/FDL[12]-/.test(x)&&!/^Date\(/.test(x)))||"";const tv=(v[0]||"").match(/^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+),(\d+))?\)/);const t=tv?new Date(+tv[1],+tv[2],+tv[3],+(tv[4]||0),+(tv[5]||0),+(tv[6]||0)).getTime():0;return [name,codeCell,t]});
+   $("kU").textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hour12:false});$("live").textContent="● live · updated";run()}catch(e){}};
   const pull=()=>{const sc=document.createElement("script");sc.src=`https://docs.google.com/spreadsheets/d/${C.sh}/gviz/tq?tqx=out:json;responseHandler:fdlcb&sheet=${encodeURIComponent("Form responses 1")}&t=${Date.now()}`;sc.onerror=()=>{$("live").textContent="sheet not readable";toast("Could not read the sheet. Is it shared as ‘anyone with the link can view’?")};sc.onload=()=>sc.remove();document.body.appendChild(sc)};
   pull();setInterval(pull,8000)}
  $("rTitle").textContent=C.t+" · Results";run();
  $("pdfBtn").onclick=()=>window.print();
+ $("resetRes").onclick=()=>{if(!confirm("Reset the results? Answers sent until now will be hidden from this screen. They stay saved in the Google Sheet."))return;ls.set("fdl:resetAt",Date.now());$("paste").value="";run();toast("Results reset")};
+ document.addEventListener("click",e=>{if(e.target.id==="showAll"){e.preventDefault();ls.set("fdl:resetAt",0);run()}});
  const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const sc=document.createElement("script");sc.src=src;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
  $("sendBtn").onclick=async()=>{const b=$("sendBtn"),lab=b.querySelector("span"),old=lab.textContent;b.disabled=true;lab.textContent="Making PDF…";
   try{await loadJs("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");await loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
