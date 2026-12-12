@@ -108,6 +108,13 @@ textarea{min-height:130px}
 .b1{background:var(--hv)}.b2{background:var(--lv)}.b3{background:var(--nt)}
 .tag{font-size:11.5px;color:var(--mute)}.tag.split{color:#b3261e;font-weight:700}
 .hb{display:grid;grid-template-columns:110px 1fr 40px;gap:6px;align-items:center;font-size:12px;margin:2px 0}.ht{height:12px;background:#eee;border-radius:6px;overflow:hidden}.ht i{display:block;height:100%}.hp{text-align:end;font-weight:700}.hl{color:var(--mute)}
+.rhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.rhead h1{font-size:24px}.rbtns{display:flex;gap:8px;align-items:center}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 10px}.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;display:flex;align-items:baseline;gap:8px}.kpi b{font-size:30px;font-variant-numeric:tabular-nums}.kpi span{color:var(--mute);font-size:14px}
+.rgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.rrow2{background:#fff;border-radius:10px;padding:8px 10px;margin-top:6px}.rn{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14.5px;margin-bottom:3px}
+.rrow2 .hb{grid-template-columns:40px 1fr 40px}
+body.present{max-width:none;padding:24px 4vw}body.present .rhead h1{font-size:34px}body.present .rrow2 .rn{font-size:18px}body.present .hb{font-size:15px}body.present .ht{height:16px}
+@media print{.noprint,.top,.bottom{display:none!important}body{max-width:none;padding:0}#stats{display:block!important}.rwin,.rrow2,.kpi{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ht i,.legend i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin:6px 0}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px}
 </style>
 </head>
@@ -133,6 +140,7 @@ textarea{min-height:130px}
 
 <section id="setup">
  <h1>Workshop setup</h1>
+ <div class="bar" style="margin:0 0 10px"><a class="primary" id="statsLink2" style="text-decoration:none;padding:12px 18px;border-radius:12px;flex:0 0 auto" target="_blank" rel="noopener">📊 Open results</a></div>
  <p class="sub">Edit, then create the link to send. Everyone who opens the link gets exactly this patient and these techniques.</p>
  <label for="sTitle">Title</label><input id="sTitle">
  <label for="sSub">Subtitle</label><input id="sSub">
@@ -153,12 +161,17 @@ textarea{min-height:130px}
 </section>
 
 <section id="stats" style="display:none">
- <h1>Live results</h1>
- <p id="live" class="tag" style="font-size:13px"></p>
- <p class="sub">In WhatsApp, select all the answer messages, copy, and paste them here. Each message carries a code line (FDL…), and only those lines are counted.</p>
- <textarea id="paste" placeholder="Paste the WhatsApp messages here"></textarea>
- <div class="bar"><button class="primary" id="pasteBtn">📋 Paste from clipboard</button><button class="ghostbtn" id="clr">Clear</button><span class="count" id="nresp"></span></div>
- <div id="statOut"></div>
+ <div class="rhead">
+  <div><h1 id="rTitle">Results</h1><p class="sub" id="rSub"></p></div>
+  <div class="rbtns noprint"><button class="ghostbtn" id="presBtn">⛶ Present</button><button class="primary" id="pdfBtn" style="flex:0 0 auto">🖨 PDF / Print</button></div>
+ </div>
+ <div class="kpis"><div class="kpi"><b id="kN">0</b><span>participants</span></div><div class="kpi"><b id="kC">0</b><span>techniques with no clear default</span></div><p id="live" class="tag noprint"></p></div>
+ <div class="legend"><span><i class="b1"></i>High velocity</span><span><i class="b2"></i>Low velocity</span><span>% of participants who put the technique in that box (both allowed)</span></div>
+ <div id="statOut" class="rgrid"><p class="sub">No answers yet.</p></div>
+ <details class="noprint" style="margin-top:16px"><summary class="sub">Add answers by hand (WhatsApp codes)</summary>
+  <textarea id="paste" placeholder="Paste messages that contain FDL… codes"></textarea>
+  <div class="bar"><button class="primary" id="pasteBtn" style="flex:0 0 auto">📋 Paste from clipboard</button><button class="ghostbtn" id="clr">Clear</button><span class="count" id="nresp"></span></div>
+ </details>
 </section>
 
 <div id="qrwrap"><p id="qrt"></p><div id="qr"></div><button class="ghostbtn" id="qrclose">Close</button></div>
@@ -332,7 +345,7 @@ if(/[?&]edit/.test(location.search)){
  $("game").style.display="none";$("bottom").style.display="none";$("setup").style.display="block";
  $("sTitle").value=C.t;$("sSub").value=C.s;$("sPat").value=C.p.map(a=>a.join(": ")).join("\n");const tl=d=>C.k.filter(a=>(a[2]==="b"?"b":"f")===d).map(a=>a[1]?a[0]+": "+a[1]:a[0]).join("\n");$("sTechF").value=tl("f");$("sTechB").value=tl("b");
  $("sWa").value=C.w||"";$("sForm").value=C.g?`https://docs.google.com/forms/d/e/${C.g.f}/viewform?usp=pp_url&entry.${C.g.n}=NAME&entry.${C.g.c}=CODE`:"";$("sSheet").value=C.sh?`https://docs.google.com/spreadsheets/d/${C.sh}/edit`:"";
- const mk=()=>{const o=readSetup(),l=linkFor(o);$("gState").textContent=(o.g?"✓ Answers go to the Google Form automatically.":"No Google Form yet: answers go by WhatsApp.")+(o.sh?" ✓ Stats read the spreadsheet live.":"");$("sLink").value=l;$("statsLink").href=location.pathname+"?stats#c="+enc(o);return l};mk();
+ const mk=()=>{const o=readSetup(),l=linkFor(o);$("gState").textContent=(o.g?"✓ Answers go to the Google Form automatically.":"No Google Form yet: answers go by WhatsApp.")+(o.sh?" ✓ Stats read the spreadsheet live.":"");$("sLink").value=l;$("statsLink").href=$("statsLink2").href=location.pathname+"?stats#c="+enc(o);return l};mk();
  ["sTitle","sSub","sPat","sTechF","sTechB","sWa","sForm","sSheet"].forEach(id=>$(id).addEventListener("input",mk));
  $("mk").onclick=()=>{const l=mk();navigator.clipboard&&navigator.clipboard.writeText(l).then(()=>toast("Link copied")).catch(()=>{})};
  $("wa").onclick=()=>{location.href="https://wa.me/?text="+encodeURIComponent(readSetup().t+"\n"+mk())};
@@ -349,21 +362,25 @@ if(/[?&]edit/.test(location.search)){
   let other=parse($("paste").value.split(/\n(?=.*FDL)/).map(l=>["",l]),rows,null);
   other+=parse(sheetRows,rows,byName);rows.push(...byName.values());
   $("nresp").textContent=rows.length+" answers"+(byName.size?` (${byName.size} from the sheet, latest per name)`:"")+(other?` · ${other} from a different version ignored`:"");
-  if(!rows.length){$("statOut").innerHTML="";return}
-  const N=rows.length;
+  $("kN").textContent=rows.length;$("rSub").textContent=(C.s?C.s+" · ":"")+new Date().toLocaleString();
+  if(!rows.length){$("statOut").innerHTML='<p class="sub">No answers yet.</p>';$("kC").textContent="0";return}
+  const N=rows.length;let conf=0;
   const block=(dir,title)=>{const items=C.k.map((k,i)=>[k,i]).filter(([k])=>(k[2]==="b"?"b":"f")===dir);
-   return `<div class="st"><h2>${title}</h2><p class="tag">% of ${N} participants who put the technique in each box (both boxes allowed)</p>`+items.map(([k,i])=>{
+   return `<div class="rwin ${dir.toUpperCase()}"><h2>${title}</h2>`+items.map(([k,i])=>{
     const pc=[1,2].map(b=>Math.round(rows.filter(r=>r[i]&b).length/N*100));const mx=Math.max(...pc);
-    const lab=["High velocity","Low velocity"];
-    const split=mx<60||pc[0]===pc[1];
-    return `<div class="row"><div>${esc(k[0])}<div class="tag ${split?"split":""}">${split?"⚡ no clear default":"clear: "+lab[pc.indexOf(mx)]}</div></div><div>`+
-     pc.map((p,j)=>`<div class="hb"><span class="hl">${lab[j]}</span><span class="ht"><i class="b${j+1}" style="width:${p}%"></i></span><span class="hp">${p}%</span></div>`).join("")+`</div></div>`}).join("")+`</div>`};
-  $("statOut").innerHTML=block("b","↓ Backward")+block("f","↑ Forward")};
+    const lab=["High","Low"];const none=mx===0;const split=!none&&(mx<60||pc[0]===pc[1]);if(split)conf++;
+    return `<div class="rrow2"><div class="rn"><span>${esc(k[0])}</span><span class="tag ${split?"split":""}">${none?"not chosen":split?"⚡ no clear default":"→ "+lab[pc.indexOf(mx)]}</span></div>`+
+     pc.map((p,j)=>`<div class="hb"><span class="hl">${lab[j]}</span><span class="ht"><i class="b${j+1}" style="width:${p}%"></i></span><span class="hp">${p}%</span></div>`).join("")+`</div>`}).join("")+`</div>`};
+  $("statOut").innerHTML=block("b","↓ Backward")+block("f","↑ Forward");$("kC").textContent=conf};
  if(C.sh){ // live read of the responses sheet (JSONP, works when the sheet is viewable by link)
   window.fdlcb=res=>{try{const rows=(res.table&&res.table.rows)||[];sheetRows=rows.map(r=>{const v=(r.c||[]).map(c=>c&&c.v!=null?String(c.v):"");const codeCell=v.find(x=>/FDL[12]-/.test(x))||"";const name=v.find(x=>x&&!/FDL[12]-/.test(x)&&!/^Date\(/.test(x)&&!/^\d{1,2}\/\d{1,2}\/\d{4}/.test(x))||"";return [name,codeCell]});
    $("live").textContent="● live from the sheet · updated "+new Date().toLocaleTimeString();run()}catch(e){}};
   const pull=()=>{const sc=document.createElement("script");sc.src=`https://docs.google.com/spreadsheets/d/${C.sh}/gviz/tq?tqx=out:json;responseHandler:fdlcb&t=${Date.now()}`;sc.onerror=()=>{$("live").textContent="Could not read the sheet. Is it shared as ‘anyone with the link can view’?"};sc.onload=()=>sc.remove();document.body.appendChild(sc)};
   pull();setInterval(pull,8000)}
+ $("rTitle").textContent=C.t+" · Results";run();
+ $("pdfBtn").onclick=()=>window.print();
+ $("presBtn").onclick=()=>{document.body.classList.toggle("present");try{if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen()}catch(e){}};
+ document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)document.body.classList.remove("present")});
  $("paste").addEventListener("input",run);
  $("pasteBtn").onclick=async()=>{try{$("paste").value+="\n"+await navigator.clipboard.readText();run()}catch(e){toast("Paste manually into the box")}};
  $("clr").onclick=()=>{$("paste").value="";run()};
