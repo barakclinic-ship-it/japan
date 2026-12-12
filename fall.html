@@ -78,6 +78,7 @@ details.patient summary{font-size:12.5px;text-transform:uppercase;letter-spacing
 .bottom .in{max-width:760px;margin:0 auto;display:flex;gap:8px;align-items:center}
 .primary{background:var(--acc);color:#fff;font-weight:700;flex:1;min-height:50px;font-size:16px}.primary:disabled{opacity:.4}
 .primary.B{background:var(--B)}.primary.F{background:var(--F)}
+.sec{background:#fff;border:2px solid var(--line);color:var(--ink);font-weight:700;min-height:50px;padding:10px 14px;border-radius:12px}
 .ghostbtn{background:transparent;color:var(--acc);text-decoration:underline;padding:12px 6px}
 /* result */
 .rwin{border-radius:16px;padding:10px 12px;margin-bottom:10px;border:2px solid}
@@ -143,7 +144,7 @@ body.present{max-width:none;padding:24px 4vw}body.present .rhead h1{font-size:34
 </div>
 
 <div class="bottom" id="bottom"><div class="in"><button class="primary" id="nextBtn"></button><button class="ghostbtn" id="resetBtn"></button></div></div>
-<div class="bottom noprint" id="rBottom" style="display:none"><div class="in"><button class="primary" id="sendBtn">📤 Send PDF</button><button class="ghostbtn" id="pdfBtn">🖨 Print</button><button class="ghostbtn" id="presBtn">⛶ Present</button></div></div>
+<div class="bottom noprint" id="rBottom" style="display:none"><div class="in"><button class="primary" id="sendBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:6px"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg><span>Send PDF</span></button><button class="sec" id="pdfBtn">Print</button><button class="sec" id="presBtn">Present</button></div></div>
 
 <section id="setup">
  <h1>Workshop setup</h1>
@@ -390,7 +391,7 @@ if(/[?&]edit/.test(location.search)){
  $("rTitle").textContent=C.t+" · Results";run();
  $("pdfBtn").onclick=()=>window.print();
  const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const sc=document.createElement("script");sc.src=src;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
- $("sendBtn").onclick=async()=>{const b=$("sendBtn"),old=b.textContent;b.disabled=true;b.textContent="Making PDF…";
+ $("sendBtn").onclick=async()=>{const b=$("sendBtn"),lab=b.querySelector("span"),old=lab.textContent;b.disabled=true;lab.textContent="Making PDF…";
   try{await loadJs("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");await loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
    const el=$("stats");const cv=await html2canvas(el,{scale:2,backgroundColor:"#f6f5f1",windowWidth:1100,width:1060,ignoreElements:n=>n.classList&&n.classList.contains("noprint"),onclone:d=>{d.body.style.maxWidth="1100px";d.body.style.width="1100px";const st=d.getElementById("stats");st.style.width="1060px";st.style.padding="20px"}});
    const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:"l",unit:"mm",format:"a4"});const W=297,H=210,m=8,iw=W-2*m,ih=cv.height*iw/cv.width;
@@ -400,7 +401,7 @@ if(/[?&]edit/.test(location.search)){
    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:C.t+" · Results"})}
    else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();toast("PDF downloaded")}}
   catch(e){if(e&&e.name!=="AbortError")toast("Could not make the PDF. Use Print instead.")}
-  b.disabled=false;b.textContent=old};
+  b.disabled=false;lab.textContent=old};
  $("presBtn").onclick=()=>{document.body.classList.toggle("present");try{if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen()}catch(e){}};
  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)document.body.classList.remove("present")});
  $("paste").addEventListener("input",run);
