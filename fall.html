@@ -110,15 +110,17 @@ textarea{min-height:130px}
 .hb{display:grid;grid-template-columns:110px 1fr 40px;gap:6px;align-items:center;font-size:12px;margin:2px 0}.ht{height:12px;background:#eee;border-radius:6px;overflow:hidden}.ht i{display:block;height:100%}.hp{text-align:end;font-weight:700}.hl{color:var(--mute)}
 .rhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.rhead h1{font-size:24px}.rbtns{display:flex;gap:8px;align-items:center}
 .kpis{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 10px}.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;display:flex;align-items:baseline;gap:8px}.kpi b{font-size:30px;font-variant-numeric:tabular-nums}.kpi span{color:var(--mute);font-size:14px}
-.rc{background:#fff;border-radius:10px;padding:7px 10px;box-shadow:0 1px 2px rgba(0,0,0,.08)}.rc.cf{outline:2px solid #b3261e;outline-offset:-2px}
+.rc{cursor:default;touch-action:auto}#stats .win.B .rc{border-inline-start:5px solid var(--B)}#stats .win.F .rc{border-inline-start:5px solid var(--F)}.rc.cf{outline:2px solid #b3261e;outline-offset:-2px}
 .rc .rn{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14px;margin-bottom:4px}.rc .hb{grid-template-columns:1fr 42px;margin:0}
 .kpi.conf b{color:#b3261e}.kpi em{font-style:normal;font-weight:700;color:#b3261e}.kpi i{font-style:normal}
 #stats .win{margin-bottom:0}#stats .boxes{grid-template-columns:1fr 1fr}
+.rsteps .stp{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;cursor:default}.rsteps .stp small{font-size:11.5px}.rsteps .stp.cf{border-color:#b3261e;color:#b3261e}
+#stats .legend{margin:0 0 10px}#stats h1{margin-top:4px}
 .rgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
 .rrow2{background:#fff;border-radius:10px;padding:8px 10px;margin-top:6px}.rn{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14.5px;margin-bottom:3px}
 .rrow2 .hb{grid-template-columns:40px 1fr 40px}
 body.present{max-width:none;padding:24px 4vw}body.present .rhead h1{font-size:34px}body.present .rc .rn{font-size:18px}body.present .box h3{font-size:20px}body.present .hb{font-size:15px}body.present .ht{height:16px}
-@media print{.noprint,.top,.bottom{display:none!important}body{max-width:none;padding:0}#stats{display:block!important}.win,.rc,.kpi,.box{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ht i,.legend i,.win,.box{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.noprint,#game .top,.bottom{display:none!important}#stats .top{position:static}body{max-width:none;padding:0}#stats{display:block!important}.win,.rc,.kpi,.box{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ht i,.legend i,.win,.box{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin:6px 0}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px}
 </style>
 </head>
@@ -141,6 +143,7 @@ body.present{max-width:none;padding:24px 4vw}body.present .rhead h1{font-size:34
 </div>
 
 <div class="bottom" id="bottom"><div class="in"><button class="primary" id="nextBtn"></button><button class="ghostbtn" id="resetBtn"></button></div></div>
+<div class="bottom noprint" id="rBottom" style="display:none"><div class="in"><button class="primary" id="sendBtn">📤 Send PDF</button><button class="ghostbtn" id="pdfBtn">🖨 Print</button><button class="ghostbtn" id="presBtn">⛶ Present</button></div></div>
 
 <section id="setup">
  <h1>Workshop setup</h1>
@@ -165,11 +168,12 @@ body.present{max-width:none;padding:24px 4vw}body.present .rhead h1{font-size:34
 </section>
 
 <section id="stats" style="display:none">
- <div class="rhead">
-  <div><h1 id="rTitle">Results</h1><p class="sub" id="rSub"></p></div>
-  <div class="rbtns noprint"><button class="ghostbtn" id="presBtn">⛶ Present</button><button class="ghostbtn" id="pdfBtn">🖨 Print</button><button class="primary" id="sendBtn" style="flex:0 0 auto">📤 Send PDF</button></div>
- </div>
- <div class="kpis"><div class="kpi"><b id="kN">0</b><span>participants</span></div><div class="kpi conf"><b id="kC">0</b><span>conflicts <em id="kCp">0%</em> of <i id="kT">12</i> techniques</span></div><p id="live" class="tag noprint"></p></div>
+ <div class="top"><div class="steps rsteps">
+  <div class="stp on M"><span id="kN">0</span><small>participants</small></div>
+  <div class="stp cf"><span><b id="kC">0</b> · <b id="kCp">0%</b></span><small>conflicts of <i id="kT">12</i></small></div>
+  <div class="stp"><span id="kU">—</span><small id="live">live</small></div>
+ </div></div>
+ <h1 id="rTitle">Results</h1><p class="sub" id="rSub"></p>
  <div class="legend"><span><i class="b1"></i>High velocity</span><span><i class="b2"></i>Low velocity</span><span>% of participants who put the technique in that box (both allowed)</span></div>
  <div id="statOut" class="rgrid"><p class="sub">No answers yet.</p></div>
  <details class="noprint" style="margin-top:16px"><summary class="sub">Add answers by hand (WhatsApp codes)</summary>
@@ -357,7 +361,7 @@ if(/[?&]edit/.test(location.search)){
   if(window.QRCode)new QRCode($("qr"),{text:l,width:512,height:512,correctLevel:QRCode.CorrectLevel.L});else $("qr").textContent=l};
  $("qrclose").onclick=()=>$("qrwrap").style.display="none";
 }else if(/[?&]stats/.test(location.search)){
- $("game").style.display="none";$("bottom").style.display="none";$("stats").style.display="block";document.title="Results · "+C.t;
+ $("game").style.display="none";$("bottom").style.display="none";$("stats").style.display="block";$("rBottom").style.display="";document.title="Results · "+C.t;
  let sheetRows=[];
  const parse=(txt,out,byName)=>{let other=0;const re=/FDL([12])-([0-9a-z]+)-([0-7]+)/;
   for(const [name,cell] of txt){const m=String(cell).match(re);if(!m)continue;if(m[2]!==sig()||m[3].length!==C.k.length){other++;continue}
@@ -371,7 +375,7 @@ if(/[?&]edit/.test(location.search)){
   const N=rows.length;let conf=0;
   const st=C.k.map((k,i)=>{const pc=[1,2].map(b=>Math.round(rows.filter(r=>r[i]&b).length/N*100));const mx=Math.max(...pc);const none=mx===0;
    const split=!none&&(mx<60||pc[0]===pc[1]);if(split)conf++;return {k,i,dir:dirOf(k),hv:pc[0],lv:pc[1],split,none}});
-  const card=(x,s)=>`<div class="rc ${x.split?"cf":""}"><div class="rn"><span>${esc(x.k[0])}</span>${x.split?'<span class="tag split">⚡ conflict</span>':""}</div><div class="hb"><span class="ht"><i class="b${s==="hv"?1:2}" style="width:${x[s]}%"></i></span><span class="hp">${x[s]}%</span></div></div>`;
+  const card=(x,s)=>`<div class="rc tech ${x.split?"cf":""}"><div class="rn"><span>${esc(x.k[0])}</span>${x.split?'<span class="tag split">⚡ conflict</span>':""}</div><div class="hb"><span class="ht"><i class="b${s==="hv"?1:2}" style="width:${x[s]}%"></i></span><span class="hp">${x[s]}%</span></div></div>`;
   const block=(dir,title)=>{const it=st.filter(x=>x.dir===dir);
    return `<section class="win ${dir.toUpperCase()}"><div class="wh"><h2>${title}</h2><span class="cnt">${it.filter(x=>x.split).length} ⚡</span></div><div class="boxes">`+
     ["hv","lv"].map(s=>{const ins=it.filter(x=>x[s]>0).sort((a,b)=>b[s]-a[s]);return `<div class="box ${s}"><h3>${s==="hv"?"High velocity":"Low velocity"}</h3><p>${s==="hv"?"Fast, forceful fall":"Slow fall, time to control it"}</p><div class="drop">${ins.length?ins.map(x=>card(x,s)).join(""):'<p class="sub" style="margin:0">nothing</p>'}</div></div>`}).join("")+
@@ -379,9 +383,9 @@ if(/[?&]edit/.test(location.search)){
   $("statOut").innerHTML=block("b","↓ Backward")+block("f","↑ Forward");
   $("kC").textContent=conf;$("kT").textContent=C.k.length;$("kCp").textContent=Math.round(conf/C.k.length*100)+"%"};
  if(C.sh){ // live read of the responses sheet (JSONP, works when the sheet is viewable by link)
-  window.fdlcb=res=>{try{const rows=(res.table&&res.table.rows)||[];sheetRows=rows.map(r=>{const v=(r.c||[]).map(c=>c&&c.v!=null?String(c.v):"");const codeCell=v.find(x=>/FDL[12]-/.test(x))||"";const name=v.find(x=>x&&!/FDL[12]-/.test(x)&&!/^Date\(/.test(x)&&!/^\d{1,2}\/\d{1,2}\/\d{4}/.test(x))||"";return [name,codeCell]});
-   $("live").textContent="● live from the sheet · updated "+new Date().toLocaleTimeString();run()}catch(e){}};
-  const pull=()=>{const sc=document.createElement("script");sc.src=`https://docs.google.com/spreadsheets/d/${C.sh}/gviz/tq?tqx=out:json;responseHandler:fdlcb&sheet=${encodeURIComponent("Form responses 1")}&t=${Date.now()}`;sc.onerror=()=>{$("live").textContent="Could not read the sheet. Is it shared as ‘anyone with the link can view’?"};sc.onload=()=>sc.remove();document.body.appendChild(sc)};
+  window.fdlcb=res=>{try{const rows=(res.table&&res.table.rows)||[];sheetRows=rows.map(r=>{const v=(r.c||[]).map(c=>c&&c.v!=null?String(c.v):"");const codeCell=v.find(x=>/FDL[12]-/.test(x))||"";const name=(v[1]&&!/FDL[12]-/.test(v[1])?v[1]:v.find(x=>x&&!/FDL[12]-/.test(x)&&!/^Date\(/.test(x)))||"";return [name,codeCell]});
+   $("kU").textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});$("live").textContent="● live · updated";run()}catch(e){}};
+  const pull=()=>{const sc=document.createElement("script");sc.src=`https://docs.google.com/spreadsheets/d/${C.sh}/gviz/tq?tqx=out:json;responseHandler:fdlcb&sheet=${encodeURIComponent("Form responses 1")}&t=${Date.now()}`;sc.onerror=()=>{$("live").textContent="sheet not readable";toast("Could not read the sheet. Is it shared as ‘anyone with the link can view’?")};sc.onload=()=>sc.remove();document.body.appendChild(sc)};
   pull();setInterval(pull,8000)}
  $("rTitle").textContent=C.t+" · Results";run();
  $("pdfBtn").onclick=()=>window.print();
