@@ -249,7 +249,7 @@ function renderMap(){
  return `<h2 style="margin:4px 0 2px">${esc(t("yourMap"))}</h2><p class="sub">${esc(t("forThis"))}</p>`+
  ["b","f"].map(d=>`<div class="rwin ${d.toUpperCase()}"><h2>${d==="b"?"↓":"↑"} ${esc(t(d==="b"?"bwd":"fwd"))}</h2>`+
   ["hv","lv"].map(s=>{const it=idx(d).filter(([,i])=>has(i,s)).map(([k])=>esc(tx(k[0])));return `<div class="rrow ${s}"><b>${esc(t(s))}</b>${it.length?it.join(" · "):`<i>${esc(t("none"))}</i>`}</div>`}).join("")+`</div>`).join("")+
- `<div class="q">${t("q")}</div>`+`<p id="sendMsg" class="sub" style="margin-top:8px"></p>`}
+ `<p id="sendMsg" class="sub" style="margin-top:8px"></p>`}
 
 function render(){
  document.documentElement.lang=L;document.documentElement.dir=L==="he"?"rtl":"ltr";
