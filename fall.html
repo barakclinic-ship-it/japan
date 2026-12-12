@@ -167,7 +167,7 @@ body.present{max-width:none;padding:24px 4vw}body.present .rhead h1{font-size:34
 <section id="stats" style="display:none">
  <div class="rhead">
   <div><h1 id="rTitle">Results</h1><p class="sub" id="rSub"></p></div>
-  <div class="rbtns noprint"><button class="ghostbtn" id="presBtn">⛶ Present</button><button class="primary" id="pdfBtn" style="flex:0 0 auto">🖨 PDF / Print</button></div>
+  <div class="rbtns noprint"><button class="ghostbtn" id="presBtn">⛶ Present</button><button class="ghostbtn" id="pdfBtn">🖨 Print</button><button class="primary" id="sendBtn" style="flex:0 0 auto">📤 Send PDF</button></div>
  </div>
  <div class="kpis"><div class="kpi"><b id="kN">0</b><span>participants</span></div><div class="kpi conf"><b id="kC">0</b><span>conflicts <em id="kCp">0%</em> of <i id="kT">12</i> techniques</span></div><p id="live" class="tag noprint"></p></div>
  <div class="legend"><span><i class="b1"></i>High velocity</span><span><i class="b2"></i>Low velocity</span><span>% of participants who put the technique in that box (both allowed)</span></div>
@@ -385,6 +385,18 @@ if(/[?&]edit/.test(location.search)){
   pull();setInterval(pull,8000)}
  $("rTitle").textContent=C.t+" · Results";run();
  $("pdfBtn").onclick=()=>window.print();
+ const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const sc=document.createElement("script");sc.src=src;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+ $("sendBtn").onclick=async()=>{const b=$("sendBtn"),old=b.textContent;b.disabled=true;b.textContent="Making PDF…";
+  try{await loadJs("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");await loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+   const el=$("stats");const cv=await html2canvas(el,{scale:2,backgroundColor:"#f6f5f1",ignoreElements:n=>n.classList&&n.classList.contains("noprint")});
+   const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:"p",unit:"mm",format:"a4"});const W=210,H=297,m=8,iw=W-2*m,ih=cv.height*iw/cv.width;
+   if(ih<=H-2*m)pdf.addImage(cv.toDataURL("image/jpeg",0.92),"JPEG",m,m,iw,ih);
+   else{const pagePx=Math.floor((H-2*m)*cv.width/iw);for(let y=0;y<cv.height;y+=pagePx){const c=document.createElement("canvas");c.width=cv.width;c.height=Math.min(pagePx,cv.height-y);c.getContext("2d").drawImage(cv,0,y,cv.width,c.height,0,0,cv.width,c.height);if(y)pdf.addPage();pdf.addImage(c.toDataURL("image/jpeg",0.92),"JPEG",m,m,iw,c.height*iw/cv.width)}}
+   const name="Falling workshop results "+new Date().toISOString().slice(0,10)+".pdf";const blob=pdf.output("blob");const file=new File([blob],name,{type:"application/pdf"});
+   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:C.t+" · Results"})}
+   else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();toast("PDF downloaded")}}
+  catch(e){if(e&&e.name!=="AbortError")toast("Could not make the PDF. Use Print instead.")}
+  b.disabled=false;b.textContent=old};
  $("presBtn").onclick=()=>{document.body.classList.toggle("present");try{if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen()}catch(e){}};
  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)document.body.classList.remove("present")});
  $("paste").addEventListener("input",run);
