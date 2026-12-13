@@ -269,6 +269,12 @@ h1{font-size:26px;font-weight:700;margin:0;letter-spacing:-.01em}
 .tag{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .chev{display:inline-block;transition:transform .2s;margin-inline-start:8px}
 .st.open .chev{transform:rotate(-90deg)}
+table.tl tr[data-tl]{cursor:pointer}
+table.tl tr[data-tl] td:first-child::before{content:"○ ";color:#bbb;font-weight:400}
+table.tl tr.tdone td{color:#aaa;text-decoration:line-through}
+table.tl tr.tdone td:first-child::before{content:"✓ ";color:#2e8b57;text-decoration:none}
+table.tl tr.tnow td{background:#eaf2ff}
+table.tl tr.tnow td:first-child::after{content:" ◀ עכשיו";color:#2f5f9e;font-size:11px;font-weight:600;text-decoration:none}
 
 .st.done .num,.st.done .tag{color:var(--done)}
 .st.done .head .t{color:var(--muted);font-weight:600}
@@ -737,6 +743,9 @@ const nextIdx=()=>STEPS.findIndex(s=>!s.always&&!stat(s).done);
 
 let open=store.get("open3",null);
 if(open===null)open=nextIdx();
+const SDATE={dep:"2026-12-09",land:"2026-12-10",toHome:"2026-12-10",day1:"2026-12-11",day2:"2026-12-12",day3:"2026-12-13",day4:"2026-12-14",checkout:"2026-12-15",ret:"2026-12-24"};
+const jpNow=()=>{const n=new Date(Date.now()+9*3600e3).toISOString();return [n.slice(0,10),n.slice(11,16)]};
+{const [td]=jpNow();let ti=-1;STEPS.forEach((s,i)=>{if(SDATE[s.id]===td)ti=i});if(ti>=0){open=ti}}
 const acc=document.getElementById("acc");
 function stepHtml(s,i,nx){
     const st=stat(s),isNext=i===nx,isOpen=i===open;
@@ -765,7 +774,15 @@ function render(){
   acc.querySelectorAll("input[data-k]").forEach(c=>{if(TENT_KEYS.has(c.dataset.k))c.closest("li").classList.add("tentli")});
   acc.querySelectorAll("ul.chk").forEach(sortList);
   acc.querySelectorAll("textarea[data-note]").forEach(t=>t.value=store.get("n:"+t.dataset.note,""));
+  decorateTL();
 }
+function decorateTL(){const [td,hm]=jpNow();
+ acc.querySelectorAll(".st").forEach(st=>{const today=SDATE[st.id]===td;let cur=null;
+  st.querySelectorAll("table.tl").forEach((tb,ti)=>tb.querySelectorAll("tr").forEach((tr,ri)=>{const k="tl:"+st.id+":"+ti+":"+ri;tr.dataset.tl=k;tr.classList.toggle("tdone",!!store.get(k,false));
+   const m=(tr.cells[0]&&tr.cells[0].textContent.match(/(\d{1,2}):(\d{2})/));if(today&&m){const t=m[1].padStart(2,"0")+":"+m[2];if(t<=hm)cur=tr}}));
+  st.querySelectorAll("tr.tnow").forEach(x=>x.classList.remove("tnow"));if(cur)cur.classList.add("tnow")})}
+acc.addEventListener("click",e=>{const tr=e.target.closest("table.tl tr[data-tl]");if(!tr||e.target.closest("a,button,input"))return;const v=!tr.classList.contains("tdone");tr.classList.toggle("tdone",v);store.set(tr.dataset.tl,v)});
+function goNow(){const s=STEPS[open];if(!s||SDATE[s.id]!==jpNow()[0])return;const el=document.getElementById(s.id);if(!el)return;const cur=el.querySelector("tr.tnow");setTimeout(()=>(cur||el).scrollIntoView({behavior:"smooth",block:cur?"center":"start"}),350)}
 let tgOpen=!!store.get("tgopen",false);
 function setOpen(i){open=i;store.set("open3",i)}
 acc.addEventListener("click",e=>{
@@ -817,7 +834,7 @@ function tick(){
   const d=Math.ceil((new Date("2026-12-09T19:00:00+02:00")-new Date())/864e5);
   document.getElementById("cd").innerHTML=d>0?`עוד <b>${d}</b> ימים להמראה`:"";
 }
-render();tick();setInterval(tick,30000);
+render();tick();goNow();setInterval(()=>{tick();decorateTL()},30000);
 </script>
 
 <script>
