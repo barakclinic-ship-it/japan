@@ -888,14 +888,6 @@ function onPos(p){
  locTxt.textContent="המיקום פעיל · ליד "+best.a.name;
  if(lastAnchor===best.a.id)return;
  lastAnchor=best.a.id;
- const adv=adviceFor(best.a);if(!adv)return;
- document.getElementById("hereT").textContent="אתם ליד "+best.a.name;
- document.getElementById("hereB").textContent=adv.b;
- document.getElementById("hereA").innerHTML=adv.cards.map(([id,l])=>`<button data-card="${id}">${l}</button>`).join("")+(adv.step?`<button data-goto="${adv.step}">לשלב</button>`:"")+`<button data-x="1">סגור</button>`;
- document.getElementById("here").hidden=false;
- if(adv.step){const i=STEPS.findIndex(s=>s.id===adv.step);if(i>=0){setOpen(i);render()}}
- try{navigator.vibrate&&navigator.vibrate([120,80,120])}catch(e){}
- try{if("Notification"in window&&Notification.permission==="granted"&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification("אתם ליד "+best.a.name,{body:adv.b,icon:"icon-192.png",tag:"here"}))}catch(e){}
 }
 function onErr(e){locTxt.textContent=e.code===1?"אין הרשאת מיקום. לאשר בהגדרות הדפדפן":"לא מצליח לקבל מיקום כרגע"}
 function startLoc(){
@@ -903,7 +895,6 @@ function startLoc(){
  watchId=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:30000,timeout:20000});
  locBar.classList.add("on");locBtn.classList.add("on");locBtn.textContent="לכבות";locTxt.textContent="מחפש מיקום…";
  try{localStorage.setItem("jp26:loc","1")}catch(e){}
- try{if("Notification"in window&&Notification.permission==="default")Notification.requestPermission()}catch(e){}
 }
 function stopLoc(){if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;lastAnchor=null;
  locBar.classList.remove("on");locBtn.classList.remove("on");locBtn.textContent="להפעיל";locTxt.textContent="מיקום כבוי";
