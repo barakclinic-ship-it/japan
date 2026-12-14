@@ -31,6 +31,24 @@ body{margin:0}[hidden]{display:none!important}
 #here .hb{font-size:15px}
 #here .ha{display:flex;flex-wrap:wrap;gap:14px}
 #here .ha button{background:none;border:0;padding:0;color:#3d5a80;text-decoration:underline;text-underline-offset:3px;font:inherit;font-size:15px;cursor:pointer}
+
+.cities{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin:0 0 4px;scrollbar-width:none}
+.cities::-webkit-scrollbar{display:none}
+.cty{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid #ececea;border-radius:99px;padding:4px 10px;font:inherit;font-size:14px;color:#1d1f22;cursor:pointer}
+.cty .i{font-size:16px}
+.crow{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+#city{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.25);display:flex;align-items:flex-end}
+#city[hidden]{display:none}
+#city .in{background:#fff;width:100%;max-height:82vh;overflow:auto;border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.1);padding:18px max(18px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+#city .box{max-width:600px;margin:0 auto;display:grid;gap:8px}
+#city .h{font-size:22px;font-weight:700}
+#city .nm{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+#city .nm b{font-size:22px}
+#city .nm i{font-style:normal;color:#3d5a80;direction:ltr;unicode-bidi:isolate;font-weight:600}
+#city .when{font-size:14px;color:#73777d}
+#city ul{margin:0;padding-inline-start:20px;display:grid;gap:6px;line-height:1.5}
+#city .acts{display:flex;gap:8px;margin-top:4px}
+#city .acts a,#city .acts button{background:#f3f3f1;border:0;border-radius:99px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.locbar.on .locdot{animation:none}}
 
 .term{display:inline;background:none;border:0;padding:0;font:inherit;color:inherit;border-bottom:1px dotted #3d5a80;cursor:pointer;text-align:inherit}
@@ -344,6 +362,7 @@ footer{margin-top:32px;font-size:13px;color:var(--muted);display:grid;gap:6px}
     <div class="locbar" id="locbar"><span class="locdot"></span><span id="locTxt">מיקום כבוי</span><button id="locBtn">להפעיל</button></div>
   </div>
 </header>
+<div class="cities" id="cities" aria-label="ערים"></div>
 <div class="srch"><span class="ic" aria-hidden="true">⌕</span><input id="q" type="search" placeholder="חיפוש…" autocomplete="off" enterkeyhint="search" aria-label="חיפוש"><span class="cams"><button class="cam" id="camBtn" type="button">צילום</button><span class="sep">·</span><button class="cam" id="galBtn" type="button">גלריה</button></span><button class="clr" id="qClr" hidden aria-label="ניקוי">×</button><input type="file" id="camIn" accept="image/*" capture="environment" hidden><input type="file" id="galIn" accept="image/*" hidden></div>
 <div id="ocrBox" hidden></div>
 <div id="sres" hidden></div>
@@ -356,6 +375,7 @@ footer{margin-top:32px;font-size:13px;color:var(--muted);display:grid;gap:6px}
 </div>
 
 <div id="tip" hidden role="dialog"><div class="in"><div class="h" id="tipH"></div><div><span class="en" id="tipEn"></span> <span class="jp" id="tipJp"></span></div><div id="tipD"></div><a id="tipPic" target="_blank" rel="noopener" hidden>📷 איך זה נראה במציאות</a><button class="x" id="tipX">סגור</button></div></div>
+<div id="city" hidden role="dialog" aria-modal="true"><div class="in"><div class="box" id="cityB"></div></div></div>
 <div id="full" hidden role="dialog" aria-modal="true">
   <button id="close">סגור</button>
   <div class="ja" id="fJa"></div>
@@ -411,6 +431,66 @@ const CARDS={
  help:{he:"חירום: בבקשה תזמינו אמבולנס",ja:"救急車を\n呼んでください",addr:"119",ro:"Kyūkyūsha o yonde kudasai"}
 };
 const SG=(ja,ro,he)=>`<span class="sg"><b lang="ja">${ja}</b><i>${ro}</i><span>${he}</span></span>`;
+
+const CITIES=[
+ ["narita","✈️","נריטה","成田","Narita","10.12 נחיתה · 24.12 טיסה",[
+  "עיר קטנה ליד שדה התעופה, 10 דקות ברכבת מהטרמינל.",
+  "המקדש הבודהיסטי Naritasan Shinshō-ji (成田山新勝寺) נוסד לפי המסורת ב־940, ומקבל מיליוני מבקרים בשנה.",
+  "רחוב Omotesandō שמוביל למקדש ידוע במסעדות צלופחים (うなぎ, unagi). אפשרות טובה אם יש כמה שעות לפני הטיסה."]],
+ ["hadano","♨️","הדנו · צורומקי־אונסן","秦野 · 鶴巻温泉","Hadano · Tsurumaki-Onsen","10–15.12 · אצל הירומי",[
+  "עמק למרגלות הרי Tanzawa, בין טוקיו להאקונה.",
+  "בתקופת אדו ומייג׳י האזור היה ידוע בגידול טבק.",
+  "העיר מפורסמת במי התהום שלה. אפשר למלא מים בברזיות ציבוריות.",
+  "צורומקי־אונסן הוא כפר מרחץ קטן ושקט ליד התחנה. לפי מה שידוע לי, המים שלו עשירים בסידן."]],
+ ["hiratsuka","🥋","היראצוקה","平塚","Hiratsuka","11–13.12 · הכנס",[
+  "עיר חוף בקאנגאווה. בתקופת אדו הייתה תחנה מספר 7 בדרך הטוקאידו, בין אדו לקיוטו.",
+  "פסטיבל הטנאבאטה שלה ביולי נחשב לאחד הגדולים ביפן.",
+  "קמפוס שונאן של אוניברסיטת טוקאי, עם הבודוקאן שבו התקיים הכנס, נמצא בצד הצפוני של העיר."]],
+ ["isehara","⛰","איסהרה","伊勢原","Isehara","14.12 · פרופ׳ היאשי",[
+  "למרגלות הר Ōyama (大山) והמקדש Afuri Jinja (大山阿夫利神社).",
+  "בתקופת אדו העלייה לרגל ל־Ōyama הייתה מהטיולים האהובים על תושבי אדו, שהגיעו בהמוניהם.",
+  "כאן נמצא בית החולים של אוניברסיטת טוקאי, שבו המחלקה לאנטומיה."]],
+ ["odawara","🏯","אודווארה","小田原","Odawara","14.12 · החלפה בדרך להאקונה",[
+  "טירת אודווארה הייתה בסיס של שבט הוג׳ו, שבמשך כמאה שנה, מסוף המאה ה־15, שלט על אזור קאנטו.",
+  "ב־1590 צר עליה טויוטומי הידיושי, והכניעה שלה הייתה צעד מרכזי באיחוד יפן.",
+  "ידועה בקמבוקו (かまぼこ), מעדן מבצק דגים, ובממתק Uirō.",
+  "השער הקלאסי להאקונה."]],
+ ["hakone","⛩","האקונה","箱根","Hakone","14.12 · אונסן Yuryo",[
+  "מעבר הררי על דרך הטוקאידו. מי ששלט בו שלט בכניסה למזרח יפן.",
+  "מקדש Hakone Jinja על אגם אשי. מינאמוטו נו יוריטומו, השוגון הראשון, התפלל בו.",
+  "ב־1619 הקים שלטון טוקוגאווה את מחסום האקונה (箱根関所), ושם בדקו כל עובר. הכלל היה \"רובים פנימה, נשים החוצה\".",
+  "ביומוטו נמצא Sōun-ji, מקדש המשפחה של בית הוג׳ו, ולפי המסורת הידיושי השתמש בו כמפקדה בזמן המצור.",
+  "עיר אונסנים כבר מאות שנים. רכבת Hakone Tozan פועלת מ־1919."]],
+ ["fujiyoshida","🗻","פוג׳יושידה","富士吉田","Fujiyoshida","15.12 · Peace One",[
+  "העיר שלמרגלות פוג׳י, מהצד הצפוני.",
+  "המקדש Kitaguchi Hongū Fuji Sengen Jinja הוא נקודת ההתחלה המסורתית של מסלול יושידה לפסגה. עולי רגל מאגודות Fuji-kō עברו כאן מאות שנים.",
+  "הפגודה Chūreitō בפארק Arakurayama היא אחד מנופי פוג׳י המצולמים ביותר.",
+  "מנה מקומית: Yoshida udon, אטריות עבות וקשות במיוחד."]],
+ ["kawaguchiko","🏞","קוואגוצ׳יקו · אושינו","河口湖 · 忍野","Kawaguchiko · Oshino","16.12 · אפשרות",[
+  "קוואגוצ׳יקו הוא אחד מחמשת אגמי פוג׳י, עם נוף ישיר להר.",
+  "Oshino Hakkai הן שמונה בריכות של מי מעיין שמקורם בפוג׳י. הן חלק מאתר המורשת העולמית של פוג׳י.",
+  "כפר קטן ושקט עם בתי גג קש ומינשוקו (בית הארחה משפחתי) מסורתיים."]],
+ ["kamakura","🔔","קמקורה","鎌倉","Kamakura","אפשרות",[
+  "בירת השוגונות הראשונה, מסוף המאה ה־12 עד 1333. כאן מעמד הסמוראים עלה לשלטון.",
+  "Tsurugaoka Hachimangū הוא מקדש משפחת מינאמוטו. מתקיימים בו טקסי יבוסאמה, קשתות מגב סוס.",
+  "הבודהה הגדול מברונזה (Kōtoku-in, אמצע המאה ה־13), ומקדשי זן גדולים כמו Kenchō-ji ו־Engaku-ji.",
+  "זן ותרבות הסמוראים התפתחו כאן יחד."]],
+ ["tokyo","🏙","טוקיו","東京","Tokyo","לקראת הסוף",[
+  "עד 1868 נקראה אדו, ומשם שלטו השוגונים של בית טוקוגאווה כ־250 שנה.",
+  "לאמנויות לחימה: Kōdōkan, הבית של הג׳ודו, ו־Nippon Budōkan.",
+  "Asakusa עם המקדש Sensō-ji, הוותיק בעיר."]],
+];
+const CSTEP={land:["narita"],day1:["hiratsuka","hadano"],day2:["hiratsuka","hadano"],day3:["hiratsuka","hadano"],day4:["hadano","isehara","odawara","hakone"],checkout:["hadano","fujiyoshida"],ret:["narita"]};
+const CBY=Object.fromEntries(CITIES.map(c=>[c[0],c]));
+const ctyBtn=id=>{const c=CBY[id];return `<button class="cty" data-city="${id}"><span class="i">${c[1]}</span>${c[2]}</button>`};
+const cityRow=id=>CSTEP[id]?`<div class="crow">${CSTEP[id].map(ctyBtn).join("")}</div>`:"";
+document.getElementById("cities").innerHTML=CITIES.map(c=>ctyBtn(c[0])).join("");
+function openCity(id){const c=CBY[id];if(!c)return;
+ document.getElementById("cityB").innerHTML=`<div class="h">${c[1]} ${c[2]}</div><div class="nm"><b lang="ja">${c[3]}</b><i>${c[4]}</i></div><div class="when">${c[5]}</div><ul>${c[6].map(x=>`<li>${x}</li>`).join("")}</ul><div class="acts"><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(c[3].split(" · ").pop())}" target="_blank" rel="noopener">🗺 מפה</a><button id="cityX">סגור</button></div>`;
+ document.getElementById("city").hidden=false}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-city]");if(b){e.preventDefault();e.stopPropagation();openCity(b.dataset.city);return}
+ const m=document.getElementById("city");if(!m.hidden&&(e.target.id==="cityX"||e.target===m))m.hidden=true},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("city").hidden=true});
 const sh=(id,label)=>`<button class="show" data-card="${id}">${label||"להראות"}</button>`;
 /* checklist: each item is [label, extra html] or a plain string */
 const chkK=rows=>`<ul class="chk">${rows.map(([k,x])=>{const [l,ex]=Array.isArray(x)?x:[x,""];
@@ -778,7 +858,7 @@ function stepHtml(s,i,nx){
      <button class="head" data-i="${i}" aria-expanded="${isOpen}"><span class="num">${s.always?"·":st.done?"✓":i+1}</span>
       <span><div class="t">${s.t}</div><div class="d">${s.d}</div></span>
       <span class="tag"><span class="tt">${tag}</span><span class="chev">‹</span></span></button>
-     <div class="body" ${isOpen?"":"hidden"}>${s.html()}</div></div>`}
+     <div class="body" ${isOpen?"":"hidden"}>${cityRow(s.id)}${s.html()}</div></div>`}
 function render(){
   const nx=nextIdx();
   const tIdx=STEPS.map((s,i)=>s.tent?i:-1).filter(i=>i>=0);
