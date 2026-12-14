@@ -228,7 +228,7 @@ body.vt-open{overflow:hidden;position:fixed;width:100%}
 .vtmain{position:relative;font-size:1.5em;font-weight:500;line-height:1.4;color:#222}.vtsm{position:relative;margin-top:8px;color:#9a9a9a;font-size:.85em}
 .vtmid{flex:0 0 1px;background:#222;position:relative}
 .cpy{margin:4px 0;padding:6px 10px;border:1px solid #2f5f9e;border-radius:8px;background:#eef3fa;color:#1d3f6e;font-size:13px;cursor:pointer;text-align:start}
-.tl{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}.tl td{padding:5px 4px;border-bottom:1px dashed rgba(0,0,0,.15);vertical-align:top}.tl td:first-child{white-space:nowrap;font-weight:700;direction:ltr;text-align:right;padding-left:10px;width:1%}
+.tla{text-decoration:none;margin-inline-start:4px}.tl{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}.tl td{padding:5px 4px;border-bottom:1px dashed rgba(0,0,0,.15);vertical-align:top}.tl td:first-child{white-space:nowrap;font-weight:700;direction:ltr;text-align:right;padding-left:10px;width:1%}
 .vtmid #vtAmb{left:16px;transform:translateY(-50%);width:auto;height:30px;border-radius:15px;padding:0 12px;font-size:12px;white-space:nowrap}
 .vtmid #vtAmb.on{background:#222;color:#fff;animation:ambp 1.6s infinite}
 @keyframes ambp{50%{box-shadow:0 0 0 6px rgba(47,95,158,.25)}}
@@ -270,11 +270,15 @@ h1{font-size:26px;font-weight:700;margin:0;letter-spacing:-.01em}
 .chev{display:inline-block;transition:transform .2s;margin-inline-start:8px}
 .st.open .chev{transform:rotate(-90deg)}
 table.tl tr[data-tl]{cursor:pointer}
-table.tl tr[data-tl] td:first-child::before{content:"○ ";color:#bbb;font-weight:400}
-table.tl tr.tdone td{color:#aaa;text-decoration:line-through}
-table.tl tr.tdone td:first-child::before{content:"✓ ";color:#2e8b57;text-decoration:none}
-table.tl tr.tnow td{background:#eaf2ff}
-table.tl tr.tnow td:first-child::after{content:" ◀ עכשיו";color:#2f5f9e;font-size:11px;font-weight:600;text-decoration:none}
+table.tl td{padding:11px 6px!important;border-bottom:1px solid #eee!important;vertical-align:top;line-height:1.45}
+table.tl td.tlc{width:22px;padding-left:0!important;padding-right:2px!important}
+table.tl .box{display:inline-block;width:18px;height:18px;border:2px solid #cfcfcf;border-radius:5px;box-sizing:border-box;margin-top:2px;position:relative;background:#fff}
+table.tl tr.tdone .box{background:#2e8b57;border-color:#2e8b57}
+table.tl tr.tdone .box::after{content:"";position:absolute;left:4px;top:0;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+table.tl td.tlt{white-space:nowrap;font-weight:700;direction:ltr;text-align:right;color:#222;width:1%}
+table.tl tr.tdone td:not(.tlc){color:#aaa;text-decoration:line-through}
+table.tl tr.tnow td{background:#eef4ff}
+table.tl tr.tnow td.tlt::after{content:" ◀ עכשיו";color:#2f5f9e;font-size:11px;font-weight:600;text-decoration:none}
 
 .st.done .num,.st.done .tag{color:var(--done)}
 .st.done .head .t{color:var(--muted);font-weight:600}
@@ -655,47 +659,29 @@ const STEPS=[
   מגבת מהבית או לקנות שם. מתקלחים לפני הכניסה, בלי בגד ים. קעקועים: לשאול בקבלה. הערב בסופ״ש עמוס יותר, ואחרי 19:30 כנראה פחות.
   <div class="links"><a href="https://maps.app.goo.gl/MT6LMY1N8c3zg3YX8" target="_blank" rel="noopener">♨️ האונסן במפה</a> <a href="https://www.google.com/maps/dir/?api=1&origin=%E5%BC%98%E6%B3%95%E3%81%AE%E9%87%8C%E6%B9%AForigin=35.3790,139.2760&destination=35.3847298,139.2794763&travelmode=walkingdestination=35.3847298,139.2794763&travelmode=walking" target="_blank" rel="noopener">🚶 מהאונסן הביתה</a></div></div>
   ${prog("day3")}`},
- {id:"day4",t:"פגישה באנטומיה + אונסן",d:"שני 14.12 · 14:00 פרופ׳ היאשי · ♨️ ערב בהקונה",html:()=>`
-  ${chk("day4",["לוודא שהלילה הנוסף אצל הירומי (14→15) מאושר באיירבנב","מגבת לאונסן","מטריה, צפוי גשם ~12°","Suica טעון","מתנה או כרטיס ביקור לפרופ׳ היאשי"])}
-  <div class="key">🦴 <b>14:00 פגישה עם פרופ׳ היאשי בסטארבקס</b>, ואחריה סיור במחלקה לאנטומיה (לפחות שעה). אני מניח שזה <b>בית החולים של אוניברסיטת טוקאי באיסהרה</b>: יש בו סטארבקס בקומה 1 של בניין השירותים (アメニティ棟), ליד חניון האוטובוסים. כדאי לוודא איתו.
-  <table class="tl">
-  <tr><td>בוקר</td><td>מנוחה, כביסה ואריזה למחר (יוצאים מהירומי ב־15.12 עד 11:00). ארוחת בוקר ב־Hibi Pan (נפתחת 9:00)</td></tr>
-  <tr><td>13:15</td><td>יוצאים מהבית לתחנת צורומאקי</td></tr>
-  <tr><td>~13:20</td><td>אודקיו תחנה אחת ל־<b>伊勢原</b> (~4 דק׳), ומשם אוטובוס <b>伊74 / 伊06</b> לבית החולים. סה״כ ~21–26 דק׳, ~¥410. או מונית ~15 דק׳<br><button class="cpy" data-copytext="東海大学医学部付属病院 神奈川県伊勢原市下糟屋143">📋 東海大学病院 伊勢原市下糟屋143</button></td></tr>
-  <tr><td>~13:45</td><td>☕ סטארבקס בבית החולים (פתוח ביום שני 7:30–20:00)</td></tr>
-  <tr><td>14:00</td><td>🦴 פרופ׳ היאשי, ואחר כך סיור באנטומיה</td></tr>
-  <tr><td>~15:30</td><td>אוטובוס לתחנת איסהרה ← אודקיו לכיוון <b>小田原</b> ← 箱根登山線 ל־<b>箱根湯本</b> (~שעה–1:15)</td></tr>
-  <tr><td>~16:45</td><td>הסעה או הליכה ל־Yuryo<br><button class="cpy" data-copytext="箱根湯寮 神奈川県足柄下郡箱根町塔之沢4">📋 箱根湯寮 箱根町塔之沢4</button></td></tr>
-  <tr><td>17:00–19:00</td><td>♨️ אונסן ציבורי. <bdi dir="ltr">~¥1,700–1,800</bdi>. כניסה אחרונה 19:00, סוגר 20:00</td></tr>
-  <tr><td>~19:15</td><td>ארוחת ערב ביומוטו או במסעדה של Yuryo</td></tr>
-  <tr><td>~20:30</td><td>חזרה: 箱根登山線 לאודווארה, ואודקיו לכיוון 新宿 עד 鶴巻温泉 (~שעה)</td></tr>
-  </table>
-  אם הפגישה מתארכת, מוותרים על יומוטו. כל אונסן אחר קרוב לבית סגור בימי שני.
-  <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Starbucks+Tokai+University+Hospital+Isehara&query_place_id=ChIJSYpckh-rGWARW1MrELesg6M" target="_blank" rel="noopener">☕ סטארבקס בבית החולים</a> <a href="https://www.google.com/maps/dir/?api=1&origin=鶴巻温泉駅&destination=東海大学医学部付属病院&travelmode=transit" target="_blank" rel="noopener">🚌 מסלול לבית החולים</a> <a href="https://www.google.com/maps/dir/?api=1&origin=東海大学医学部付属病院&destination=箱根湯寮&travelmode=transit" target="_blank" rel="noopener">🚆 מסלול לאונסן</a> <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%F0%9F%A6%B4%20%D7%A4%D7%92%D7%99%D7%A9%D7%94%20%E2%80%93%20%D7%A4%D7%A8%D7%95%D7%A4%D7%B3%20%D7%94%D7%99%D7%90%D7%A9%D7%99%2C%20%D7%90%D7%A0%D7%98%D7%95%D7%9E%D7%99%D7%94&amp;dates=20261214T140000/20261214T153000&amp;ctz=Asia/Tokyo&amp;location=Starbucks%20%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%A6%E5%8C%BB%E5%AD%A6%E9%83%A8%E4%BB%98%E5%B1%9E%E7%97%85%E9%99%A2%20%E3%82%A2%E3%83%A1%E3%83%8B%E3%83%86%E3%82%A3%E6%A3%9F1%E9%9A%8E%20%E4%BC%8A%E5%8B%A2%E5%8E%9F%E5%B8%82%E4%B8%8B%E7%B3%9F%E5%B1%8B143&amp;details=%D7%A0%D7%A4%D7%92%D7%A9%D7%99%D7%9D%20%D7%91%D7%A1%D7%98%D7%90%D7%A8%D7%91%D7%A7%D7%A1%20%D7%A9%D7%9C%20%D7%91%D7%99%D7%AA%20%D7%94%D7%97%D7%95%D7%9C%D7%99%D7%9D%2C%20%D7%9E%D7%A9%D7%9D%20%D7%A1%D7%99%D7%95%D7%A8%20%D7%91%D7%9E%D7%97%D7%9C%D7%A7%D7%94%20%D7%9C%D7%90%D7%A0%D7%98%D7%95%D7%9E%D7%99%D7%94%20%28%D7%A9%D7%A2%D7%94%20%D7%9C%D7%A4%D7%97%D7%95%D7%AA%29" target="_blank" rel="noopener">📅 פגישה ליומן</a> <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%E2%99%A8%EF%B8%8F%20%D7%90%D7%95%D7%A0%D7%A1%D7%9F%20Hakone%20Yuryo&amp;dates=20261214T170000/20261214T190000&amp;ctz=Asia/Tokyo&amp;location=%E7%AE%B1%E6%A0%B9%E6%B9%AF%E5%AF%AE%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E8%B6%B3%E6%9F%84%E4%B8%8B%E9%83%A1%E7%AE%B1%E6%A0%B9%E7%94%BA%E5%A1%94%E4%B9%8B%E6%B2%A24&amp;details=%D7%9B%D7%A0%D7%99%D7%A1%D7%94%20%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%94%2019%3A00%2C%20%D7%A1%D7%95%D7%92%D7%A8%2020%3A00.%20%D7%9B%D7%A0%D7%99%D7%A1%D7%94%20~%C2%A51%2C700%E2%80%931%2C800" target="_blank" rel="noopener">📅 אונסן ליומן</a></div></div>`},
- {id:"checkout",t:"יציאה מהבית ונסיעה לפוג׳י",d:"שלישי 15.12 · יציאה עד 11:00 · Peace One 15:00",html:()=>`
-  ${chk("checkout",["לארוז הכול, כולל ג'ודוגי וכביסה","להחזיר את המפתח לתיבה","לצאת עד 11:00","לשלוח ל־Peace One באיירבנב: מגיעים לתחנת Fujisan ב־14:45, לבקש הסעה","לשאול אם להזמין ארוחת ערב (נאבה)","לקנות אוכל/שתייה לפני, המקום על הר ורחוק מחנויות","בגדים חמים: בלילה ~‎-1°, ב־16.12 סיכוי לשלג"])}
-  <div class="key">🚆 <b>מצורומאקי לתחנת Fujisan (富士山駅)</b> – הזול: ~¥2,616 לאדם, 3 החלפות, ~3:15 שעות.
-  <table class="tl">
-  <tr><td>11:00</td><td>יוצאים מהבית לתחנה</td></tr>
-  <tr><td>11:31</td><td>אודקיו Express לכיוון <b>町田</b> (רציף 2) → מאצ׳ידה 12:04</td></tr>
-  <tr><td>12:17</td><td><b>JR 横浜線</b> לכיוון 八王子 (רציף 3) → האצ׳יוג׳י 12:43</td></tr>
-  <tr><td>12:48</td><td><b>JR 中央線</b> לכיוון 大月 (רציף 4) → אוטסוקי 13:37</td></tr>
-  <tr><td>13:55</td><td><b>富士急行線</b> לכיוון 河口湖 → <b>富士山駅 14:45</b></td></tr>
-  <tr><td>15:00</td><td>🚐 איסוף של Peace One מתחנת 富士山駅. החלון 15:00–20:00, לשלוח להם מראש שמגיעים ב־14:45</td></tr>
-  <tr><td>~15:30</td><td>צ׳ק־אין ומנוחה. אמבט מ־17:00 (נרשמים לתור על הלוח בכניסה)</td></tr>
-  </table>
-  חלופה מהירה יותר ביציאה מאוחרת: 11:55 מצורומאקי, מהאצ׳יוג׳י רכבת מהירה 特急かいじ, אותה הגעה 14:45, ~¥3,376 לאדם (כולל ¥760 למקום שמור). לפי Yahoo乗換案内.
-  </div>
-  <div class="key">🏔 <b>Peace One</b>, בית הארחה על הר שאקושי, פוג׳יושידה. לילה 15→16, צ׳ק־אאוט 16.12 עד 11:00.
-  <table class="tl">
-  <tr><td>כתובת</td><td><button class="cpy" data-copytext="山梨県富士吉田市大明見3335">📋 富士吉田市大明見3335</button> (3335 Ōasumi)</td></tr>
-  <tr><td>טלפון</td><td><a href="tel:+818045920820">080-4592-0820</a></td></tr>
-  <tr><td>צ׳ק־אין</td><td>15:00–20:00</td></tr>
-  <tr><td>אמבט</td><td>17:00–24:00, בתורות. רושמים שם על הלוח בכניסה. בבוקר רק מקלחת</td></tr>
-  <tr><td>ארוחת בוקר</td><td>7:00–10:00, כלולה</td></tr>
-  <tr><td>חזרה לתחנה</td><td>הסעה 7:00–11:00</td></tr>
-  </table>
-  <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Peace+One+Fujiyoshida&query_place_id=ChIJ7dV-F_ZmGWAR7vgfp9D3ntk" target="_blank" rel="noopener">🗺 Peace One במפה</a> <a href="https://www.google.com/maps/dir/?api=1&origin=鶴巻温泉駅&destination=富士山駅&travelmode=transit" target="_blank" rel="noopener">🚆 מסלול</a> <a href="https://www.airbnb.com/rooms/13752953" target="_blank" rel="noopener">🏠 המודעה</a> <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%F0%9F%A7%B3%20%D7%99%D7%A6%D7%99%D7%90%D7%94%20%D7%9E%D7%94%D7%99%D7%A8%D7%95%D7%9E%D7%99%20%2B%20%D7%A0%D7%A1%D7%99%D7%A2%D7%94%20%D7%9C%D7%A4%D7%95%D7%92%27%D7%99%D7%95%D7%A9%D7%99%D7%93%D7%94&amp;dates=20261215T110000/20261215T144500&amp;ctz=Asia/Tokyo&amp;location=%E9%B6%B4%E5%B7%BB%E6%B8%A9%E6%B3%89%E9%A7%85&amp;details=11%3A31%20%D7%90%D7%95%D7%93%D7%A7%D7%99%D7%95%20%D7%9C%D7%9E%D7%90%D7%A6%27%D7%99%D7%93%D7%94%20%E2%86%92%20JR%20%D7%99%D7%95%D7%A7%D7%95%D7%94%D7%9E%D7%94%20%D7%9C%D7%94%D7%90%D7%A6%27%D7%99%D7%95%D7%92%27%D7%99%20%E2%86%92%20JR%20%D7%A6%27%D7%95%D7%90%D7%95%20%D7%9C%D7%90%D7%95%D7%98%D7%A1%D7%95%D7%A7%D7%99%20%E2%86%92%20%D7%A4%D7%95%D7%92%27%D7%99%D7%A7%D7%99%D7%95%20%D7%9C%D7%AA%D7%97%D7%A0%D7%AA%20Fujisan%2014%3A45" target="_blank" rel="noopener">📅 נסיעה ליומן</a> <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%F0%9F%8F%94%20%D7%A6%27%D7%A7%D6%BE%D7%90%D7%99%D7%9F%20Peace%20One&amp;dates=20261215T150000/20261215T160000&amp;ctz=Asia/Tokyo&amp;location=Peace%20One%2C%203335%20Oasumi%2C%20Fujiyoshida%2C%20Yamanashi%20403-0003&amp;details=%D7%94%D7%A1%D7%A2%D7%94%20%D7%9E%D7%AA%D7%97%D7%A0%D7%AA%20Fujisan%20%28%E5%AF%8C%E5%A3%AB%E5%B1%B1%E9%A7%85%29%20%D7%91%D7%99%D7%9F%2015%3A00%E2%80%9319%3A00.%20%D7%98%D7%9C%D7%A4%D7%95%D7%9F%20080-4592-0820" target="_blank" rel="noopener">📅 צ׳ק־אין ליומן</a></div></div>`},
+ {id:"day4",t:"יוניקלו · אנטומיה · אונסן",d:"שני 14.12",html:()=>`<table class="tl">
+  <tr><td>10:20</td><td>יוצאים לתחנת צורומאקי. אודקיו לכיוון 新宿 עד <b>本厚木</b>, ומשם אוטובוס 厚105 או הליכה. ~40 דק׳, ~¥490 <a class="tla" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E9%B6%B4%E5%B7%BB%E6%B8%A9%E6%B3%89%E9%A7%85&amp;destination=%E3%83%A6%E3%83%8B%E3%82%AF%E3%83%AD%20%E5%8E%9A%E6%9C%A8%20%E5%B2%A1%E7%94%B03030&amp;travelmode=transit" target="_blank" rel="noopener">🗺</a></td></tr>
+  <tr><td>11:00</td><td>👕 <b>יוניקלו אצוגי</b> (נפתח 11:00) <button class="cpy" data-copytext="ユニクロ 神奈川県厚木市岡田3030">📋 厚木市岡田3030</button></td></tr>
+  <tr><td>12:30</td><td>🍙 קונים אוכל בקונביני ויוצאים לבית החולים. אוטובוס 厚105 ← אודקיו ל־伊勢原 ← אוטובוס 伊06/伊74. ~45 דק׳, ~¥690. מונית אם מאחרים <a class="tla" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%83%A6%E3%83%8B%E3%82%AF%E3%83%AD%20%E5%8E%9A%E6%9C%A8%20%E5%B2%A1%E7%94%B03030&amp;destination=%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%A6%E5%8C%BB%E5%AD%A6%E9%83%A8%E4%BB%98%E5%B1%9E%E7%97%85%E9%99%A2&amp;travelmode=transit" target="_blank" rel="noopener">🗺</a></td></tr>
+  <tr><td>13:45</td><td>☕ סטארבקס בבית החולים טוקאי, קומה 1 בבניין השירותים (アメニティ棟) <button class="cpy" data-copytext="東海大学医学部付属病院 神奈川県伊勢原市下糟屋143">📋 伊勢原市下糟屋143</button></td></tr>
+  <tr><td>14:00</td><td>🦴 <b>פרופ׳ היאשי</b>, סיור במחלקה לאנטומיה, לפחות שעה <a class="tla" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%F0%9F%A6%B4%20%D7%A4%D7%A8%D7%95%D7%A4%D7%B3%20%D7%94%D7%99%D7%90%D7%A9%D7%99%20%E2%80%93%20%D7%90%D7%A0%D7%98%D7%95%D7%9E%D7%99%D7%94&amp;dates=20261214T140000/20261214T153000&amp;ctz=Asia/Tokyo&amp;location=Starbucks%20%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%A6%E5%8C%BB%E5%AD%A6%E9%83%A8%E4%BB%98%E5%B1%9E%E7%97%85%E9%99%A2%20%E4%BC%8A%E5%8B%A2%E5%8E%9F%E5%B8%82%E4%B8%8B%E7%B3%9F%E5%B1%8B143&amp;details=" target="_blank" rel="noopener">📅</a></td></tr>
+  <tr><td>15:30</td><td>🚆 לקונה־יומוטו: אוטובוס לאיסהרה ← אודקיו ל־小田原 ← 箱根登山線 ל־箱根湯本. ~1:15. נשנוש בדרך <a class="tla" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%A6%E5%8C%BB%E5%AD%A6%E9%83%A8%E4%BB%98%E5%B1%9E%E7%97%85%E9%99%A2&amp;destination=%E7%AE%B1%E6%A0%B9%E6%B9%AF%E5%AF%AE&amp;travelmode=transit" target="_blank" rel="noopener">🗺</a></td></tr>
+  <tr><td>17:00</td><td>♨️ <b>Hakone Yuryo</b>, אונסן ציבורי, <bdi dir="ltr">~¥1,700–1,800</bdi>. כניסה אחרונה 19:00 <button class="cpy" data-copytext="箱根湯寮 神奈川県足柄下郡箱根町塔之沢4">📋 箱根町塔之沢4</button> <a class="tla" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%E2%99%A8%EF%B8%8F%20Hakone%20Yuryo&amp;dates=20261214T170000/20261214T190000&amp;ctz=Asia/Tokyo&amp;location=%E7%AE%B1%E6%A0%B9%E6%B9%AF%E5%AF%AE%20%E7%AE%B1%E6%A0%B9%E7%94%BA%E5%A1%94%E4%B9%8B%E6%B2%A24&amp;details=" target="_blank" rel="noopener">📅</a></td></tr>
+  <tr><td>19:15</td><td>🏠 הביתה: 箱根登山線 ל־小田原, ואודקיו לכיוון 新宿 עד 鶴巻温泉. ~1 שעה</td></tr>
+  <tr><td>ערב</td><td>🧳 אריזה ליציאה מחר</td></tr>
+  </table>`},
+ {id:"checkout",t:"יציאה ונסיעה לפוג׳י",d:"שלישי 15.12",html:()=>`<table class="tl">
+  <tr><td>בוקר</td><td>📩 הודעה ל־Peace One באיירבנב: מגיעים ל־富士山駅 ב־14:45, מבקשים איסוף ושואלים על ארוחת ערב</td></tr>
+  <tr><td>10:45</td><td>🧳 אריזה אחרונה, מפתח לתיבה, יוצאים עד 11:00</td></tr>
+  <tr><td>11:31</td><td>🚆 אודקיו לכיוון <b>町田</b>, רציף 2 <a class="tla" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%F0%9F%9A%86%20%D7%A0%D7%A1%D7%99%D7%A2%D7%94%20%D7%9C%D7%A4%D7%95%D7%92%D7%B3%D7%99%D7%95%D7%A9%D7%99%D7%93%D7%94&amp;dates=20261215T113100/20261215T144500&amp;ctz=Asia/Tokyo&amp;location=%E9%B6%B4%E5%B7%BB%E6%B8%A9%E6%B3%89%E9%A7%85&amp;details=" target="_blank" rel="noopener">📅</a></td></tr>
+  <tr><td>12:17</td><td>🚆 מאצ׳ידה: JR <b>横浜線</b> לכיוון 八王子</td></tr>
+  <tr><td>12:48</td><td>🚆 האצ׳יוג׳י: JR <b>中央線</b> לכיוון 大月. 🍙 אוכלים ברכבת</td></tr>
+  <tr><td>13:55</td><td>🚆 אוטסוקי: <b>富士急行線</b> לכיוון 河口湖</td></tr>
+  <tr><td>14:45</td><td>📍 <b>富士山駅</b>. סה״כ ~¥2,616 לאדם</td></tr>
+  <tr><td>15:00</td><td>🚐 איסוף של Peace One (אפשר עד 20:00). <a href="tel:+818045920820">080-4592-0820</a></td></tr>
+  <tr><td>15:30</td><td>🏔 צ׳ק־אין, Peace One <button class="cpy" data-copytext="山梨県富士吉田市大明見3335">📋 富士吉田市大明見3335</button> <a class="tla" href="https://www.google.com/maps/search/?api=1&amp;query=Peace+One+Fujiyoshida&amp;query_place_id=ChIJ7dV-F_ZmGWAR7vgfp9D3ntk" target="_blank" rel="noopener">🗺</a></td></tr>
+  <tr><td>17:00</td><td>♨️ אמבט, נרשמים לתור על הלוח בכניסה (עד 24:00). בלילה ~‎-1°</td></tr>
+  </table>`},
  {id:"ret",t:"טיסה הביתה",d:"חמישי 24.12 · 15:45 מנריטה",html:()=>`
   <div><div class="big">15:45</div><div class="sub">טיסה LY 092 · טרמינל 1 · מושב 24G · 2 מזוודות · נחיתה בנתב״ג 21:50 <span class="price paid">✓ שולם כלול בכרטיס</span></div></div>
   <div class="sub">המסלול: ${T("tokyo","תחנת טוקיו")} או ${T("shinjuku")} ← רכבת ${T("nex")} ← ${T("narita")} ${T("t1")}. מתחנת טוקיו כשעה.</div>
@@ -783,7 +769,8 @@ function render(){
 function decorateTL(){const [td,hm]=jpNow();
  acc.querySelectorAll(".st").forEach(st=>{const today=SDATE[st.id]===td;let cur=null;
   st.querySelectorAll("table.tl").forEach((tb,ti)=>tb.querySelectorAll("tr").forEach((tr,ri)=>{const k="tl:"+st.id+":"+ti+":"+ri;tr.dataset.tl=k;tr.classList.toggle("tdone",!!store.get(k,false));
-   const m=(tr.cells[0]&&tr.cells[0].textContent.match(/(\d{1,2}):(\d{2})/));if(today&&m){const t=m[1].padStart(2,"0")+":"+m[2];if(t<=hm)cur=tr}}));
+   if(!tr.querySelector("td.tlc")){const c=document.createElement("td");c.className="tlc";c.innerHTML='<span class="box"></span>';tr.insertBefore(c,tr.cells[0]);if(tr.cells[1])tr.cells[1].classList.add("tlt")}
+   const m=(tr.cells[1]&&tr.cells[1].textContent.match(/(\d{1,2}):(\d{2})/));if(today&&m){const t=m[1].padStart(2,"0")+":"+m[2];if(t<=hm)cur=tr}}));
   st.querySelectorAll("tr.tnow").forEach(x=>x.classList.remove("tnow"));if(cur)cur.classList.add("tnow")})}
 acc.addEventListener("click",e=>{const tr=e.target.closest("table.tl tr[data-tl]");if(!tr||e.target.closest("a,button,input"))return;const v=!tr.classList.contains("tdone");tr.classList.toggle("tdone",v);store.set(tr.dataset.tl,v)});
 function goNow(){const s=STEPS[open];if(!s||SDATE[s.id]!==jpNow()[0])return;const el=document.getElementById(s.id);if(!el)return;const cur=el.querySelector("tr.tnow");setTimeout(()=>(cur||el).scrollIntoView({behavior:"smooth",block:cur?"center":"start"}),350)}
