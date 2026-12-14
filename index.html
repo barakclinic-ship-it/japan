@@ -269,7 +269,7 @@ h1{font-size:26px;font-weight:700;margin:0;letter-spacing:-.01em}
 .tag{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .chev{display:inline-block;transition:transform .2s;margin-inline-start:8px}
 .st.open .chev{transform:rotate(-90deg)}
-table.tl tr[data-tl]{cursor:pointer}
+table.tl td.tlc{cursor:pointer}
 table.tl td{padding:11px 6px!important;border-bottom:1px solid #eee!important;vertical-align:top;line-height:1.45}
 table.tl td.tlc{width:22px;padding-left:0!important;padding-right:2px!important}
 table.tl .box{display:inline-block;width:18px;height:18px;border:2px solid #cfcfcf;border-radius:5px;box-sizing:border-box;margin-top:2px;position:relative;background:#fff}
@@ -805,7 +805,7 @@ function decorateTL(){const [td,hm]=jpNow();
    if(!tr.querySelector("td.tlc")){const c=document.createElement("td");c.className="tlc";c.innerHTML='<span class="box"></span>';tr.insertBefore(c,tr.cells[0]);if(tr.cells[1])tr.cells[1].classList.add("tlt")}
    const m=(tr.cells[1]&&tr.cells[1].textContent.match(/(\d{1,2}):(\d{2})/));if(today&&m){const t=m[1].padStart(2,"0")+":"+m[2];if(t<=hm)cur=tr}}));
   st.querySelectorAll("tr.tnow").forEach(x=>x.classList.remove("tnow"));if(cur)cur.classList.add("tnow")})}
-acc.addEventListener("click",e=>{const tr=e.target.closest("table.tl tr[data-tl]");if(!tr||e.target.closest("a,button,input"))return;const v=!tr.classList.contains("tdone");tr.classList.toggle("tdone",v);store.set(tr.dataset.tl,v)});
+acc.addEventListener("click",e=>{if(!e.target.closest("td.tlc"))return;const tr=e.target.closest("table.tl tr[data-tl]");if(!tr)return;const v=!tr.classList.contains("tdone");tr.classList.toggle("tdone",v);store.set(tr.dataset.tl,v)});
 function goNow(){const s=STEPS[open];if(!s||SDATE[s.id]!==jpNow()[0])return;const el=document.getElementById(s.id);if(!el)return;const cur=el.querySelector("tr.tnow");setTimeout(()=>(cur||el).scrollIntoView({behavior:"smooth",block:cur?"center":"start"}),350)}
 let tgOpen=!!store.get("tgopen",false);
 function setOpen(i){open=i;store.set("open3",i)}
