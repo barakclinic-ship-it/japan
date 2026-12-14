@@ -228,7 +228,7 @@ body.vt-open{overflow:hidden;position:fixed;width:100%}
 .vtmain{position:relative;font-size:1.5em;font-weight:500;line-height:1.4;color:#222}.vtsm{position:relative;margin-top:8px;color:#9a9a9a;font-size:.85em}
 .vtmid{flex:0 0 1px;background:#222;position:relative}
 .cpy{margin:4px 0;padding:6px 10px;border:1px solid #2f5f9e;border-radius:8px;background:#eef3fa;color:#1d3f6e;font-size:13px;cursor:pointer;text-align:start}
-.tla{text-decoration:none;margin-inline-start:4px}.tl{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}.tl td{padding:5px 4px;border-bottom:1px dashed rgba(0,0,0,.15);vertical-align:top}.tl td:first-child{white-space:nowrap;font-weight:700;direction:ltr;text-align:right;padding-left:10px;width:1%}
+.sg{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:5px;border:1px solid #d9dde3;border-radius:8px;padding:2px 8px;margin:4px 0 0 4px;background:#fafbfc;font-size:13px;text-decoration:none}.sg b{font-size:15px;color:#111}.sg i{font-style:normal;color:#888;direction:ltr}.sg span{color:#2f5f9e}.tla{text-decoration:none;margin-inline-start:4px}.tl{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}.tl td{padding:5px 4px;border-bottom:1px dashed rgba(0,0,0,.15);vertical-align:top}.tl td:first-child{white-space:nowrap;font-weight:700;direction:ltr;text-align:right;padding-left:10px;width:1%}
 .vtmid #vtAmb{left:16px;transform:translateY(-50%);width:auto;height:30px;border-radius:15px;padding:0 12px;font-size:12px;white-space:nowrap}
 .vtmid #vtAmb.on{background:#222;color:#fff;animation:ambp 1.6s infinite}
 @keyframes ambp{50%{box-shadow:0 0 0 6px rgba(47,95,158,.25)}}
@@ -396,6 +396,7 @@ const CARDS={
  peace:{he:"הזמנו לינה ב־Peace One. נגיע לתחנת פוג׳יסאן ב־14:45. אפשר איסוף?",ja:"ピースアンドワンを\n予約している者です。\n富士山駅に14時45分に着きます。\nお迎えをお願いします。",ro:"Pīsu ando Wan o yoyaku shite iru mono desu. Fujisan-eki ni jūyo-ji yonjūgo-fun ni tsukimasu. O-mukae o onegaishimasu."},
  help:{he:"חירום: בבקשה תזמינו אמבולנס",ja:"救急車を\n呼んでください",addr:"119",ro:"Kyūkyūsha o yonde kudasai"}
 };
+const SG=(ja,ro,he)=>`<span class="sg"><b lang="ja">${ja}</b><i>${ro}</i><span>${he}</span></span>`;
 const sh=(id,label)=>`<button class="show" data-card="${id}">${label||"להראות"}</button>`;
 /* checklist: each item is [label, extra html] or a plain string */
 const chkK=rows=>`<ul class="chk">${rows.map(([k,x])=>{const [l,ex]=Array.isArray(x)?x:[x,""];
@@ -672,30 +673,30 @@ const STEPS=[
  {id:"day4",t:"קוניה · אנטומיה · אונסן",d:"שני 14.12",html:()=>`<table class="tl">
   <tr><td>10:10</td><td>🔑 נועלים, יוצאים ברגל לקוניה (~20 דק׳) <a class="tla" href="https://www.google.com/maps/dir/?api=1&amp;origin=35.3847298,139.2794763&amp;destination=%E3%81%93%E3%81%AA%E3%82%84%20%E7%A7%A6%E9%87%8E%E5%B8%82%E5%8D%97%E7%9F%A2%E5%90%8D1-11-11&amp;travelmode=walking" target="_blank" rel="noopener">🗺</a></td></tr>
   <tr><td>10:30</td><td>☕ <b>Konaya</b> ${sh("konaya","🗣 להזמין")} <button class="cpy" data-copytext="こなや 神奈川県秦野市南矢名1-11-11">📋 秦野市南矢名1-11-11</button></td></tr>
-  <tr><td>13:00</td><td>🚶 לתחנת <b>東海大学前</b>, כמה דקות הליכה</td></tr>
-  <tr><td>13:10</td><td>🚆 אודקיו לכיוון <b>新宿</b>. יורדים ב־<b>伊勢原</b>, תחנה שנייה (~8 דק׳)</td></tr>
-  <tr><td>13:20</td><td>🚏 לתחנת האוטובוסים של איסהרה. אוטובוס <b>伊74</b> או <b>伊06</b> ${sh("bus_h","🗣 לנהג")}</td></tr>
-  <tr><td>13:35</td><td>🏥 יורדים ב־<b>東海大学病院</b> (~10–15 דק׳). או מונית מהתחנה <button class="cpy" data-copytext="東海大学医学部付属病院 神奈川県伊勢原市下糟屋143">📋 伊勢原市下糟屋143</button></td></tr>
-  <tr><td>13:40</td><td>☕ סטארבקס, קומה 1 בבניין アメニティ棟 ${sh("sbux","🗣 איפה")}</td></tr>
-  <tr><td>14:00</td><td>🦴 <b>פרופ׳ היאשי</b>, סיור באנטומיה ${sh("hayashi","🗣 לקבלה")} <a class="tla" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%F0%9F%A6%B4%20%D7%A4%D7%A8%D7%95%D7%A4%D7%B3%20%D7%94%D7%99%D7%90%D7%A9%D7%99%20%E2%80%93%20%D7%90%D7%A0%D7%98%D7%95%D7%9E%D7%99%D7%94&amp;dates=20261214T140000/20261214T153000&amp;ctz=Asia/Tokyo&amp;location=Starbucks%20%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%A6%E5%8C%BB%E5%AD%A6%E9%83%A8%E4%BB%98%E5%B1%9E%E7%97%85%E9%99%A2%20%E4%BC%8A%E5%8B%A2%E5%8E%9F%E5%B8%82%E4%B8%8B%E7%B3%9F%E5%B1%8B143&amp;details=" target="_blank" rel="noopener">📅</a></td></tr>
-  <tr><td>15:30</td><td>🚏 אוטובוס חזרה לתחנת <b>伊勢原</b> ${sh("bus_h","🗣 לנהג")}</td></tr>
-  <tr><td>15:45</td><td>🚆 אודקיו לכיוון <b>小田原</b>, עד הסוף (~30 דק׳)</td></tr>
-  <tr><td>16:20</td><td>🚆 באודווארה: <b>箱根登山線</b> ל־<b>箱根湯本</b> (~15 דק׳) ${sh("yumotopf","🗣 רציף")}</td></tr>
-  <tr><td>16:40</td><td>🚐 ביומוטו: הסעה ל־Yuryo, או 10–15 דק׳ ברגל ${sh("shuttle","🗣 הסעה")} <button class="cpy" data-copytext="箱根湯寮 神奈川県足柄下郡箱根町塔之沢4">📋 箱根町塔之沢4</button></td></tr>
-  <tr><td>16:50</td><td>🎫 קבלה: כניסה <bdi dir="ltr">~¥1,700–1,800</bdi>, מגבת ${sh("onsen2","🗣 לקבלה")}</td></tr>
-  <tr><td>17:00</td><td>♨️ <b>אונסן</b>. מקלחת בישיבה לפני, בלי בגד ים <a class="tla" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%E2%99%A8%EF%B8%8F%20Hakone%20Yuryo&amp;dates=20261214T170000/20261214T190000&amp;ctz=Asia/Tokyo&amp;location=%E7%AE%B1%E6%A0%B9%E6%B9%AF%E5%AF%AE%20%E7%AE%B1%E6%A0%B9%E7%94%BA%E5%A1%94%E4%B9%8B%E6%B2%A24&amp;details=" target="_blank" rel="noopener">📅</a></td></tr>
+  <tr><td>13:00</td><td>🚶 לתחנת <b>東海大学前</b>, כמה דקות הליכה<br>${SG("東海大学前駅","Tōkai-daigaku-mae eki","תחנת טוקאי דאיגאקו־מאה")} ${SG("改札","kaisatsu","שערי הכרטיסים")}</td></tr>
+  <tr><td>13:10</td><td>🚆 אודקיו לכיוון <b>新宿</b>. יורדים ב־<b>伊勢原</b>, תחנה שנייה (~8 דק׳)<br>${SG("小田急線","Odakyū-sen","קו אודקיו")} ${SG("新宿方面","Shinjuku hōmen","לכיוון שינג׳וקו")} ${SG("伊勢原","Isehara","יורדים כאן")}</td></tr>
+  <tr><td>13:20</td><td>🚏 לתחנת האוטובוסים של איסהרה. אוטובוס <b>伊74</b> או <b>伊06</b> ${sh("bus_h","🗣 לנהג")}<br>${SG("バスのりば","basu noriba","תחנת אוטובוס")} ${SG("北口","kita-guchi","יציאה צפונית (כנראה)")}</td></tr>
+  <tr><td>13:35</td><td>🏥 יורדים ב־<b>東海大学病院</b> (~10–15 דק׳). או מונית מהתחנה <button class="cpy" data-copytext="東海大学医学部付属病院 神奈川県伊勢原市下糟屋143">📋 伊勢原市下糟屋143</button><br>${SG("東海大学病院","Tōkai Daigaku Byōin","בית החולים טוקאי, על חזית האוטובוס")}</td></tr>
+  <tr><td>13:40</td><td>☕ סטארבקס, קומה 1 בבניין アメニティ棟 ${sh("sbux","🗣 איפה")}<br>${SG("アメニティ棟","amenitī-tō","בניין השירותים")} ${SG("スターバックス","Sutābakkusu","סטארבקס")}</td></tr>
+  <tr><td>14:00</td><td>🦴 <b>פרופ׳ היאשי</b>, סיור באנטומיה ${sh("hayashi","🗣 לקבלה")} <a class="tla" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%F0%9F%A6%B4%20%D7%A4%D7%A8%D7%95%D7%A4%D7%B3%20%D7%94%D7%99%D7%90%D7%A9%D7%99%20%E2%80%93%20%D7%90%D7%A0%D7%98%D7%95%D7%9E%D7%99%D7%94&amp;dates=20261214T140000/20261214T153000&amp;ctz=Asia/Tokyo&amp;location=Starbucks%20%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%A6%E5%8C%BB%E5%AD%A6%E9%83%A8%E4%BB%98%E5%B1%9E%E7%97%85%E9%99%A2%20%E4%BC%8A%E5%8B%A2%E5%8E%9F%E5%B8%82%E4%B8%8B%E7%B3%9F%E5%B1%8B143&amp;details=" target="_blank" rel="noopener">📅</a><br>${SG("受付","uketsuke","קבלה")} ${SG("解剖学","kaibōgaku","אנטומיה")}</td></tr>
+  <tr><td>15:30</td><td>🚏 אוטובוס חזרה לתחנת <b>伊勢原</b> ${sh("bus_h","🗣 לנהג")}<br>${SG("伊勢原駅","Isehara-eki","תחנת איסהרה")}</td></tr>
+  <tr><td>15:45</td><td>🚆 אודקיו לכיוון <b>小田原</b>, עד הסוף (~30 דק׳)<br>${SG("小田原方面","Odawara hōmen","לכיוון אודווארה")} ${SG("終点","shūten","תחנה סופית")}</td></tr>
+  <tr><td>16:20</td><td>🚆 באודווארה: <b>箱根登山線</b> ל־<b>箱根湯本</b> (~15 דק׳) ${sh("yumotopf","🗣 רציף")}<br>${SG("箱根登山線","Hakone Tozan-sen","רכבת קונה טוזאן")} ${SG("箱根湯本","Hakone-Yumoto","קונה־יומוטו")}</td></tr>
+  <tr><td>16:40</td><td>🚐 ביומוטו: הסעה ל־Yuryo, או 10–15 דק׳ ברגל ${sh("shuttle","🗣 הסעה")} <button class="cpy" data-copytext="箱根湯寮 神奈川県足柄下郡箱根町塔之沢4">📋 箱根町塔之沢4</button><br>${SG("送迎バス","sōgei basu","הסעה")} ${SG("箱根湯寮","Hakone Yuryō","האונסן")}</td></tr>
+  <tr><td>16:50</td><td>🎫 קבלה: כניסה <bdi dir="ltr">~¥1,700–1,800</bdi>, מגבת ${sh("onsen2","🗣 לקבלה")}<br>${SG("受付","uketsuke","קבלה")} ${SG("大人","otona","מבוגר")}</td></tr>
+  <tr><td>17:00</td><td>♨️ <b>אונסן</b>. מקלחת בישיבה לפני, בלי בגד ים <a class="tla" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%E2%99%A8%EF%B8%8F%20Hakone%20Yuryo&amp;dates=20261214T170000/20261214T190000&amp;ctz=Asia/Tokyo&amp;location=%E7%AE%B1%E6%A0%B9%E6%B9%AF%E5%AF%AE%20%E7%AE%B1%E6%A0%B9%E7%94%BA%E5%A1%94%E4%B9%8B%E6%B2%A24&amp;details=" target="_blank" rel="noopener">📅</a><br>${SG("男湯","otoko-yu","גברים, בד/וילון כחול")} ${SG("女湯","onna-yu","נשים, אדום")} ${SG("脱衣所","datsuisho","חדר הלבשה")}</td></tr>
   <tr><td>18:45</td><td>🚐 חזרה לתחנת יומוטו</td></tr>
-  <tr><td>19:00</td><td>🚆 箱根登山線 ל־小田原, ואודקיו לכיוון 新宿 עד <b>鶴巻温泉</b> (~1 שעה) ${sh("tohome","🗣 רציף")}</td></tr>
+  <tr><td>19:00</td><td>🚆 箱根登山線 ל־小田原, ואודקיו לכיוון 新宿 עד <b>鶴巻温泉</b> (~1 שעה) ${sh("tohome","🗣 רציף")}<br>${SG("小田原","Odawara","אודווארה")} ${SG("新宿方面","Shinjuku hōmen","לכיוון שינג׳וקו")} ${SG("鶴巻温泉","Tsurumaki-onsen","יורדים כאן")}</td></tr>
   <tr><td>20:00</td><td>🏠 בבית: אריזה ליציאה מחר</td></tr>
   </table>`},
  {id:"checkout",t:"יציאה ונסיעה לפוג׳י",d:"שלישי 15.12",html:()=>`<table class="tl">
   <tr><td>בוקר</td><td>📩 הודעה ל־Peace One באיירבנב: מגיעים ל־富士山駅 ב־14:45, מבקשים איסוף ${sh("peace","בטלפון")}</td></tr>
   <tr><td>10:45</td><td>🧳 אריזה אחרונה, מפתח לתיבה, יוצאים עד 11:00</td></tr>
-  <tr><td>11:31</td><td>🚆 אודקיו לכיוון <b>町田</b>, רציף 2 <a class="tla" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%F0%9F%9A%86%20%D7%A0%D7%A1%D7%99%D7%A2%D7%94%20%D7%9C%D7%A4%D7%95%D7%92%D7%B3%D7%99%D7%95%D7%A9%D7%99%D7%93%D7%94&amp;dates=20261215T113100/20261215T144500&amp;ctz=Asia/Tokyo&amp;location=%E9%B6%B4%E5%B7%BB%E6%B8%A9%E6%B3%89%E9%A7%85&amp;details=" target="_blank" rel="noopener">📅</a></td></tr>
-  <tr><td>12:17</td><td>🚆 מאצ׳ידה: JR <b>横浜線</b> לכיוון 八王子 ${sh("fujisan","החלפה")}</td></tr>
-  <tr><td>12:48</td><td>🚆 האצ׳יוג׳י: JR <b>中央線</b> לכיוון 大月</td></tr>
-  <tr><td>13:55</td><td>🚆 אוטסוקי: <b>富士急行線</b> לכיוון 河口湖</td></tr>
-  <tr><td>14:45</td><td>📍 <b>富士山駅</b>. סה״כ ~¥2,616 לאדם</td></tr>
+  <tr><td>11:31</td><td>🚆 אודקיו לכיוון <b>町田</b>, רציף 2 <a class="tla" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%F0%9F%9A%86%20%D7%A0%D7%A1%D7%99%D7%A2%D7%94%20%D7%9C%D7%A4%D7%95%D7%92%D7%B3%D7%99%D7%95%D7%A9%D7%99%D7%93%D7%94&amp;dates=20261215T113100/20261215T144500&amp;ctz=Asia/Tokyo&amp;location=%E9%B6%B4%E5%B7%BB%E6%B8%A9%E6%B3%89%E9%A7%85&amp;details=" target="_blank" rel="noopener">📅</a><br>${SG("小田急線","Odakyū-sen","קו אודקיו")} ${SG("町田","Machida","מאצ׳ידה, יורדים כאן")}</td></tr>
+  <tr><td>12:17</td><td>🚆 מאצ׳ידה: JR <b>横浜線</b> לכיוון 八王子 ${sh("fujisan","החלפה")}<br>${SG("JR横浜線","JR Yokohama-sen","קו יוקוהמה")} ${SG("八王子方面","Hachiōji hōmen","לכיוון האצ׳יוג׳י")}</td></tr>
+  <tr><td>12:48</td><td>🚆 האצ׳יוג׳י: JR <b>中央線</b> לכיוון 大月<br>${SG("JR中央線","JR Chūō-sen","קו צ׳ואו")} ${SG("大月","Ōtsuki","אוטסוקי, יורדים כאן")}</td></tr>
+  <tr><td>13:55</td><td>🚆 אוטסוקי: <b>富士急行線</b> לכיוון 河口湖<br>${SG("富士急行線","Fujikyūkō-sen","קו פוג׳יקיו")} ${SG("河口湖行","Kawaguchiko-yuki","לכיוון קוואגוצ׳יקו")}</td></tr>
+  <tr><td>14:45</td><td>📍 <b>富士山駅</b>. סה״כ ~¥2,616 לאדם<br>${SG("富士山駅","Fujisan-eki","תחנת פוג׳יסאן, יורדים כאן")}</td></tr>
   <tr><td>15:00</td><td>🚐 איסוף של Peace One (אפשר עד 20:00). <a href="tel:+818045920820">080-4592-0820</a></td></tr>
   <tr><td>15:30</td><td>🏔 צ׳ק־אין, Peace One <button class="cpy" data-copytext="山梨県富士吉田市大明見3335">📋 富士吉田市大明見3335</button> <a class="tla" href="https://www.google.com/maps/search/?api=1&amp;query=Peace+One+Fujiyoshida&amp;query_place_id=ChIJ7dV-F_ZmGWAR7vgfp9D3ntk" target="_blank" rel="noopener">🗺</a></td></tr>
   <tr><td>17:00</td><td>♨️ אמבט, נרשמים לתור על הלוח בכניסה (עד 24:00). בלילה ~‎-1°</td></tr>
