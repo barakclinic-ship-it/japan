@@ -246,7 +246,18 @@ body.vt-open{overflow:hidden;position:fixed;width:100%}
 .vtmain{position:relative;font-size:1.5em;font-weight:500;line-height:1.4;color:#222}.vtsm{position:relative;margin-top:8px;color:#9a9a9a;font-size:.85em}
 .vtmid{flex:0 0 1px;background:#222;position:relative}
 .cpy{margin:4px 0;padding:6px 10px;border:1px solid #2f5f9e;border-radius:8px;background:#eef3fa;color:#1d3f6e;font-size:13px;cursor:pointer;text-align:start}
-.sg{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:5px;border:1px solid #d9dde3;border-radius:8px;padding:2px 8px;margin:4px 0 0 4px;background:#fafbfc;font-size:13px;text-decoration:none}.sg b{font-size:15px;color:#111}.sg i{font-style:normal;color:#444;direction:ltr;font-size:15px;font-weight:500}.sg span{color:#2f5f9e}.en{color:#555;font-size:14px;font-weight:500}.vtbtn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}.vtbtn.hold{transform:scale(.97);filter:brightness(1.15)}.mapbig{display:inline-block;margin-top:6px;background:#1a73e8;color:#fff!important;border-radius:99px;padding:8px 16px;font-weight:700;text-decoration:none}.mins{display:inline-block;background:#e6f4ea;color:#1a7f37;font-weight:700;border-radius:6px;padding:0 6px;font-size:14px}.ic{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.ic a,.ic .show{font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid #d9dde3;background:#fff;color:#2f5f9e;text-decoration:none}.tla{text-decoration:none;margin-inline-start:4px}.tl{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}.tl td{padding:5px 4px;border-bottom:1px dashed rgba(0,0,0,.15);vertical-align:top}.tl td:first-child{white-space:nowrap;font-weight:700;direction:ltr;text-align:right;padding-left:10px;width:1%}
+.sg{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:5px;border:1px solid #d9dde3;border-radius:8px;padding:2px 8px;margin:4px 0 0 4px;background:#fafbfc;font-size:13px;text-decoration:none}.sg b{font-size:15px;color:#111}.sg i{font-style:normal;color:#444;direction:ltr;font-size:15px;font-weight:500}.sg span{color:#2f5f9e}.en{color:#555;font-size:14px;font-weight:500}.vtbtn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}.vtbtn.hold{transform:scale(.97)}
+.vtbar.on{filter:brightness(1.35) saturate(1.2)!important;box-shadow:0 0 0 3px rgba(255,255,255,.85) inset,0 0 28px 6px rgba(255,255,255,.55);animation:vtglow 1s ease-in-out infinite;z-index:3}
+@keyframes vtglow{50%{box-shadow:0 0 0 5px rgba(255,255,255,1) inset,0 0 44px 14px rgba(255,255,255,.75)}}
+.vtwave{height:84px!important;bottom:8px!important}
+.vtcx{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);display:none;align-items:center;gap:6px;color:#fff;font-size:13px;font-weight:600;opacity:.9;pointer-events:none}
+.vtbar.holding .vtcx{display:flex}
+.vtcx .bin{font-size:calc(18px + 14px*var(--dx,0));transition:font-size .05s;filter:drop-shadow(0 0 4px rgba(0,0,0,.3))}
+.vtbar.near .vtcx{color:#ffe1e1}.vtbar.near .vtcx .bin{animation:vtshake .25s infinite}
+@keyframes vtshake{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.vtbinpop{position:absolute;left:50%;top:50%;font-size:44px;transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none;z-index:4}
+.vtbinpop.go{animation:vtbin .9s ease forwards}
+@keyframes vtbin{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}25%{transform:translate(-50%,-50%) scale(1.25);opacity:1}45%{transform:translate(-50%,-50%) scale(1) rotate(-10deg)}60%{transform:translate(-50%,-50%) scale(1) rotate(10deg)}100%{transform:translate(-50%,-50%) scale(.6) translateY(20px);opacity:0}}.mapbig{display:inline-block;margin-top:6px;background:#1a73e8;color:#fff!important;border-radius:99px;padding:8px 16px;font-weight:700;text-decoration:none}.mins{display:inline-block;background:#e6f4ea;color:#1a7f37;font-weight:700;border-radius:6px;padding:0 6px;font-size:14px}.ic{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.ic a,.ic .show{font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid #d9dde3;background:#fff;color:#2f5f9e;text-decoration:none}.tla{text-decoration:none;margin-inline-start:4px}.tl{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}.tl td{padding:5px 4px;border-bottom:1px dashed rgba(0,0,0,.15);vertical-align:top}.tl td:first-child{white-space:nowrap;font-weight:700;direction:ltr;text-align:right;padding-left:10px;width:1%}
 .vtmid #vtAmb{left:16px;transform:translateY(-50%);width:auto;height:30px;border-radius:15px;padding:0 12px;font-size:12px;white-space:nowrap}
 .vtmid #vtAmb.on{background:#222;color:#fff;animation:ambp 1.6s infinite}
 @keyframes ambp{50%{box-shadow:0 0 0 6px rgba(47,95,158,.25)}}
@@ -1363,9 +1374,9 @@ function drawWaves(){let any=false;for(const side of["A","B"]){const w=wave[side
  const g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);
  if(w.on){w.lvl=Math.max(.12,w.lvl*0.94)}else{w.lvl*=0.85}
  if(w.lvl<0.01&&!w.on)continue;any=true;w.t+=0.12;
- const n=40,bw=c.width/n,mid=c.height/2;g.fillStyle="rgba("+COL[side]+","+(0.18+0.42*w.lvl)+")";
+ const n=40,bw=c.width/n,mid=c.height/2;g.fillStyle="rgba("+COL[side]+","+(0.4+0.6*w.lvl)+")";g.shadowColor="rgba("+COL[side]+",.9)";g.shadowBlur=14*dpr*w.lvl;
  for(let i=0;i<n;i++){const x=i/(n-1),env=Math.sin(Math.PI*x),h=Math.max(2*dpr,mid*0.95*env*w.lvl*(0.55+0.45*Math.sin(w.t*1.7+i*0.9)*Math.sin(w.t*0.6+i*0.37+side.charCodeAt(0))));
-  const bx=i*bw+bw*0.35,ww=bw*0.3;g.beginPath();g.roundRect?g.roundRect(bx,mid-h,ww,h*2,ww/2):g.rect(bx,mid-h,ww,h*2);g.fill()}}
+  const bx=i*bw+bw*0.25,ww=bw*0.5;g.beginPath();g.roundRect?g.roundRect(bx,mid-h,ww,h*2,ww/2):g.rect(bx,mid-h,ww,h*2);g.fill()}}
  requestAnimationFrame(drawWaves)}
 requestAnimationFrame(drawWaves);
 function stop(){if(amb)ambStop();wave.A.on=wave.B.on=false;if(AUD){try{AUD.pause()}catch(e){}AUD=null}if(rec){try{rec.abort()}catch(e){}}rec=null;busy=null;$("vtA").parentNode.classList.remove("on");$("vtB").parentNode.classList.remove("on")}
@@ -1378,7 +1389,7 @@ async function typeTr(t){t=(t||"").trim();if(!t)return;stop();const A=L[lang.A],
  if(tr.src&&tr.src===B[2]){const srm=tr.rmSrc||tr.rm||"";const r2=await tr(t,B[2],A[2]);oB.textContent=t;rm.textContent=srm;oA.textContent=r2||A[7];if(r2){last.A=[r2,A[1]];$("vtASpk").disabled=false}last.B=[t,B[1]];$("vtBSpk").disabled=false;return}
  if(!res){oB.textContent=B[7];return}oA.textContent=t;oB.textContent=res;rm.textContent=tr.rm||"";last.B=[res,B[1]];$("vtBSpk").disabled=false}
 $("vtType").addEventListener("submit",e=>{e.preventDefault();const i=$("vtTxt");typeTr(i.value);i.blur()});
-const held={A:false,B:false};
+const held={A:false,B:false},cancelled={A:false,B:false};
 function listen(side,ptt){
  const other=side==="A"?"B":"A",me=L[lang[side]],to=L[lang[other]];
  if(!SR){$("vtAOut").textContent="הדפדפן לא תומך בזיהוי דיבור. לפתוח בכרום.";return}
@@ -1390,7 +1401,7 @@ function listen(side,ptt){
  echo.textContent=me[5];
  wave[side].on=true;kick(side,.5);r.onspeechstart=()=>kick(side,.8);r.onsoundstart=()=>kick(side,.4);r.onresult=e=>{kick(side,.55);let t="";for(const x of e.results)t+=x[0].transcript;heard=t;echo.textContent=t;if(e.results[e.results.length-1].isFinal)fin=t};
  r.onerror=e=>{echo.textContent=e.error==="not-allowed"?"🎤 ✕":me[6]};
- r.onend=async()=>{wave[side].on=false;bar.classList.remove("on");if(rec===r){rec=null;busy=null}const t=(fin||heard).trim();if(!t)return;
+ r.onend=async()=>{wave[side].on=false;bar.classList.remove("on");if(rec===r){rec=null;busy=null}if(cancelled[side]){cancelled[side]=false;echo.textContent="";return}const t=(fin||heard).trim();if(!t)return;
   out.textContent="…";out.dataset.used="1";if(other==="B")$("vtBRm").textContent="";const res=await tr(t,me[2],to[2]);
   if(!res){out.textContent=to[7];return}out.textContent=res;if(other==="B")$("vtBRm").textContent=tr.rm||"";last[other]=[res,to[1]];$("vt"+other+"Spk").disabled=false;say(res,to[1],other)};
  const go=()=>{try{r.start()}catch(e){}};if(!window.__vtWarm){window.__vtWarm=1;setTimeout(go,250)}else go();
@@ -1416,8 +1427,14 @@ document.addEventListener("visibilitychange",()=>{if(amb&&document.visibilitySta
 let vtY=0;$("voiceBtn").onclick=()=>{vtY=scrollY;document.body.style.top=(-vtY)+"px";vt.hidden=false;document.body.classList.add("vt-open");paint();try{speechSynthesis.getVoices()}catch(e){}};
 $("vtClose").onclick=()=>{stop();try{speechSynthesis.cancel()}catch(e){}vt.hidden=true;document.body.classList.remove("vt-open");document.body.style.top="";scrollTo(0,vtY)};
 for(const k of["A","B"])$("vt"+k+"Spk").onclick=()=>{if(last[k])say(last[k][0],last[k][1],k)};for(const k of["A","B"]){const b=$("vt"+k);
-  const down=e=>{if(e.button>0)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}if(held[k])return;held[k]=true;b.classList.add("hold");unlockAudio&&unlockAudio();listen(k,true)};
-  const up=()=>{if(!held[k])return;held[k]=false;b.classList.remove("hold");if(busy===k&&rec){try{rec.stop()}catch(_){}}};
+  const bar=b.parentNode;let sx=0,sy=0;
+  const hint=document.createElement("div");hint.className="vtcx";hint.innerHTML='<span class="bin">🗑️</span><span>החלק לביטול</span>';bar.appendChild(hint);
+  const pop=document.createElement("div");pop.className="vtbinpop";pop.textContent="🗑️";bar.appendChild(pop);
+  const down=e=>{if(e.button>0)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}if(held[k])return;held[k]=true;cancelled[k]=false;sx=e.clientX||0;sy=e.clientY||0;bar.style.setProperty("--dx","0");b.classList.add("hold");bar.classList.add("holding");unlockAudio&&unlockAudio();if(navigator.vibrate)navigator.vibrate(15);listen(k,true)};
+  const up=()=>{if(!held[k])return;held[k]=false;b.classList.remove("hold");bar.classList.remove("holding","near");if(busy===k&&rec){try{rec.stop()}catch(_){}}};
+  const cancel=()=>{held[k]=false;cancelled[k]=true;b.classList.remove("hold");bar.classList.remove("holding","near");if(rec){try{rec.abort()}catch(_){}}wave[k].on=false;bar.classList.remove("on");$("vt"+k+"Echo").textContent="";
+   pop.classList.remove("go");void pop.offsetWidth;pop.classList.add("go");if(navigator.vibrate)navigator.vibrate([20,40,20])};
+  b.addEventListener("pointermove",e=>{if(!held[k])return;const d=Math.hypot((e.clientX||0)-sx,(e.clientY||0)-sy);bar.style.setProperty("--dx",Math.min(1,d/90).toFixed(2));bar.classList.toggle("near",d>55);if(d>90)cancel()});
   b.addEventListener("pointerdown",down);b.addEventListener("pointerup",up);b.addEventListener("pointercancel",up);b.addEventListener("lostpointercapture",up);
   b.addEventListener("contextmenu",e=>e.preventDefault());
   b.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();down({button:0,preventDefault(){},pointerId:0})}});
