@@ -246,7 +246,7 @@ body.vt-open{overflow:hidden;position:fixed;width:100%}
 .vtmain{position:relative;font-size:1.5em;font-weight:500;line-height:1.4;color:#222}.vtsm{position:relative;margin-top:8px;color:#9a9a9a;font-size:.85em}
 .vtmid{flex:0 0 1px;background:#222;position:relative}
 .cpy{margin:4px 0;padding:6px 10px;border:1px solid #2f5f9e;border-radius:8px;background:#eef3fa;color:#1d3f6e;font-size:13px;cursor:pointer;text-align:start}
-.sg{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:5px;border:1px solid #d9dde3;border-radius:8px;padding:2px 8px;margin:4px 0 0 4px;background:#fafbfc;font-size:13px;text-decoration:none}.sg b{font-size:15px;color:#111}.sg i{font-style:normal;color:#444;direction:ltr;font-size:15px;font-weight:500}.sg span{color:#2f5f9e}.en{color:#555;font-size:14px;font-weight:500}.mapbig{display:inline-block;margin-top:6px;background:#1a73e8;color:#fff!important;border-radius:99px;padding:8px 16px;font-weight:700;text-decoration:none}.mins{display:inline-block;background:#e6f4ea;color:#1a7f37;font-weight:700;border-radius:6px;padding:0 6px;font-size:14px}.ic{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.ic a,.ic .show{font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid #d9dde3;background:#fff;color:#2f5f9e;text-decoration:none}.tla{text-decoration:none;margin-inline-start:4px}.tl{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}.tl td{padding:5px 4px;border-bottom:1px dashed rgba(0,0,0,.15);vertical-align:top}.tl td:first-child{white-space:nowrap;font-weight:700;direction:ltr;text-align:right;padding-left:10px;width:1%}
+.sg{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:5px;border:1px solid #d9dde3;border-radius:8px;padding:2px 8px;margin:4px 0 0 4px;background:#fafbfc;font-size:13px;text-decoration:none}.sg b{font-size:15px;color:#111}.sg i{font-style:normal;color:#444;direction:ltr;font-size:15px;font-weight:500}.sg span{color:#2f5f9e}.en{color:#555;font-size:14px;font-weight:500}.vtbtn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}.vtbtn.hold{transform:scale(.97);filter:brightness(1.15)}.mapbig{display:inline-block;margin-top:6px;background:#1a73e8;color:#fff!important;border-radius:99px;padding:8px 16px;font-weight:700;text-decoration:none}.mins{display:inline-block;background:#e6f4ea;color:#1a7f37;font-weight:700;border-radius:6px;padding:0 6px;font-size:14px}.ic{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.ic a,.ic .show{font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid #d9dde3;background:#fff;color:#2f5f9e;text-decoration:none}.tla{text-decoration:none;margin-inline-start:4px}.tl{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}.tl td{padding:5px 4px;border-bottom:1px dashed rgba(0,0,0,.15);vertical-align:top}.tl td:first-child{white-space:nowrap;font-weight:700;direction:ltr;text-align:right;padding-left:10px;width:1%}
 .vtmid #vtAmb{left:16px;transform:translateY(-50%);width:auto;height:30px;border-radius:15px;padding:0 12px;font-size:12px;white-space:nowrap}
 .vtmid #vtAmb.on{background:#222;color:#fff;animation:ambp 1.6s infinite}
 @keyframes ambp{50%{box-shadow:0 0 0 6px rgba(47,95,158,.25)}}
@@ -1308,16 +1308,16 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy
 <script>
 (function(){
 const L={
- he:["עברית","he-IL","iw","לדבר","לחץ ודבר","מקשיב…","לא שמעתי, ללחוץ שוב","התרגום לא הצליח. יש אינטרנט?","לחץ על הכחול ודבר"],
- ja:["日本語","ja-JP","ja","押して話す","Oshite hanasu","聞いています…","もう一度押してください","翻訳できませんでした","こんにちは"],
- en:["English","en-US","en","Speak","Press and speak","Listening…","Didn't catch that, press again","Translation failed","Hello"],
- ko:["한국어","ko-KR","ko","말하기","눌러서 말하세요","듣고 있어요…","다시 눌러 주세요","번역 실패","안녕하세요"],
- zh:["中文","zh-CN","zh-CN","说话","按下说话","正在听…","请再按一次","翻译失败","你好"],
- th:["ไทย","th-TH","th","พูด","กดแล้วพูด","กำลังฟัง…","กรุณากดอีกครั้ง","แปลไม่สำเร็จ","สวัสดี"],
- vi:["Tiếng Việt","vi-VN","vi","Nói","Nhấn và nói","Đang nghe…","Nhấn lại","Dịch thất bại","Xin chào"],
- ar:["العربية","ar-SA","ar","تكلّم","اضغط وتكلّم","أستمع…","اضغط مرة أخرى","فشلت الترجمة","مرحبا"],
- ru:["Русский","ru-RU","ru","Говорить","Нажмите и говорите","Слушаю…","Нажмите ещё раз","Ошибка перевода","Здравствуйте"],
- es:["Español","es-ES","es","Hablar","Pulsa y habla","Escuchando…","Pulsa otra vez","Error de traducción","Hola"],
+ he:["עברית","he-IL","iw","לדבר","החזק ודבר","מקשיב…","לא שמעתי, ללחוץ שוב","התרגום לא הצליח. יש אינטרנט?","לחץ על הכחול ודבר"],
+ ja:["日本語","ja-JP","ja","押したまま話す","Oshita mama hanasu","聞いています…","もう一度押してください","翻訳できませんでした","こんにちは"],
+ en:["English","en-US","en","Speak","Hold and speak","Listening…","Didn't catch that, press again","Translation failed","Hello"],
+ ko:["한국어","ko-KR","ko","말하기","누른 채 말하세요","듣고 있어요…","다시 눌러 주세요","번역 실패","안녕하세요"],
+ zh:["中文","zh-CN","zh-CN","说话","按住说话","正在听…","请再按一次","翻译失败","你好"],
+ th:["ไทย","th-TH","th","พูด","กดค้างแล้วพูด","กำลังฟัง…","กรุณากดอีกครั้ง","แปลไม่สำเร็จ","สวัสดี"],
+ vi:["Tiếng Việt","vi-VN","vi","Nói","Giữ và nói","Đang nghe…","Nhấn lại","Dịch thất bại","Xin chào"],
+ ar:["العربية","ar-SA","ar","تكلّم","اضغط مطوّلًا وتكلّم","أستمع…","اضغط مرة أخرى","فشلت الترجمة","مرحبا"],
+ ru:["Русский","ru-RU","ru","Говорить","Удерживайте и говорите","Слушаю…","Нажмите ещё раз","Ошибка перевода","Здравствуйте"],
+ es:["Español","es-ES","es","Hablar","Mantén pulsado y habla","Escuchando…","Pulsa otra vez","Error de traducción","Hola"],
  fr:["Français","fr-FR","fr","Parler","Appuyez et parlez","J'écoute…","Appuyez encore","Échec de la traduction","Bonjour"],
  de:["Deutsch","de-DE","de","Sprechen","Drücken und sprechen","Ich höre…","Bitte nochmal drücken","Übersetzung fehlgeschlagen","Hallo"],
  it:["Italiano","it-IT","it","Parla","Premi e parla","Ascolto…","Premi di nuovo","Traduzione non riuscita","Ciao"],
@@ -1378,11 +1378,13 @@ async function typeTr(t){t=(t||"").trim();if(!t)return;stop();const A=L[lang.A],
  if(tr.src&&tr.src===B[2]){const srm=tr.rmSrc||tr.rm||"";const r2=await tr(t,B[2],A[2]);oB.textContent=t;rm.textContent=srm;oA.textContent=r2||A[7];if(r2){last.A=[r2,A[1]];$("vtASpk").disabled=false}last.B=[t,B[1]];$("vtBSpk").disabled=false;return}
  if(!res){oB.textContent=B[7];return}oA.textContent=t;oB.textContent=res;rm.textContent=tr.rm||"";last.B=[res,B[1]];$("vtBSpk").disabled=false}
 $("vtType").addEventListener("submit",e=>{e.preventDefault();const i=$("vtTxt");typeTr(i.value);i.blur()});
-function listen(side){
+const held={A:false,B:false};
+function listen(side,ptt){
  const other=side==="A"?"B":"A",me=L[lang[side]],to=L[lang[other]];
  if(!SR){$("vtAOut").textContent="הדפדפן לא תומך בזיהוי דיבור. לפתוח בכרום.";return}
- if(busy===side){try{rec.stop()}catch(e){}return}stop();busy=side;
- const r=rec=new SR();r.lang=me[1];r.interimResults=true;r.continuous=false;
+ if(busy===side&&!ptt){try{rec.stop()}catch(e){}return}stop();busy=side;
+ const r=rec=new SR();r.lang=me[1];r.interimResults=true;r.continuous=!!ptt;
+ r.onstart=()=>{if(ptt&&!held[side]){try{r.stop()}catch(e){}}};
  const bar=$("vt"+side).parentNode;bar.classList.add("on");
  const echo=$("vt"+side+"Echo"),out=$("vt"+other+"Out");let fin="",heard="";
  echo.textContent=me[5];
@@ -1413,7 +1415,13 @@ $("vtAmb").onclick=()=>{if(amb)ambStop();else ambStart()};
 document.addEventListener("visibilitychange",()=>{if(amb&&document.visibilityState==="visible")wake(true)});
 let vtY=0;$("voiceBtn").onclick=()=>{vtY=scrollY;document.body.style.top=(-vtY)+"px";vt.hidden=false;document.body.classList.add("vt-open");paint();try{speechSynthesis.getVoices()}catch(e){}};
 $("vtClose").onclick=()=>{stop();try{speechSynthesis.cancel()}catch(e){}vt.hidden=true;document.body.classList.remove("vt-open");document.body.style.top="";scrollTo(0,vtY)};
-for(const k of["A","B"])$("vt"+k+"Spk").onclick=()=>{if(last[k])say(last[k][0],last[k][1],k)};$("vtA").onclick=()=>listen("A");$("vtB").onclick=()=>listen("B");
+for(const k of["A","B"])$("vt"+k+"Spk").onclick=()=>{if(last[k])say(last[k][0],last[k][1],k)};for(const k of["A","B"]){const b=$("vt"+k);
+  const down=e=>{if(e.button>0)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}if(held[k])return;held[k]=true;b.classList.add("hold");unlockAudio&&unlockAudio();listen(k,true)};
+  const up=()=>{if(!held[k])return;held[k]=false;b.classList.remove("hold");if(busy===k&&rec){try{rec.stop()}catch(_){}}};
+  b.addEventListener("pointerdown",down);b.addEventListener("pointerup",up);b.addEventListener("pointercancel",up);b.addEventListener("lostpointercapture",up);
+  b.addEventListener("contextmenu",e=>e.preventDefault());
+  b.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();down({button:0,preventDefault(){},pointerId:0})}});
+  b.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")up()});}
 })();
 </script>
 <script>(function(){const f=()=>{const h=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;document.documentElement.style.setProperty("--vth",h+"px")};f();addEventListener("resize",f);if(window.visualViewport)visualViewport.addEventListener("resize",f);addEventListener("orientationchange",()=>setTimeout(f,300))})()</script>
