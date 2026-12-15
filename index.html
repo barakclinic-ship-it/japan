@@ -1382,7 +1382,7 @@ requestAnimationFrame(drawWaves);
 function stop(){if(amb)ambStop();wave.A.on=wave.B.on=false;if(AUD){try{AUD.pause()}catch(e){}AUD=null}if(rec){try{rec.abort()}catch(e){}}rec=null;busy=null;$("vtA").parentNode.classList.remove("on");$("vtB").parentNode.classList.remove("on")}
 function vtSolo(on){const v=$("vt");v.classList.toggle("solo",on);$("vtBHint").textContent=on?"⇅ משיכה – חזרה למצב שיחה":"⇅";try{localStorage.setItem("jp26:vtsolo",on?"1":"")}catch(e){}}
 (function(){let y0=null,x0=0;const bind=el=>{el.addEventListener("touchstart",e=>{const t=e.touches[0];y0=t.clientY;x0=t.clientX},{passive:true});el.addEventListener("touchend",e=>{if(y0==null)return;const t=e.changedTouches[0],dy=t.clientY-y0,dx=t.clientX-x0;y0=null;if(Math.abs(dy)>70&&Math.abs(dx)<Math.abs(dy)*.6){vtSolo(!$("vt").classList.contains("solo"))}},{passive:true})};
- const go=()=>{const p=$("vtBOut");if(!p)return setTimeout(go,300);bind(p.parentNode);bind($("vtB").parentNode);let s="";try{s=localStorage.getItem("jp26:vtsolo")}catch(e){}if(s)vtSolo(true)};go()})();
+ const go=()=>{const p=$("vtBOut");if(!p)return setTimeout(go,300);try{localStorage.removeItem("jp26:vtsolo")}catch(e){}vtSolo(false);$("vtBHint").textContent=""};go()})();
 async function typeTr(t){t=(t||"").trim();if(!t)return;stop();const A=L[lang.A],B=L[lang.B],oA=$("vtAOut"),oB=$("vtBOut"),rm=$("vtBRm");
  oA.dataset.used=oB.dataset.used="1";oB.textContent="…";rm.textContent="";$("vtBEcho").textContent="";$("vtAEcho").textContent="";
  let res=await tr(t,"auto",B[2]);
