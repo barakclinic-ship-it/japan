@@ -1431,7 +1431,7 @@ function ambNext(){if(!amb||amb.speaking||!amb.q.length)return;amb.speaking=true
  let fin=false;const done=()=>{if(fin)return;fin=true;if(amb){amb.speaking=false;ambNext()}};setTimeout(done,20000);sayAudio(s,L[lang.A][1],"A",done)}
 $("vtAmb").onclick=()=>{if(amb)ambStop();else ambStart()};
 document.addEventListener("visibilitychange",()=>{if(amb&&document.visibilityState==="visible")wake(true)});
-let vtY=0;$("voiceBtn").onclick=()=>{vtY=scrollY;document.body.style.top=(-vtY)+"px";vt.hidden=false;document.body.classList.add("vt-open");paint();try{speechSynthesis.getVoices()}catch(e){}};
+let vtY=0;$("voiceBtn").onclick=()=>{window.open("https://barakclinic-ship-it.github.io/saidandwalid/?a=he&b=ja","_blank","noopener")};const __oldVt=()=>{vtY=scrollY;document.body.style.top=(-vtY)+"px";vt.hidden=false;document.body.classList.add("vt-open");paint();try{speechSynthesis.getVoices()}catch(e){}};
 $("vtClose").onclick=()=>{stop();try{speechSynthesis.cancel()}catch(e){}vt.hidden=true;document.body.classList.remove("vt-open");document.body.style.top="";scrollTo(0,vtY)};
 for(const k of["A","B"])$("vt"+k+"Spk").onclick=()=>{if(last[k])say(last[k][0],last[k][1],k)};for(const k of["A","B"]){const b=$("vt"+k);
   const bar=b.parentNode;let sx=0,sy=0;
