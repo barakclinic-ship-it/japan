@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#58cc02">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>יפן דצמבר 2026</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Noto+Sans+JP:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@400;500;700;800&family=Noto+Sans+JP:wght@500;700&display=swap">
 
 <style>
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -348,6 +348,59 @@ footer{margin-top:32px;font-size:13px;color:var(--muted);display:grid;gap:6px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
+
+<style>
+/* ===== Duolingo-style journey ===== */
+:root{--g:#58cc02;--gd:#58a700;--gr:#e5e5e5;--grd:#afafaf;--ink:#3c3c3c;--blue:#1cb0f6;--blued:#1899d6}
+body{font-family:"Rubik",var(--f);color:var(--ink);background:#fff}
+h1{font-weight:800;font-size:24px}
+.logo{background:var(--g)!important}
+.u1{--c:#58cc02;--cd:#58a700}.u2{--c:#1cb0f6;--cd:#1899d6}.u3{--c:#ce82ff;--cd:#a568cc}.u4{--c:#ff9600;--cd:#e08500}.u5{--c:#ff4b4b;--cd:#ea2b2b}.u6{--c:#2b70c9;--cd:#1f5aa6}
+.jbar{display:flex;align-items:center;gap:12px;margin:14px 0 4px}
+.jbar .streak{font-weight:800;color:#ff9600;white-space:nowrap;font-size:17px}
+.jbar .pb{flex:1;height:16px;background:var(--gr);border-radius:99px;overflow:hidden}
+.jbar .pb i{display:block;height:100%;background:var(--g);border-radius:99px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08),inset 0 4px 0 rgba(255,255,255,.35);transition:width .6s}
+.jbar .pn{font-weight:700;color:var(--grd);font-size:14px;white-space:nowrap}
+.cty{border:2px solid var(--gr)!important;border-bottom-width:4px!important;border-radius:14px!important;font-weight:600;padding:5px 12px!important}
+.cty:active{transform:translateY(2px);border-bottom-width:2px!important}
+.acc{border:0!important;padding-top:6px}
+.unit{margin:26px 0 18px;background:var(--c);color:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 4px 0 var(--cd);display:flex;justify-content:space-between;align-items:center}
+.unit .uk{font-size:13px;font-weight:700;opacity:.85;letter-spacing:.04em}
+.unit .ut{font-size:20px;font-weight:800;line-height:1.2}
+.unit .ue{font-size:30px}
+.st{border:0!important;background:none!important;box-shadow:none!important;margin:0!important;border-radius:0!important}
+.st .nw{display:flex;flex-direction:column;align-items:center;transform:translateX(var(--x,0px));padding:10px 0 6px;position:relative}
+.st .head{all:unset;cursor:pointer;display:block;-webkit-tap-highlight-color:transparent}
+.st .ringw,.st .ringw>.in{display:block}
+html,body{overflow-x:hidden}.acc{overflow-x:clip;padding-inline:4px}
+.st .node{width:74px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:32px;background:var(--gr);box-shadow:0 7px 0 var(--grd);transition:transform .1s,box-shadow .1s;position:relative;filter:grayscale(1);opacity:.85}
+.st .head:active .node{transform:translateY(5px);box-shadow:0 2px 0 var(--cd,var(--grd))}
+.st.done .node,.st.next .node,.st.always .node,.st.open .node{background:var(--c);box-shadow:0 7px 0 var(--cd);filter:none;opacity:1}
+.st.done .node::after{content:"✓";position:absolute;bottom:-6px;inset-inline-end:-6px;width:26px;height:26px;border-radius:50%;background:#ffc800;color:#fff;font-size:16px;font-weight:800;display:grid;place-items:center;box-shadow:0 3px 0 #e5a400;border:2px solid #fff}
+.st.next .ringw{padding:8px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p,0)*1%),var(--gr) 0);}
+.st.next .ringw>.in{background:#fff;border-radius:50%;padding:5px}
+.st .bub{position:absolute;top:-30px;background:#fff;color:var(--c);border:2px solid var(--gr);border-radius:12px;padding:4px 12px;font-weight:800;font-size:14px;white-space:nowrap;animation:bob 1.2s ease-in-out infinite;z-index:2}
+.st .bub::after{content:"";position:absolute;bottom:-8px;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.st .nl{margin-top:14px;text-align:center;max-width:240px}
+.st .nl .t{font-weight:700;font-size:16px;line-height:1.3}
+.st .nl .d{font-size:13px;color:var(--grd);line-height:1.35}
+.st:not(.done):not(.next):not(.always):not(.open) .nl .t{color:var(--grd)}
+.st .nl .tag{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff);border-radius:99px;padding:1px 10px}
+.st .nl .tag:empty{display:none}
+.st .body{margin:12px 0 18px!important;padding:16px!important;border:2px solid var(--gr);border-bottom-width:5px;border-radius:18px;background:#fff;position:relative}
+.st .body::before{content:"";position:absolute;top:-11px;left:calc(50% - 10px + var(--x,0px)*-1);width:18px;height:18px;background:#fff;border-left:2px solid var(--gr);border-top:2px solid var(--gr);transform:rotate(45deg)}
+.st .body .head,.st .num,.st .chev{display:none}
+table.tl tr.tdone .box{background:var(--g)!important;border-color:var(--g)!important}
+table.tl .box{border-radius:7px!important;border-color:var(--gr)!important;width:20px!important;height:20px!important}
+table.tl tr.tnow td{background:#ddf4ff!important}
+table.tl tr.tnow td.tlt::after{color:var(--blued)!important}
+.ic a,.ic button,.show{border-radius:12px!important}
+.mapbig{background:var(--blue)!important;box-shadow:0 4px 0 var(--blued);border-radius:14px!important}
+.mins{background:#d7ffb8!important;color:var(--gd)!important;border-radius:8px!important}
+.sg{border-radius:12px!important;border-width:2px!important;border-bottom-width:4px!important}
+@media (prefers-reduced-motion:reduce){.st .bub{animation:none}}
+</style>
 <div class="wrap">
 <header>
   <div class="topbar">
@@ -362,6 +415,7 @@ footer{margin-top:32px;font-size:13px;color:var(--muted);display:grid;gap:6px}
     <div class="locbar" id="locbar"><span class="locdot"></span><span id="locTxt">מיקום כבוי</span><button id="locBtn">להפעיל</button></div>
   </div>
 </header>
+<div class="jbar" id="jbar"></div>
 <div class="cities" id="cities" aria-label="ערים"></div>
 <div class="srch"><span class="ic" aria-hidden="true">⌕</span><input id="q" type="search" placeholder="חיפוש…" autocomplete="off" enterkeyhint="search" aria-label="חיפוש"><span class="cams"><button class="cam" id="camBtn" type="button">צילום</button><span class="sep">·</span><button class="cam" id="galBtn" type="button">גלריה</button></span><button class="clr" id="qClr" hidden aria-label="ניקוי">×</button><input type="file" id="camIn" accept="image/*" capture="environment" hidden><input type="file" id="galIn" accept="image/*" hidden></div>
 <div id="ocrBox" hidden></div>
@@ -848,18 +902,32 @@ const nextIdx=()=>STEPS.findIndex(s=>!s.always&&!stat(s).done);
 
 let open=store.get("open3",null);
 if(open===null)open=nextIdx();
-const SDATE={dep:"2026-12-09",land:"2026-12-10",toHome:"2026-12-10",day1:"2026-12-11",day2:"2026-12-12",day3:"2026-12-13",day4:"2026-12-14",checkout:"2026-12-15",ret:"2026-12-24"};
+const SDATE={prep:"2026-12-08",dep:"2026-12-09",land:"2026-12-10",toHome:"2026-12-10",day1:"2026-12-11",day2:"2026-12-12",day3:"2026-12-13",day4:"2026-12-14",checkout:"2026-12-15",ret:"2026-12-24"};
 const jpNow=()=>{const n=new Date(Date.now()+9*3600e3).toISOString();return [n.slice(0,10),n.slice(11,16)]};
 {const [td]=jpNow();let ti=-1;STEPS.forEach((s,i)=>{if(SDATE[s.id]===td)ti=i});if(ti>=0){open=ti}}
 const acc=document.getElementById("acc");
+const ICON={prep:"🎒",dep:"✈️",land:"🛬",day1:"🥋",day2:"🥋",day3:"🥋",day4:"♨️",checkout:"🗻",ret:"🏆",cards:"📚"};
+const UNITS={prep:["u1","יחידה 1","הכנות ויציאה","🎒"],land:["u2","יחידה 2","נחיתה ביפן","🛬"],day1:["u3","יחידה 3","הכנס בטוקאי","🥋"],day4:["u4","יחידה 4","המסע","🗻"],ret:["u5","יחידה 5","הביתה","🏆"],cards:["u6","ארגז כלים","כרטיסים ומילון","📚"]};
+let UCUR="u1";
+const XS=[0,-48,-72,-48,0,48,72,48];
+function unitBanner(id){const u=UNITS[id];if(!u)return"";UCUR=u[0];return `<div class="unit ${u[0]}"><div><div class="uk">${u[1]}</div><div class="ut">${u[2]}</div></div><div class="ue">${u[3]}</div></div>`}
 function stepHtml(s,i,nx){
-    const st=stat(s),isNext=i===nx,isOpen=i===open;
-    const tag=s.always?"":st.done?"הושלם":isNext?`הבא · ${st.d}/${st.n}`:st.d?`${st.d}/${st.n}`:"";
-    return `<div class="st ${s.tent?"tent":""} ${st.done&&!s.always?"done":""} ${isNext?"next":""} ${isOpen?"open":""}" id="${s.id}">
-     <button class="head" data-i="${i}" aria-expanded="${isOpen}"><span class="num">${s.always?"·":st.done?"✓":i+1}</span>
-      <span><div class="t">${s.t}</div><div class="d">${s.d}</div></span>
-      <span class="tag"><span class="tt">${tag}</span><span class="chev">‹</span></span></button>
+    const td0=jpNow()[0],today=SDATE[s.id]===td0,past=!!SDATE[s.id]&&SDATE[s.id]<td0;
+    const st0=stat(s),st={...st0,done:st0.done||past},isNext=i===nx&&!past&&!today,isOpen=i===open;
+    const tag=s.always?"":st.done?"הושלם":st.n?`${st.d}/${st.n}`:"";
+    const pct=st.n?Math.round(st.d/st.n*100):0;
+    const x=XS[i%XS.length];
+    const ic=ICON[s.id]||(s.tent?"📍":"⭐");
+    const node=`<span class="node">${ic}</span>`;
+    const bub=(isNext||today)&&!isOpen?`<span class="bub">${today?"היום":"התחל"}</span>`:"";
+    return `<div class="st ${UCUR} ${s.always?"always":""} ${s.tent?"tent":""} ${st.done&&!s.always?"done":""} ${isNext||today?"next":""} ${isOpen?"open":""}" id="${s.id}" style="--x:${x}px;--p:${pct}">
+     <div class="nw">${bub}<button class="head" data-i="${i}" aria-expanded="${isOpen}" aria-label="${s.t}">${isNext||today?`<span class="ringw"><span class="in">${node}</span></span>`:node}</button>
+      <div class="nl"><div class="t">${s.t}</div><div class="d">${s.d}</div><span class="tag">${tag}</span></div></div>
      <div class="body" ${isOpen?"":"hidden"}>${cityRow(s.id)}${s.html()}</div></div>`}
+function jbar(){const real=STEPS.filter(s=>!s.always);const t0=jpNow()[0];const dn=real.filter(s=>stat(s).done||(SDATE[s.id]&&SDATE[s.id]<t0)).length;
+ const [td]=jpNow();const d0=Date.parse("2026-12-10"),dn2=Math.floor((Date.parse(td)-d0)/864e5)+1;
+ const day=dn2>=1&&dn2<=15?`🔥 יום ${dn2}`:"🔥";
+ document.getElementById("jbar").innerHTML=`<span class="streak">${day}</span><span class="pb"><i style="width:${Math.round(dn/real.length*100)}%"></i></span><span class="pn">${dn}/${real.length}</span>`}
 function render(){
   const nx=nextIdx();
   const tIdx=STEPS.map((s,i)=>s.tent?i:-1).filter(i=>i>=0);
@@ -871,10 +939,10 @@ function render(){
       html+=`<div class="tgroup ${tgOpen?"open":""}"><button class="tg-head" aria-expanded="${tgOpen}"><span class="num">…</span>
         <span><div class="t">הימים הפתוחים <span class="tbadge">טיוטה</span></div><div class="d">${dates} · פוג׳י, קיוטו, הירושימה, טוקיו</div></span>
         <span class="tag"><span class="tt">${hasNext?"הבא":""}</span><span class="chev">‹</span></span></button><div class="tg-body" ${tgOpen?"":"hidden"}>`}
-    html+=stepHtml(s,i,nx);
+    html+=unitBanner(s.id)+stepHtml(s,i,nx);
     if(s.tent&&i===tIdx[tIdx.length-1])html+=`</div></div>`;
   });
-  acc.innerHTML=html;
+  acc.innerHTML=html;jbar();
   acc.querySelectorAll("input[data-k]").forEach(c=>{c.checked=isChecked(c.dataset.k);c.closest("li").classList.toggle("ck",c.checked)});
   acc.querySelectorAll("input[data-k]").forEach(c=>{if(TENT_KEYS.has(c.dataset.k))c.closest("li").classList.add("tentli")});
   acc.querySelectorAll("ul.chk").forEach(sortList);
