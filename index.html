@@ -250,9 +250,15 @@ body.vt-open{overflow:hidden;position:fixed;width:100%}
 .vtbar.on{filter:brightness(1.35) saturate(1.2)!important;box-shadow:0 0 0 3px rgba(255,255,255,.85) inset,0 0 28px 6px rgba(255,255,255,.55);animation:vtglow 1s ease-in-out infinite;z-index:3}
 @keyframes vtglow{50%{box-shadow:0 0 0 5px rgba(255,255,255,1) inset,0 0 44px 14px rgba(255,255,255,.75)}}
 .vtwave{height:84px!important;bottom:8px!important}
-.vtcx{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);display:none;align-items:center;gap:6px;color:#fff;font-size:13px;font-weight:600;opacity:.9;pointer-events:none}
+.vtcx{position:absolute;top:50%;transform:translateY(-50%);width:56px;display:none;align-items:center;justify-content:center;pointer-events:none}.vtcx.l{left:8px}.vtcx.r{right:8px}
+.vtbar.holding .vtglobe{visibility:hidden}
+.vtwave{display:none!important}
+.vtdot{position:absolute;left:50%;top:50%;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 0 18px 4px rgba(255,255,255,.7);transform:translate(-50%,-50%);display:none;pointer-events:none;transition:transform .06s linear}
+.vtbar.holding .vtdot{display:block}.vtbar.holding .vtl,.vtbar.holding .vts{visibility:hidden}
+.vtp.live .vtmain{font-size:.95em!important;opacity:.4;transition:all .2s}
+.vtp.live .vtsm{font-size:1.45em!important;color:#1d1f22!important;font-weight:600;margin-top:14px;line-height:1.35}
 .vtbar.holding .vtcx{display:flex}
-.vtcx .bin{font-size:calc(18px + 14px*var(--dx,0));transition:font-size .05s;filter:drop-shadow(0 0 4px rgba(0,0,0,.3))}
+.vtcx .bin{font-size:calc(34px + 18px*var(--dx,0));transition:font-size .05s;filter:drop-shadow(0 0 4px rgba(0,0,0,.3))}
 .vtbar.near .vtcx{color:#ffe1e1}.vtbar.near .vtcx .bin{animation:vtshake .25s infinite}
 @keyframes vtshake{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
 .vtbinpop{position:absolute;left:50%;top:50%;font-size:44px;transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none;z-index:4}
@@ -1373,6 +1379,7 @@ function drawWaves(){let any=false;for(const side of["A","B"]){const w=wave[side
  const r=c.getBoundingClientRect(),dpr=devicePixelRatio||1;if(c.width!==Math.round(r.width*dpr)){c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr)}
  const g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);
  if(w.on){w.lvl=Math.max(.12,w.lvl*0.94)}else{w.lvl*=0.85}
+ {const dt=$("vt"+side+"Dot");if(dt)dt.style.transform="translate(-50%,-50%) scale("+(1+1.9*w.lvl+0.3*w.lvl*Math.sin((w.t||0)*3)).toFixed(3)+")"}
  if(w.lvl<0.01&&!w.on)continue;any=true;w.t+=0.12;
  const n=40,bw=c.width/n,mid=c.height/2;g.fillStyle="rgba("+COL[side]+","+(0.4+0.6*w.lvl)+")";g.shadowColor="rgba("+COL[side]+",.9)";g.shadowBlur=14*dpr*w.lvl;
  for(let i=0;i<n;i++){const x=i/(n-1),env=Math.sin(Math.PI*x),h=Math.max(2*dpr,mid*0.95*env*w.lvl*(0.55+0.45*Math.sin(w.t*1.7+i*0.9)*Math.sin(w.t*0.6+i*0.37+side.charCodeAt(0))));
@@ -1428,11 +1435,13 @@ let vtY=0;$("voiceBtn").onclick=()=>{vtY=scrollY;document.body.style.top=(-vtY)+
 $("vtClose").onclick=()=>{stop();try{speechSynthesis.cancel()}catch(e){}vt.hidden=true;document.body.classList.remove("vt-open");document.body.style.top="";scrollTo(0,vtY)};
 for(const k of["A","B"])$("vt"+k+"Spk").onclick=()=>{if(last[k])say(last[k][0],last[k][1],k)};for(const k of["A","B"]){const b=$("vt"+k);
   const bar=b.parentNode;let sx=0,sy=0;
-  const hint=document.createElement("div");hint.className="vtcx";hint.innerHTML='<span class="bin">🗑️</span><span>החלק לביטול</span>';bar.appendChild(hint);
+  for(const sd of["l","r"]){const h=document.createElement("div");h.className="vtcx "+sd;h.innerHTML='<span class="bin">🗑️</span>';bar.appendChild(h)}
+  const dot=document.createElement("div");dot.className="vtdot";dot.id="vt"+k+"Dot";bar.appendChild(dot);
+  const pan=$("vt"+k+"Echo").parentNode;
   const pop=document.createElement("div");pop.className="vtbinpop";pop.textContent="🗑️";bar.appendChild(pop);
-  const down=e=>{if(e.button>0)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}if(held[k])return;held[k]=true;cancelled[k]=false;sx=e.clientX||0;sy=e.clientY||0;bar.style.setProperty("--dx","0");b.classList.add("hold");bar.classList.add("holding");unlockAudio&&unlockAudio();if(navigator.vibrate)navigator.vibrate(15);listen(k,true)};
-  const up=()=>{if(!held[k])return;held[k]=false;b.classList.remove("hold");bar.classList.remove("holding","near");if(busy===k&&rec){try{rec.stop()}catch(_){}}};
-  const cancel=()=>{held[k]=false;cancelled[k]=true;b.classList.remove("hold");bar.classList.remove("holding","near");if(rec){try{rec.abort()}catch(_){}}wave[k].on=false;bar.classList.remove("on");$("vt"+k+"Echo").textContent="";
+  const down=e=>{if(e.button>0)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}if(held[k])return;held[k]=true;cancelled[k]=false;sx=e.clientX||0;sy=e.clientY||0;bar.style.setProperty("--dx","0");b.classList.add("hold");bar.classList.add("holding");pan.classList.add("live");unlockAudio&&unlockAudio();if(navigator.vibrate)navigator.vibrate(15);listen(k,true)};
+  const up=()=>{if(!held[k])return;held[k]=false;b.classList.remove("hold");bar.classList.remove("holding","near");pan.classList.remove("live");if(busy===k&&rec){try{rec.stop()}catch(_){}}};
+  const cancel=()=>{held[k]=false;cancelled[k]=true;b.classList.remove("hold");bar.classList.remove("holding","near");pan.classList.remove("live");if(rec){try{rec.abort()}catch(_){}}wave[k].on=false;bar.classList.remove("on");$("vt"+k+"Echo").textContent="";
    pop.classList.remove("go");void pop.offsetWidth;pop.classList.add("go");if(navigator.vibrate)navigator.vibrate([20,40,20])};
   b.addEventListener("pointermove",e=>{if(!held[k])return;const d=Math.hypot((e.clientX||0)-sx,(e.clientY||0)-sy);bar.style.setProperty("--dx",Math.min(1,d/90).toFixed(2));bar.classList.toggle("near",d>55);if(d>90)cancel()});
   b.addEventListener("pointerdown",down);b.addEventListener("pointerup",up);b.addEventListener("pointercancel",up);b.addEventListener("lostpointercapture",up);
