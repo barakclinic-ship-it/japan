@@ -271,6 +271,13 @@ body.vt-open{overflow:hidden;position:fixed;width:100%}
 .hiromi{border:1px solid #c9d3e1;background:#f5f8fc;border-radius:10px;padding:12px 14px;margin:6px 0 12px;display:grid;gap:6px}
 .chip{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:4px;vertical-align:1px}
 .prog{display:grid;gap:6px;margin:6px 0 10px}.blk{border:1px solid #e3e3e3;border-radius:10px;padding:0 12px;background:#fff}.blk summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:baseline;padding:10px 0}.blk summary::-webkit-details-marker{display:none}.blk .tm{font-variant-numeric:tabular-nums;color:#666;font-size:.9em;white-space:nowrap;direction:ltr}.blk .bt{font-weight:600;flex:1}.blk.brk{background:#fafafa;border-style:dashed}.blk.brk .bt{font-weight:400;color:#777}.blk.star{border-color:#c41e24}.blk.now{border:2px solid #1a5fb4;background:#f3f7fd}.nowtag{background:#1a5fb4;color:#fff;border-radius:6px;padding:1px 7px;font-size:.8em}.loc{color:#666;font-size:.88em;margin:-4px 0 8px}.talk{display:flex;gap:10px;padding:7px 0;border-top:1px solid #f0f0f0;direction:ltr;text-align:left}.talk .tt{color:#888;font-size:.85em;min-width:40px}.talk .cc{color:#888;font-size:.8em}.talk .ti{color:#444;font-size:.92em;margin-top:2px}.talk.me{background:#fff4f4;margin:0 -12px;padding:8px 12px}.talk.me b::before{content:"⭐ "}
+.bpgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 6px}.bpcell{text-align:center}.bpimg{width:100%;border:1px solid #e3e3e3;border-radius:10px;cursor:zoom-in;display:block;margin-top:4px}
+@media(max-width:520px){.bpgrid{grid-template-columns:1fr}}
+details.more{margin:8px 0}details.more>summary{cursor:pointer;color:var(--blue,#1a73e8);font-weight:700;padding:6px 0}
+.pastg{margin:14px 0 8px;border:1.5px solid #e6e6e6;border-radius:18px;background:#fafafa}
+.pg-head{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:none;border:0;padding:14px 16px;font:inherit;color:inherit;cursor:pointer;text-align:start}
+.pg-head .t{font-weight:800;font-size:17px}.pg-head .d{font-size:14px;color:#777;margin-top:2px}.pg-head .chev{font-size:22px;color:#999;transition:transform .2s}
+.pastg.open .pg-head .chev{transform:rotate(-90deg)}.pg-body{padding:0 6px 12px}
 </style>
 </head>
 <body>
@@ -472,6 +479,12 @@ const CARDS={
  bldg:{he:"איפה בניין 15? איפה הבודוקאן?",ja:"15号館はどこですか？\n武道館はどこですか？",ro:"Jūgo-gōkan wa doko desu ka? Budōkan wa doko desu ka?"},
  tokaist:{he:"לתחנת טוקאי־דאיגקומאה, בבקשה",ja:"東海大学前駅まで\nお願いします",ro:"Tōkai-Daigakumae eki made onegaishimasu"},
  nexback:{he:"כרטיס נריטה אקספרס לנריטה טרמינל 1, שני אנשים",ja:"成田エクスプレスで\n成田空港 第1ターミナルまで\n大人2枚お願いします",ro:"Narita Kūkō dai-ichi tāminaru made, otona ni-mai onegaishimasu"},
+ taxi_ku:{he:"לתחנת קייסיי אואנו, בבקשה (למונית)",ja:"京成上野駅まで\nお願いします",ro:"Keisei-Ueno eki made onegaishimasu"},
+ skyl:{he:"2 כרטיסי סקייליינר לנמל התעופה נריטה, טרמינל 1, לרכבת הקרובה",ja:"スカイライナーで\n成田空港（第1ターミナル）まで\n大人2枚、次の電車で\nお願いします",ro:"Sukairainā de Narita Kūkō (dai-ichi tāminaru) made, otona ni-mai, tsugi no densha de onegaishimasu"},
+ skyplat:{he:"איפה הרציף של הסקייליינר?",ja:"スカイライナーの\n乗り場はどこですか？",ro:"Sukairainā no noriba wa doko desu ka?"},
+ taxkiosk:{he:"איפה הקיוסק של המכס להחזר מס (Tax-free)?",ja:"免税の\n税関キオスクは\nどこですか？",ro:"Menzei no zeikan kiosuku wa doko desu ka?"},
+ elal:{he:"איפה הדלפק של אל על?",ja:"エル・アル航空の\nカウンターは\nどこですか？",ro:"Eru Aru kōkū no kauntā wa doko desu ka?"},
+ bunkyo:{x:1,he:"איפה המצפה בקומה 25 של Bunkyo Civic Center?",ja:"文京シビックセンター\n25階の展望ラウンジは\nどこですか？",ro:"Bunkyō Shibikku Sentā nijūgo-kai no tenbō raunji wa doko desu ka?"},
  airport:{he:"הרכבת הזאת נוסעת לנמל התעופה נריטה?",ja:"この電車は\n成田空港に行きますか？",ro:"Kono densha wa Narita Kūkō ni ikimasu ka?"},
  english:{he:"אתם מדברים אנגלית?",ja:"英語を話せますか？",ro:"Eigo o hanasemasu ka?"},
  write:{he:"אפשר לכתוב את זה?",ja:"ここに書いて\nいただけますか？",ro:"Koko ni kaite itadakemasu ka?"},
@@ -868,17 +881,44 @@ const STEPS=[
   <tr><td>15:30</td><td>🏔 צ׳ק־אין, Peace One <button class="cpy" data-copytext="山梨県富士吉田市大明見3335">📋 富士吉田市大明見3335</button><div class="ic"><a href="https://www.google.com/maps/search/?api=1&amp;query=Peace+One+Fujiyoshida&amp;query_place_id=ChIJ7dV-F_ZmGWAR7vgfp9D3ntk" target="_blank" rel="noopener">🗺 מפה</a>${sh("checkin","🗣 לשאול")}</div></td></tr>
   <tr><td>17:00</td><td>♨️ אמבט, נרשמים לתור על הלוח בכניסה (עד 24:00). בלילה ~‎-1°<div class="ic"><a href="https://www.google.com/maps/search/?api=1&amp;query=Peace+One+Fujiyoshida&amp;query_place_id=ChIJ7dV-F_ZmGWAR7vgfp9D3ntk" target="_blank" rel="noopener">🗺 מפה</a>${sh("bath_r","🗣 לשאול")}</div></td></tr>
   </table>`},
- {id:"ret",t:"טיסה הביתה",d:"חמישי 24.12 · 15:45 מנריטה",html:()=>`
-  <div><div class="big">15:45</div><div class="sub">טיסה LY 092 · טרמינל 1 · מושב 24G · 2 מזוודות · נחיתה בנתב״ג 21:50 <span class="price paid">✓ שולם כלול בכרטיס</span></div></div>
-  <div class="sub">המסלול: ${T("tokyo","תחנת טוקיו")} או ${T("shinjuku")} ← רכבת ${T("nex")} ← ${T("narita")} ${T("t1")}. מתחנת טוקיו כשעה.</div>
-  ${TP([["Tokyo","Narita Airport Terminal 1"],["Shinjuku","Narita Airport Terminal 1"]])}
-  <div class="key">שוב קונים את כרטיס הנריטה אקספרס במקום, בקופה של JR בתחנה שיוצאים ממנה. להיות בשדה עד 12:45.</div>
-  ${chk("ret",[
-   ["מגיעים לקופה של "+T("jr")+" (שלט ירוק).",sh("jrdesk","לא מוצאים? להראות")],
-   ["קונים 2 כרטיסי "+T("nex")+" עד "+T("narita")+", "+T("t1")+".","<span class='price'>מתחנת טוקיו ¥3,140 · משינג׳וקו ¥3,330 לאדם</span> "+sh("nexback","להראות בקופה")],
-   ["יורדים בתחנה הראשונה של השדה: Narita Airport Terminal 1 "+J("成田空港")+". לא בתחנה Terminal 2·3.",sh("airport","לשאול")],
-   "בשדה עד 12:45",
-   "צ׳ק־אין באל על ומסירת מזוודות"])}`},
+ {id:"ret",t:"הביתה: מהדירה עד תל אביב",d:"חמישי 24.12 · צ׳ק־אאוט 11:00 · המראה 15:45 · נחיתה 21:50",html:()=>`
+  <div><div class="big">15:45</div><div class="sub">טיסה LY 92 · נריטה <b>טרמינל 1</b> · Zone 3 · שער נפתח 14:50 ונסגר <b>15:30</b> · נחיתה בנתב״ג ~21:50</div></div>
+  <div class="bpgrid">
+   <div class="bpcell"><div class="qrn">ברק · מושב 24G</div><img src="bp-barak.png" class="bpimg" data-qrfull="barak" data-full="bpqr-barak.png" alt="QR ברק · LY92 · 24G"></div>
+   <div class="bpcell"><div class="qrn">עמית · מושב 24H</div><img src="bp-amit.png" class="bpimg" data-qrfull="amit" data-full="bpqr-amit.png" alt="QR עמית · LY92 · 24H"></div>
+  </div>
+  <div class="sub">לחיצה על כרטיס פותחת את ה־QR בגדול לסריקה בבידוק ובשער. המקור במייל: <a href="https://mail.google.com/mail/?authuser=barak.clinic@gmail.com#all/thread-f:1885363383414588028" target="_blank" rel="noopener">ברק</a> · <a href="https://mail.google.com/mail/?authuser=barak.clinic@gmail.com#all/thread-f:1885363416522213757" target="_blank" rel="noopener">עמית</a> · או באפליקציית אל על.</div>
+  <h3>הלו״ז</h3>
+  <table class="tl">
+  <tr><td>08:40</td><td>🗻 <b>לא חובה: פוג׳י מהמצפה</b> בקומה 25 של Bunkyo Civic Center (בחינם, נפתח 09:00). קו ${J("大江戸線",0)} משין־אוקאצ׳ימאצ׳י לתחנת Kasuga, כ־15 דק׳. פוג׳י בצד המערבי, רק אם השמיים נקיים<br><a class="mapbig" href="https://www.google.com/maps/dir/?api=1&amp;origin=35.7052274%2C139.7856957&amp;destination=Bunkyo+Civic+Center&amp;destination_place_id=ChIJqYbuAEiMGGARbSi4lA-2pGQ&amp;travelmode=transit" target="_blank" rel="noopener">🗺 מסלול למצפה</a> ${sh("bunkyo","🗣 לשאול")}</td></tr>
+  <tr><td>10:00</td><td>🧳 <b>אריזה.</b> סכינים ומטען נייד: הסכינים <b>רק במזוודה הגדולה</b>, המטען הנייד <b>רק בתיק היד</b>. דברים שקניתם עם דרכון (Tax-free) והקבלות: <b>למעלה במזוודה</b>, כי מראים אותם בקיוסק של המכס לפני מסירת המזוודות</td></tr>
+  <tr><td>10:45</td><td>🔑 צ׳ק־אאוט (עד 11:00), לפי ההוראות באיירבנב</td></tr>
+  <tr><td>10:50</td><td>🚕 <b>מונית לתחנת קייסיי אואנו</b> (京成上野駅), כ־10 דק׳. אפשר גם ברגל (~20 דק׳) או קו ${J("大江戸線",0)} תחנה אחת ל־Ueno-okachimachi ומשם הליכה<br><a class="mapbig" href="https://www.google.com/maps/dir/?api=1&amp;origin=35.7052274%2C139.7856957&amp;destination=%E4%BA%AC%E6%88%90%E4%B8%8A%E9%87%8E%E9%A7%85&amp;travelmode=transit" target="_blank" rel="noopener">🗺 מסלול לקייסיי אואנו</a> ${sh("taxi_ku","🚕 למונית")}</td></tr>
+  <tr><td>11:10</td><td>🚄 <b>סקייליינר</b> מקייסיי אואנו עד <b>Narita Airport</b> (成田空港), התחנה האחרונה, שהיא טרמינל 1. כ־45 דק׳, כל המושבים שמורים. קונים בקופה או במכונה בתחנה. <span class="price">¥2,580 לאדם</span><br><a class="mapbig" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E4%BA%AC%E6%88%90%E4%B8%8A%E9%87%8E%E9%A7%85&amp;destination=%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF%E9%A7%85&amp;travelmode=transit" target="_blank" rel="noopener">🗺 מסלול לנריטה</a> ${sh("skyl","🎫 להראות בקופה")} ${sh("skyplat","🗣 איפה הרציף")}</td></tr>
+  <tr><td>12:05</td><td>🛬 יורדים בתחנה האחרונה: Narita Airport ${J("成田空港",0)}. <b>לא</b> לרדת ב־Terminal 2·3. עולים מקומה B1 לקומה <b>4</b> (Departures)</td></tr>
+  <tr><td>12:15</td><td>🧾 <b>החזר מס, לפני מסירת המזוודות.</b> קיוסק המכס בקומה 4, אחרי הכניסה ל־SHOPPING &amp; DINING. סורקים דרכון, ואולי מבקשים לראות את הפריטים. אחר כך מקבלים כסף בעמדת ההחזר באותה קומה. פרטים בהמשך ${sh("taxkiosk","🗣 איפה הקיוסק")}</td></tr>
+  <tr><td>12:45</td><td>🇮🇱 <b>אל על:</b> בידוק ביטחוני של אל על, ואז דלפק ומסירת מזוודות. זה הזמן שאל על מבקשת (3 שעות לפני) ${sh("elal","🗣 איפה אל על")}</td></tr>
+  <tr><td>13:30</td><td>🛂 ביקורת דרכונים, ואז בידוק. בדרכון בלבד, <b>בלי QR של Visit Japan Web</b></td></tr>
+  <tr><td>14:50</td><td>🚪 השער נפתח (מספר השער על המסכים). <b>נסגר ב־15:30</b></td></tr>
+  <tr><td>15:45</td><td>✈️ המראה, LY 92</td></tr>
+  <tr><td>21:50</td><td>🇮🇱 נחיתה בנתב״ג, ומשם הביתה<br><a class="mapbig" href="https://www.google.com/maps/dir/?api=1&amp;origin=Ben+Gurion+Airport&amp;destination=%D7%A9%D7%9C%D7%95%D7%9E%D7%A6%D7%99%D7%95%D7%9F+%D7%94%D7%9E%D7%9C%D7%9B%D7%94+7+%D7%AA%D7%9C+%D7%90%D7%91%D7%99%D7%91&amp;travelmode=transit" target="_blank" rel="noopener">🗺 מנתב״ג הביתה</a></td></tr>
+  </table>
+  <h3>לפני שיוצאים</h3>
+  ${chk("ret2",[
+   "דרכונים ✓ (גם לביקורת היציאה, גם לקיוסק של המכס)",
+   "סכינים במזוודה הגדולה בלבד",
+   "מטען נייד אחד לאדם, בתיק היד (עד 100Wh, לפי אל על)",
+   "פריטי Tax-free והקבלות נגישים, למעלה במזוודה",
+   "שארית ב־Suica: לבזבז בקונביני או בשדה. החזר על הכרטיס כנראה לא שווה את העמלה",
+   "ברק: כרטיס עלייה ✓ · עמית: כרטיס עלייה ✓"])}
+  <h3>החזר מס (Tax-free)</h3>
+  <div class="key">מ־1.11.2026 משלמים בחנות את המחיר המלא, ומקבלים את המע״מ בחזרה בשדה. <b>חובה לעשות את זה לפני מסירת המזוודות ולפני ביקורת הדרכונים.</b> אחרי זה כבר אי אפשר. בנריטה טרמינל 1: קיוסק המכס ועמדת ההחזר (CASH JAPAN, מזומן ביין) בקומה 4, לפני הבידוק. אפשר גם דרך Visit Japan Web, אבל רק מהרשת האלחוטית הייעודית של המכס בקומה 4.</div>
+  <div class="warn">אם משהו מקבלה אחת כבר לא אצלכם (נאכל, ניתן במתנה), אומרים את זה לפקיד המכס בדלפק. לפי Tokyo Cheapo, פריט חסר אחד יכול לבטל את ההחזר על כל הקבלה.</div>
+  <div class="links"><a href="https://www.narita-airport.jp/en/service/exchange/taxrefund/" target="_blank" rel="noopener">נריטה: החזר מס</a> · <a href="https://livejapan.com/en/article-a0006096/" target="_blank" rel="noopener">מסלול בתמונות בטרמינל 1</a></div>
+  <h3>ה־QR של Visit Japan Web</h3>
+  <div class="sub"><b>לא צריך אותו ביציאה מיפן.</b> הוא היה לכניסה (הגירה ומכס). ביציאה מספיק הדרכון. שומרים אותו כאן רק ליתר ביטחון.</div>
+  <details class="more"><summary>להציג את קודי ה־QR (כניסה)</summary>${qrBox()}</details>
+  <div class="links"><a href="https://play.google.com/store/apps/details?id=il.co.elal.mobile" target="_blank" rel="noopener">אפליקציית אל על</a> · <a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/us/" target="_blank" rel="noopener">סקייליינר</a></div>`},
  {id:"cards",t:"כרטיסים, מילון ואזהרות",d:"להראות לאנשים כשמסתבכים",always:true,html:()=>`
   <div class="cards">${Object.entries(CARDS).filter(([,c])=>!c.x).map(([id,c])=>`<button class="card" data-card="${id}"><div class="he">${c.he}</div><div class="ja">${c.ja.replace(/\n/g,"")}</div>${c.addr?`<div class="addr">${c.addr}</div>`:""}<div class="ro">${c.ro}</div></button>`).join("")}</div>
   <h3>מילון מקומות ומונחים</h3>
@@ -908,7 +948,7 @@ function prog(d){const now=new Date(Date.now()+9*3600e3);const today=now.toISOSt
   return `<details class="blk${cur?" now":""}${star?" star":""}${brk?" brk":""}"${cur||star?" open":""}><summary><span class="tm">${b?a+"–"+b:a}</span><span class="bt">${t}</span>${cur?'<span class="nowtag">עכשיו</span>':""}</summary>${loc?`<div class="loc">📍 ${loc}</div>`:""}${items.map(([tm,n,c,ti,st])=>`<div class="talk${st?" me":""}"><span class="tt">${tm}</span><div><b>${n}</b>${c?` <span class="cc">${c}</span>`:""}<div class="ti">${ti}</div></div></div>`).join("")}</details>`}).join("")}</div>`}
 const QRS=[["barak","ברק","https://drive.google.com/file/d/17b_liX1PxdwPnxrrsbN11Q8qRRrBdcG1/view","https://drive.google.com/file/d/1IjzjE4K5d0D7KnavL_OkFxpAZtzL1Y8p/view"],["amit","עמית","https://drive.google.com/file/d/1uRK7HTS-R3khJKu_10dA8yl2D5Jf74Pb/view","https://drive.google.com/file/d/1KhstPxhe8q-5hrKu3RO0Li1O2rCazFGV/view"]];
 function qrBox(){return `<div class="qrbox"><div class="qrh">קודי QR לכניסה (Visit Japan Web)</div><div class="qrgrid">${QRS.map(([k,n,u,pf])=>`<div class="qrcell"><div class="qrn">${n}</div><img src="qr-${k}.png" class="qrimg" data-qrfull="${k}" alt="QR ${n}"><a href="${pf}" target="_blank" rel="noopener">כל הפרטים (PDF)</a></div>`).join("")}</div><div class="sub">לחיצה על הקוד פותחת אותו על כל המסך. לחיצה נוספת סוגרת.</div></div>`}
-document.addEventListener("click",e=>{const f=e.target.closest("[data-qrfull]");if(f){const o=document.createElement("div");o.className="qrfull";o.innerHTML=`<img src="${f.src}"><div class="qrfn">${f.alt.replace("QR ","")}</div>`;o.onclick=()=>o.remove();document.body.appendChild(o)}});
+document.addEventListener("click",e=>{const f=e.target.closest("[data-qrfull]");if(f){const o=document.createElement("div");o.className="qrfull";o.innerHTML=`<img src="${f.dataset.full||f.src}"><div class="qrfn">${f.alt.replace("QR ","")}</div>`;o.onclick=()=>o.remove();document.body.appendChild(o)}});
 const store={get(k,d){try{const v=localStorage.getItem("jp26:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("jp26:"+k,JSON.stringify(v))}catch(e){}},
   clear(){try{Object.keys(localStorage).filter(k=>k.startsWith("jp26:")).forEach(k=>localStorage.removeItem(k))}catch(e){}}};
 const mem={}; // fallback when storage is unavailable
@@ -921,7 +961,7 @@ let open=store.get("open3",null);
 if(open===null)open=nextIdx();
 const SDATE={prep:"2026-12-08",dep:"2026-12-09",land:"2026-12-10",toHome:"2026-12-10",day1:"2026-12-11",day2:"2026-12-12",day3:"2026-12-13",day4:"2026-12-14",checkout:"2026-12-15",ret:"2026-12-24"};
 const jpNow=()=>{const n=new Date(Date.now()+9*3600e3).toISOString();return [n.slice(0,10),n.slice(11,16)]};
-{const [td]=jpNow();let ti=-1;STEPS.forEach((s,i)=>{if(SDATE[s.id]===td)ti=i});if(ti>=0){open=ti}}
+{const [td]=jpNow();let ti=-1;STEPS.forEach((s,i)=>{if(SDATE[s.id]===td)ti=i});if(td>="2026-12-23"&&td<="2026-12-24")ti=STEPS.findIndex(s=>s.id==="ret");if(ti>=0){open=ti}}
 const acc=document.getElementById("acc");
 const ICON={prep:"🎒",dep:"✈️",land:"🛬",day1:"🥋",day2:"🥋",day3:"🥋",day4:"♨️",checkout:"🗻",ret:"🏆",cards:"📚"};
 const UNITS={prep:["u1","יחידה 1","הכנות ויציאה","🎒"],land:["u2","יחידה 2","נחיתה ביפן","🛬"],day1:["u3","יחידה 3","הכנס בטוקאי","🥋"],day4:["u4","יחידה 4","המסע","🗻"],ret:["u5","יחידה 5","הביתה","🏆"],cards:["u6","ארגז כלים","כרטיסים ומילון","📚"]};
@@ -948,6 +988,8 @@ function jbar(){const real=STEPS.filter(s=>!s.always);const t0=jpNow()[0];const 
 function render(){
   const nx=nextIdx();
   const tIdx=STEPS.map((s,i)=>s.tent?i:-1).filter(i=>i>=0);
+  {const t0=jpNow()[0];PASTS=STEPS.map((s,i)=>!s.always&&SDATE[s.id]&&SDATE[s.id]<t0&&s.id!=="ret"?i:-1).filter(i=>i>=0)}
+  if(PASTS.includes(open))pastOpen=true;
   if(tIdx.includes(open))tgOpen=true;
   let html="";
   STEPS.forEach((s,i)=>{
@@ -956,7 +998,10 @@ function render(){
       html+=`<div class="tgroup ${tgOpen?"open":""}"><button class="tg-head" aria-expanded="${tgOpen}"><span class="num">…</span>
         <span><div class="t">הימים הפתוחים <span class="tbadge">טיוטה</span></div><div class="d">${dates} · פוג׳י, קיוטו, הירושימה, טוקיו</div></span>
         <span class="tag"><span class="tt">${hasNext?"הבא":""}</span><span class="chev">‹</span></span></button><div class="tg-body" ${tgOpen?"":"hidden"}>`}
+    const isPast=PASTS.includes(i);
+    if(isPast&&i===PASTS[0])html+=`<div class="pastg ${pastOpen?"open":""}"><button class="pg-head" aria-expanded="${pastOpen}"><span><div class="t">📜 מה שהיה עד היום</div><div class="d">${PASTS.length} שלבים · 9–23.12 · לחיצה לפתיחה</div></span><span class="chev">‹</span></button><div class="pg-body" ${pastOpen?"":"hidden"}>`;
     html+=unitBanner(s.id)+stepHtml(s,i,nx);
+    if(isPast&&i===PASTS[PASTS.length-1])html+=`</div></div>`;
     if(s.tent&&i===tIdx[tIdx.length-1])html+=`</div></div>`;
   });
   acc.innerHTML=html;jbar();
@@ -975,8 +1020,10 @@ function decorateTL(){const [td,hm]=jpNow();
 acc.addEventListener("click",e=>{if(!e.target.closest("td.tlc"))return;const tr=e.target.closest("table.tl tr[data-tl]");if(!tr)return;const v=!tr.classList.contains("tdone");tr.classList.toggle("tdone",v);store.set(tr.dataset.tl,v)});
 function goNow(){const s=STEPS[open];if(!s||SDATE[s.id]!==jpNow()[0])return;const el=document.getElementById(s.id);if(!el)return;const cur=el.querySelector("tr.tnow");setTimeout(()=>(cur||el).scrollIntoView({behavior:"smooth",block:cur?"center":"start"}),350)}
 let tgOpen=!!store.get("tgopen",false);
+let PASTS=[],pastOpen=!!store.get("pastopen",false);
 function setOpen(i){open=i;store.set("open3",i)}
 acc.addEventListener("click",e=>{
+  const pg=e.target.closest(".pg-head");if(pg){pastOpen=!pastOpen;store.set("pastopen",pastOpen);if(!pastOpen&&PASTS.includes(open))setOpen(-1);render();return}
   const g=e.target.closest(".tg-head");if(g){tgOpen=!tgOpen;store.set("tgopen",tgOpen);if(!tgOpen&&STEPS[open]&&STEPS[open].tent)setOpen(-1);render();return}
   const h=e.target.closest(".head");if(h){const i=+h.dataset.i;setOpen(open===i?-1:i);render()}
 });
